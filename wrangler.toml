@@ -1,0 +1,12 @@
+# Cloudflare Pages settings for ashley-ia. With this file in the repo it is
+# the source of truth for the project's settings (the dashboard had none).
+name = "ashley-ia"
+pages_build_output_dir = "."
+compatibility_date = "2026-04-19"
+
+# Ashley on the phone: the address relay (functions/api/relay/[id].js).
+# Stores per random id only the PC's current tunnel address and a hash of
+# that PC's secret, for 30 days.
+[[kv_namespaces]]
+binding = "RELAY"
+id = "26e1f3b5d7514375930f8f2135162bd1"

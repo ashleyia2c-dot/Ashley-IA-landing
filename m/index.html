@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- interactive-widget: on Android the keyboard shrinks the page, so the
+       box you type in always sits right above it. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1a0a10">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Ashley</title>
+  <link rel="manifest" href="/m/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/m/icon-192.png">
+  <link rel="apple-touch-icon" href="/m/icon-192.png">
+  <link rel="stylesheet" href="/m/app.css">
+</head>
+<body>
+  <div id="app" class="app">
+
+    <header class="bar">
+      <div class="who">
+        <div class="avatar" id="avatar" aria-hidden="true"><span id="avatar-initial">A</span></div>
+        <div class="who-text">
+          <div class="name" id="name">Ashley</div>
+          <div class="status" id="status"></div>
+        </div>
+      </div>
+      <button class="icon-btn" id="menu-btn" type="button" aria-label="Menu" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>
+      </button>
+    </header>
+
+    <div class="story" id="story" hidden></div>
+    <div class="banner" id="banner" hidden></div>
+
+    <main class="chat" id="chat" aria-live="polite">
+      <div class="chat-inner" id="chat-inner"></div>
+    </main>
+
+    <button class="new-pill" id="new-pill" type="button" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      <span id="new-pill-text"></span>
+    </button>
+
+    <footer class="composer" id="composer" hidden>
+      <textarea id="input" rows="1" enterkeyhint="send" autocomplete="on" autocorrect="on" autocapitalize="sentences" spellcheck="true" maxlength="4096"></textarea>
+      <button class="send" id="send" type="button" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.5 12 3.4 3.6l-.1 6.5L16 12 3.3 13.9z"/></svg>
+      </button>
+    </footer>
+
+    <section class="screen" id="screen" hidden>
+      <div class="screen-card">
+        <div class="screen-icon" id="screen-icon"></div>
+        <h1 id="screen-title"></h1>
+        <p id="screen-body"></p>
+        <button class="primary" id="screen-btn" type="button" hidden></button>
+      </div>
+    </section>
+
+    <div class="sheet-wrap" id="sheet-wrap" hidden>
+      <div class="sheet-backdrop" id="sheet-backdrop"></div>
+      <div class="sheet" role="dialog" aria-modal="true">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h2 id="sheet-title"></h2>
+          <button class="icon-btn" id="sheet-close" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="sheet-body"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <script src="/m/app.js"></script>
+</body>
+</html>
