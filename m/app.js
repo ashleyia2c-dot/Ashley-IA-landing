@@ -2330,6 +2330,14 @@
           closeSheet();
           if (!r.ok) toast(errorText(r.error));
         }, { active: s.open, delay: i * 25 })));
+        // Your own scenes (made here or on the PC): a new one, or play/edit/delete.
+        const L = st.labels || {};
+        const reopen = () => openStories(back);
+        body.appendChild(menuLabel(L.rp_my_heading || ''));
+        body.appendChild(menuItem('plus', L.rp_my_new || '+', () => openSceneEditor(null, st, reopen),
+          { sub: L.rp_my_hint || '' }));
+        (st.mine || []).forEach((sc, i) => body.appendChild(menuItem('spark', sc.title,
+          () => openMyScene(sc, st, reopen), { sub: sc.tone || '', delay: i * 25 })));
         if (st.ready.length) body.appendChild(menuLabel(t('ready_scenes')));
         st.ready.forEach((s, i) => body.appendChild(menuItem('spark', s.title, async (e) => {
           busyOn(e.currentTarget);
@@ -2339,6 +2347,93 @@
         }, { sub: s.desc, delay: i * 25 })));
       }, { back });
     });
+  }
+
+  // A scene of yours: play it (a new story, like the ready ones), change it
+  // or delete it. The PC's own words label everything (options.stories.labels).
+  function openMyScene(scene, st, back) {
+    const L = st.labels || {};
+    openSheet(scene.title, (body) => {
+      body.appendChild(menuItem('spark', L.rp_ready_play || '▶', async (e) => {
+        busyOn(e.currentTarget);
+        const r = await command('ready_scene', { id: scene.id });
+        closeSheet();
+        toast(r.ok ? t('scene_starting') : errorText(r.error));
+      }, { sub: scene.tone || '' }));
+      body.appendChild(menuItem('edit', L.rp_edit || '✎', () => openSceneEditor(scene, st, back)));
+      body.appendChild(menuItem('trash', L.rp_delete || '🗑', () => {
+        openSheet(scene.title, (box) => {
+          box.appendChild(confirmBox(L.rp_my_delete_confirm || '?', L.rp_delete || '🗑', async () => {
+            if (await sceneOp({ op: 'delete', id: scene.id }, L)) { options = null; back(); }
+            else closeSheet();
+          }, true));
+        }, { back: () => openMyScene(scene, st, back) });
+      }, { danger: true }));
+    }, { back });
+  }
+  function openSceneEditor(scene, st, back) {
+    const L = st.labels || {};
+    const sc = scene || {};
+    openSheet(scene ? scene.title : (L.rp_my_new || ''), (body) => {
+      const hint = document.createElement('div');
+      hint.className = 'pics-hint';
+      hint.textContent = L.rp_my_form_hint || '';
+      body.appendChild(hint);
+      const fields = {};
+      const add = (key, lab, o) => { const tf = textField(lab, sc[key], o); fields[key] = tf.el; body.appendChild(tf.field); };
+      add('title', L.rp_f_title, { single: true, max: 80 });
+      add('scenario', L.rp_f_scenario, { rows: 5, max: 2500, hint: L.rp_f_scenario_ph });
+      add('goal', L.rp_f_goal, { single: true, max: 500, hint: L.rp_f_goal_ph });
+      add('tone', L.rp_f_tone, { single: true, max: 200, hint: L.rp_f_tone_ph });
+      add('user_name', L.rp_f_user_name, { single: true, max: 60 });
+      add('user_persona', L.rp_f_user_persona, { rows: 2, max: 1000 });
+      add('opening', L.rp_f_opening, { rows: 3, max: 2500, hint: L.rp_f_opening_ph });
+      add('author_note', L.rp_f_note, { single: true, max: 500, hint: L.rp_f_note_ph });
+      const choice = { place: sc.place || '', time: sc.time || 'day',
+                       narration: sc.narration || 'third', length: sc.length || 'medium' };
+      const group = (lab, key, items) => {
+        body.appendChild(menuLabel(lab || ''));
+        const row = document.createElement('div');
+        row.className = 'chip-row';
+        items.forEach(([value, text]) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'font-chip' + (choice[key] === value ? ' on' : '');
+          b.textContent = text || value;
+          b.addEventListener('click', () => {
+            choice[key] = value;
+            row.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+          });
+          row.appendChild(b);
+        });
+        body.appendChild(row);
+      };
+      group(L.rp_f_place, 'place', [['', L.rp_place_none]].concat((st.places || []).map((p) => [p.id, p.name])));
+      group(L.rp_f_time, 'time', [['day', L.rp_time_day], ['night', L.rp_time_night]]);
+      group(L.rp_f_narration, 'narration', [['third', L.rp_narr_third], ['first', L.rp_narr_first]]);
+      group(L.rp_f_length, 'length', [['short', L.rp_len_short], ['medium', L.rp_len_medium], ['long', L.rp_len_long]]);
+      const saveLabel = L.rp_my_save || t('save');
+      body.appendChild(footButtons(saveLabel, async (btn) => {
+        const data = Object.fromEntries(Object.entries(fields).map(([k, el]) => [k, el.value]));
+        Object.assign(data, choice);
+        if (!data.title.trim()) { toast(L.rp_error_title || t('failed')); restoreBtn(btn, saveLabel); return; }
+        if (await sceneOp({ op: 'save', id: sc.id || '', fields: data }, L)) {
+          toast(t('saved'));
+          options = null;
+          back();
+        } else restoreBtn(btn, saveLabel);
+      }));
+    }, { back });
+  }
+  async function sceneOp(body, L) {
+    try {
+      const res = await api('/api/mobile/my_scene', { method: 'POST', body, timeout: 15000 });
+      const d = await res.json().catch(() => ({}));
+      if (res.ok && d.ok) return true;
+      toast(d.error === 'full' ? (L.rp_my_error_full || t('failed'))
+        : d.error === 'title' ? (L.rp_error_title || t('failed')) : t('failed'));
+    } catch { toast(t('failed')); }
+    return false;
   }
 
   function openNewChat(back) {

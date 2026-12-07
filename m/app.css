@@ -952,6 +952,9 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 }
 .font-chip:active { transform: scale(.95); }
 .font-chip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+/* Choices in a row that wraps (the scene editor's place, time, narration, length). */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 4px 10px; }
+.chip-row .font-chip { font-size: 13.5px; padding: 8px 12px; }
 .seg {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
   margin: 2px 0 6px;
