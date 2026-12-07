@@ -119,6 +119,17 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: color .3s, opacity .3s;
 }
+.status-row { display: flex; align-items: center; gap: 6px; min-height: 18px; min-width: 0; }
+/* Which chat this is: Assistant (the everyday one) or a role-play story. */
+.mode-pill {
+  flex: none; padding: 1px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 650; letter-spacing: .02em; line-height: 16px; white-space: nowrap;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.mode-pill.story { color: #d9c2ff; background: rgba(150, 105, 255, .2); border-color: rgba(185, 150, 255, .45); }
+.app.light .mode-pill.story { color: #5a2fb8; background: rgba(120, 80, 230, .12); }
 .status.typing { color: var(--accent); opacity: 1; }
 .status.warn { color: #ffb380; opacity: 1; }
 /* Online: a little green light that breathes. */
@@ -787,6 +798,12 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 
 /* The pictures by mood on the character sheet (changed from the phone). */
 .pics-hint { font-size: 12.5px; opacity: .6; margin: -2px 10px 8px; }
+/* A setting that's switched elsewhere (the PC): just where it stands. */
+.switch-row.info .state {
+  flex: none; width: 10px; height: 10px; border-radius: 50%; margin: 0 8px;
+  background: color-mix(in srgb, var(--text) 28%, transparent);
+}
+.switch-row.info.is-on .state { background: #3fd97f; box-shadow: 0 0 6px rgba(63, 217, 127, .7); }
 .pic-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   gap: 10px 8px; padding: 0 4px 6px;

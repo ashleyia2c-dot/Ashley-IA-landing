@@ -39,7 +39,7 @@
       rewound: 'The conversation went back', undo: 'Undo',
       delete: 'Delete', delete_q: 'Delete this message?', deleted: 'Message deleted',
       leave_story: 'Leave', companions: 'Characters', stories: 'Role-play stories',
-      normal_chat: 'Normal chat', normal_chat_sub: 'Your everyday chat', ready_scenes: 'Ready scenes',
+      normal_chat: 'Assistant', normal_chat_sub: 'The default mode: chat, memory and help on your PC', mode_story: 'Story', remote_title: 'Actions on your PC', remote_on: 'On: in Assistant mode, what you ask for (a video, an app, a page…) happens on your PC.', remote_need_actions: 'On, but ⚡ Actions is off on the PC.', remote_off: 'Off. You turn it on at the PC, in the 📱 Mobile window; it needs ⚡ Actions.', ready_scenes: 'Ready scenes',
       saved_stories: 'Your stories', no_stories: 'No saved stories yet.', scene_starting: 'Starting the scene…',
       new_chat: 'New chat', new_chat_q: 'Start a new chat? The current one is saved to a file, and {name}’s memory stays as it is.',
       new_chat_done: 'New chat started',
@@ -82,7 +82,7 @@
       rewound: 'La conversación volvió atrás', undo: 'Deshacer',
       delete: 'Eliminar', delete_q: '¿Eliminar este mensaje?', deleted: 'Mensaje eliminado',
       leave_story: 'Salir', companions: 'Personajes', stories: 'Historias de rol',
-      normal_chat: 'Chat normal', normal_chat_sub: 'Tu chat de siempre', ready_scenes: 'Escenas listas',
+      normal_chat: 'Asistente', normal_chat_sub: 'El modo de siempre: charla, memoria y ayuda con tu PC', mode_story: 'Historia', remote_title: 'Acciones en tu PC', remote_on: 'Activado: en el modo Asistente, lo que pidas (un vídeo, una app, una web…) se hace en tu PC.', remote_need_actions: 'Activado, pero ⚡ Acciones está apagado en el PC.', remote_off: 'Desactivado. Se enciende en el PC, en la ventana 📱 Móvil, y necesita ⚡ Acciones.', ready_scenes: 'Escenas listas',
       saved_stories: 'Tus historias', no_stories: 'Aún no hay historias guardadas.', scene_starting: 'Empezando la escena…',
       new_chat: 'Nuevo chat', new_chat_q: '¿Empezar un chat nuevo? El actual se guarda en un archivo y la memoria de {name} se queda como está.',
       new_chat_done: 'Chat nuevo empezado',
@@ -125,7 +125,7 @@
       rewound: 'La conversation est revenue en arrière', undo: 'Annuler',
       delete: 'Supprimer', delete_q: 'Supprimer ce message ?', deleted: 'Message supprimé',
       leave_story: 'Quitter', companions: 'Personnages', stories: 'Histoires de jeu de rôle',
-      normal_chat: 'Chat normal', normal_chat_sub: 'Ton chat de tous les jours', ready_scenes: 'Scènes prêtes',
+      normal_chat: 'Assistant', normal_chat_sub: 'Le mode par défaut : discussion, mémoire et aide sur ton PC', mode_story: 'Histoire', remote_title: 'Actions sur ton PC', remote_on: 'Activé : en mode Assistant, ce que tu demandes (une vidéo, une appli, une page…) se fait sur ton PC.', remote_need_actions: 'Activé, mais ⚡ Actions est coupé sur le PC.', remote_off: 'Désactivé. Ça s’active sur le PC, dans la fenêtre 📱 Mobile, avec ⚡ Actions.', ready_scenes: 'Scènes prêtes',
       saved_stories: 'Tes histoires', no_stories: 'Pas encore d’histoire enregistrée.', scene_starting: 'La scène commence…',
       new_chat: 'Nouveau chat', new_chat_q: 'Commencer un nouveau chat ? L’actuel est gardé dans un fichier et la mémoire de {name} reste telle quelle.',
       new_chat_done: 'Nouveau chat commencé',
@@ -168,7 +168,7 @@
       rewound: '会話を戻しました', undo: '元に戻す',
       delete: '削除', delete_q: 'このメッセージを削除しますか？', deleted: 'メッセージを削除しました',
       leave_story: '終了', companions: 'キャラクター', stories: 'ロールプレイ',
-      normal_chat: '通常のチャット', normal_chat_sub: 'いつものチャット', ready_scenes: '用意されたシーン',
+      normal_chat: 'アシスタント', normal_chat_sub: '基本のモード：会話、記憶、PCのお手伝い', mode_story: 'ストーリー', remote_title: 'PCでのアクション', remote_on: 'オン：アシスタントモードで頼んだこと（動画、アプリ、ページ…）がPCで行われます。', remote_need_actions: 'オンですが、PCの⚡アクションがオフです。', remote_off: 'オフ。PCの📱モバイルの画面でオンにできます（⚡アクションが必要）。', ready_scenes: '用意されたシーン',
       saved_stories: 'あなたのストーリー', no_stories: '保存されたストーリーはまだありません。', scene_starting: 'シーンを始めています…',
       new_chat: '新しいチャット', new_chat_q: '新しいチャットを始めますか？今のチャットはファイルに保存され、{name}の記憶はそのまま残ります。',
       new_chat_done: '新しいチャットを始めました',
@@ -211,7 +211,7 @@
       rewound: 'Das Gespräch wurde zurückgesetzt', undo: 'Rückgängig',
       delete: 'Löschen', delete_q: 'Diese Nachricht löschen?', deleted: 'Nachricht gelöscht',
       leave_story: 'Verlassen', companions: 'Charaktere', stories: 'Rollenspiel-Geschichten',
-      normal_chat: 'Normaler Chat', normal_chat_sub: 'Dein alltäglicher Chat', ready_scenes: 'Fertige Szenen',
+      normal_chat: 'Assistenz', normal_chat_sub: 'Der Standardmodus: Gespräch, Gedächtnis und Hilfe am PC', mode_story: 'Geschichte', remote_title: 'Aktionen auf deinem PC', remote_on: 'An: Im Assistenz-Modus passiert, worum du bittest (ein Video, eine App, eine Seite…), auf deinem PC.', remote_need_actions: 'An, aber ⚡ Aktionen ist am PC aus.', remote_off: 'Aus. Du schaltest es am PC im 📱-Mobil-Fenster ein; es braucht ⚡ Aktionen.', ready_scenes: 'Fertige Szenen',
       saved_stories: 'Deine Geschichten', no_stories: 'Noch keine gespeicherten Geschichten.', scene_starting: 'Die Szene beginnt…',
       new_chat: 'Neuer Chat', new_chat_q: 'Einen neuen Chat beginnen? Der aktuelle wird in einer Datei gespeichert, das Gedächtnis von {name} bleibt, wie es ist.',
       new_chat_done: 'Neuer Chat begonnen',
@@ -254,7 +254,7 @@
       rewound: 'Разговор вернулся назад', undo: 'Отменить',
       delete: 'Удалить', delete_q: 'Удалить это сообщение?', deleted: 'Сообщение удалено',
       leave_story: 'Выйти', companions: 'Персонажи', stories: 'Ролевые истории',
-      normal_chat: 'Обычный чат', normal_chat_sub: 'Твой повседневный чат', ready_scenes: 'Готовые сцены',
+      normal_chat: 'Ассистент', normal_chat_sub: 'Основной режим: разговор, память и помощь с ПК', mode_story: 'История', remote_title: 'Действия на ПК', remote_on: 'Включено: в режиме Ассистента то, что ты просишь (видео, приложение, страница…), делается на ПК.', remote_need_actions: 'Включено, но на ПК выключены ⚡ Действия.', remote_off: 'Выключено. Включается на ПК в окне 📱 Телефон; нужны ⚡ Действия.', ready_scenes: 'Готовые сцены',
       saved_stories: 'Твои истории', no_stories: 'Сохранённых историй пока нет.', scene_starting: 'Начинаю сцену…',
       new_chat: 'Новый чат', new_chat_q: 'Начать новый чат? Текущий сохранится в файл, а память {name} останется как есть.',
       new_chat_done: 'Новый чат начат',
@@ -297,7 +297,7 @@
       rewound: '대화를 되돌렸어', undo: '되돌리기 취소',
       delete: '삭제', delete_q: '이 메시지를 삭제할까?', deleted: '메시지를 삭제했어',
       leave_story: '나가기', companions: '캐릭터', stories: '롤플레이 스토리',
-      normal_chat: '일반 채팅', normal_chat_sub: '평소 채팅', ready_scenes: '준비된 장면',
+      normal_chat: '어시스턴트', normal_chat_sub: '기본 모드: 대화, 기억, PC 도우미', mode_story: '스토리', remote_title: 'PC에서 액션', remote_on: '켜짐: 어시스턴트 모드에서 부탁한 것(영상, 앱, 페이지…)이 PC에서 실행돼.', remote_need_actions: '켜져 있지만 PC의 ⚡ 액션이 꺼져 있어.', remote_off: '꺼짐. PC의 📱 모바일 창에서 켤 수 있어. ⚡ 액션이 필요해.', ready_scenes: '준비된 장면',
       saved_stories: '내 스토리', no_stories: '저장된 스토리가 아직 없어.', scene_starting: '장면을 시작하는 중…',
       new_chat: '새 채팅', new_chat_q: '새 채팅을 시작할까? 지금 채팅은 파일로 저장되고, {name}의 기억은 그대로 남아.',
       new_chat_done: '새 채팅을 시작했어',
@@ -1133,6 +1133,12 @@
     input.placeholder = t('placeholder', { name: companion.name });
     $('story').hidden = !companion.story || !connected;
     $('story-title').textContent = companion.story ? '📖 ' + companion.story : '';
+    // Always in sight: the everyday Assistant chat or a role-play story.
+    const mode = $('mode');
+    mode.textContent = companion.story ? '📖 ' + t('mode_story') : t('normal_chat') + (c.pc_actions ? ' ⚡' : '');
+    mode.title = !companion.story && c.pc_actions ? t('remote_on') : '';
+    mode.className = 'mode-pill' + (companion.story ? ' story' : '');
+    mode.hidden = false;
     if (changed) {
       portraitCache.forEach((url) => URL.revokeObjectURL(url));
       portraitCache.clear();
@@ -3105,6 +3111,16 @@
         row('memory', t('set_memory'), t('set_memory_sub'), s.memory, 0);
         row('scene_everyday', t('set_scene_chat'), t('set_scene_chat_sub'), s.scene_everyday, 1);
         row('scene_stories', t('set_scene_stories'), t('set_scene_stories_sub'), s.scene_stories, 2);
+        // The PC's actions from here: switched on at the PC (📱 window) only.
+        const remote = document.createElement('div');
+        remote.className = 'switch-row info';
+        remote.style.animationDelay = '90ms';
+        remote.innerHTML = '<span class="grow"><span class="lab"></span><span class="sub"></span></span><span class="state"></span>';
+        remote.querySelector('.lab').textContent = '⚡ ' + t('remote_title');
+        remote.querySelector('.sub').textContent = !s.remote_actions ? t('remote_off')
+          : (s.pc_actions ? t('remote_on') : t('remote_need_actions'));
+        remote.classList.toggle('is-on', !!(s.remote_actions && s.pc_actions));
+        body.appendChild(remote);
         // Sounds live on this phone only (nothing to ask the PC).
         body.appendChild(menuLabel(t('sounds')));
         const sndHint = document.createElement('div');
