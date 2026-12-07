@@ -6,7 +6,8 @@
  * the chat every couple of seconds (only the changes come back) and sends what
  * you write. When the PC's address changes (every time Ashley starts), the
  * website's relay tells the page the new one. Everything the companion knows
- * stays on the PC.
+ * stays on the PC: the phone asks it to do things (switch companion, open a
+ * story, a new chat, edit the character) and the PC does them.
  */
 (function () {
   'use strict';
@@ -16,7 +17,7 @@
     en: {
       online: 'online', typing: 'typing…', reconnecting: 'reconnecting…', unreachable: 'PC not reachable',
       placeholder: 'Message {name}…', empty: 'Say something to {name}.', new_messages: 'New messages',
-      today: 'Today', yesterday: 'Yesterday', story: 'Story', picture: 'Picture (open it on the PC)',
+      today: 'Today', yesterday: 'Yesterday', picture: 'Picture (open it on the PC)',
       pair_title: 'Connect to your PC', pair_body: 'On your PC, open Ashley, press the 📱 Mobile button and point your phone’s camera at the code.',
       off_title: 'Phone access is off', off_body: 'Turn it on from the 📱 Mobile button in Ashley on your PC.',
       bad_title: 'This code no longer works', bad_body: 'It was changed on the PC. Scan the new code from the 📱 Mobile button.',
@@ -27,13 +28,37 @@
       err_access: 'Open Ashley on your PC to activate a license.', err_long: 'That message is too long.',
       err_network: 'No connection with your PC. Your message is back in the box.',
       memories: 'Memories', memories_empty: '{name} hasn’t saved anything about you yet.',
+      mem_pins: 'Pinned', mem_pin_ph: 'Something to always remember…', mem_pin_add: 'Pin', mem_tastes: 'Likes', mem_facts: 'About you',
       forget: 'Disconnect this phone', forget_confirm: 'Disconnect this phone? You’ll need to scan the code again.',
       menu: 'Menu', send: 'Send',
+      send_picture: 'Send a picture', listen: 'Listen', listen_stop: 'Stop', copy: 'Copy', copied: 'Copied', pin: 'Pin', unpin: 'Unpin', pinned: 'Pinned to memory', unpinned: 'Unpinned',
+      pins_full: 'The pins are full (20). Unpin one first.',
+      edit: 'Edit', edit_title: 'Edit message', save: 'Save', cancel: 'Cancel', saved: 'Saved',
+      redo: 'Redo', redoing: 'Writing another version…', rewind: 'Go back here',
+      rewind_q: 'Go back to this message? The later ones leave the chat and what was learned from them is undone. Pins stay.',
+      rewound: 'The conversation went back', undo: 'Undo',
+      delete: 'Delete', delete_q: 'Delete this message?', deleted: 'Message deleted',
+      leave_story: 'Leave', companions: 'Characters', stories: 'Role-play stories',
+      normal_chat: 'Normal chat', normal_chat_sub: 'Your everyday chat', ready_scenes: 'Ready scenes',
+      saved_stories: 'Your stories', no_stories: 'No saved stories yet.', scene_starting: 'Starting the scene…',
+      new_chat: 'New chat', new_chat_q: 'Start a new chat? The current one is saved to a file, and {name}’s memory stays as it is.',
+      new_chat_done: 'New chat started',
+      profile: 'Character sheet', f_name: 'Name', f_story: 'Backstory', f_behavior: 'Personality and behaviour',
+      f_relationship: 'Relationship with you', f_extra: 'Style notes', f_examples: 'Example dialogue',
+      personality: 'Ashley’s style', personality_hint: 'How you’d like her to talk. Her core rules stay as they are.',
+      you: 'You', you_persona: 'About you', you_persona_hint: 'What the companion should know about you (500 characters).',
+      you_address: 'How should they call you?', you_address_hint: 'A name or how you’d like to be treated.',
+      settings: 'Settings', set_memory: 'Long-term memory', set_memory_sub: 'Remembers things about you from one chat to the next.',
+      set_scene_chat: 'Background by place', set_scene_chat_sub: 'The chat’s background follows where you are.',
+      set_scene_stories: 'Background by place in stories', set_scene_stories_sub: 'On by default in role-play stories.',
+      needs_vision: 'Your model can’t see pictures. Pick one with vision on the PC.', pic_failed: 'Couldn’t read that picture.',
+      applying: 'One moment…', not_here: 'Not available here.', failed: 'That didn’t work. Try again.',
+      portrait: 'Portrait', version: 'Version',
     },
     es: {
       online: 'en línea', typing: 'escribiendo…', reconnecting: 'reconectando…', unreachable: 'PC no disponible',
       placeholder: 'Escribe a {name}…', empty: 'Dile algo a {name}.', new_messages: 'Mensajes nuevos',
-      today: 'Hoy', yesterday: 'Ayer', story: 'Historia', picture: 'Imagen (ábrela en el PC)',
+      today: 'Hoy', yesterday: 'Ayer', picture: 'Imagen (ábrela en el PC)',
       pair_title: 'Conecta con tu PC', pair_body: 'En tu PC, abre Ashley, pulsa el botón 📱 Móvil y apunta la cámara del móvil al código.',
       off_title: 'El móvil está apagado', off_body: 'Actívalo desde el botón 📱 Móvil de Ashley en tu PC.',
       bad_title: 'Este código ya no vale', bad_body: 'Se cambió en el PC. Escanea el código nuevo desde el botón 📱 Móvil.',
@@ -44,13 +69,37 @@
       err_access: 'Abre Ashley en tu PC para activar una licencia.', err_long: 'Ese mensaje es demasiado largo.',
       err_network: 'Sin conexión con tu PC. Tu mensaje ha vuelto a la caja.',
       memories: 'Recuerdos', memories_empty: '{name} todavía no ha guardado nada de ti.',
+      mem_pins: 'Fijados', mem_pin_ph: 'Algo que deba recordar siempre…', mem_pin_add: 'Fijar', mem_tastes: 'Gustos', mem_facts: 'Sobre ti',
       forget: 'Desconectar este móvil', forget_confirm: '¿Desconectar este móvil? Tendrás que volver a escanear el código.',
       menu: 'Menú', send: 'Enviar',
+      send_picture: 'Enviar una imagen', listen: 'Escuchar', listen_stop: 'Parar', copy: 'Copiar', copied: 'Copiado', pin: 'Fijar', unpin: 'Quitar fijado', pinned: 'Fijado en la memoria', unpinned: 'Ya no está fijado',
+      pins_full: 'Los fijados están llenos (20). Quita uno antes.',
+      edit: 'Editar', edit_title: 'Editar mensaje', save: 'Guardar', cancel: 'Cancelar', saved: 'Guardado',
+      redo: 'Rehacer', redoing: 'Escribiendo otra versión…', rewind: 'Volver aquí',
+      rewind_q: '¿Volver a este mensaje? Los posteriores salen del chat y se olvida lo aprendido en ellos. Los fijados se quedan.',
+      rewound: 'La conversación volvió atrás', undo: 'Deshacer',
+      delete: 'Eliminar', delete_q: '¿Eliminar este mensaje?', deleted: 'Mensaje eliminado',
+      leave_story: 'Salir', companions: 'Personajes', stories: 'Historias de rol',
+      normal_chat: 'Chat normal', normal_chat_sub: 'Tu chat de siempre', ready_scenes: 'Escenas listas',
+      saved_stories: 'Tus historias', no_stories: 'Aún no hay historias guardadas.', scene_starting: 'Empezando la escena…',
+      new_chat: 'Nuevo chat', new_chat_q: '¿Empezar un chat nuevo? El actual se guarda en un archivo y la memoria de {name} se queda como está.',
+      new_chat_done: 'Chat nuevo empezado',
+      profile: 'Ficha del personaje', f_name: 'Nombre', f_story: 'Historia', f_behavior: 'Personalidad y forma de ser',
+      f_relationship: 'Relación contigo', f_extra: 'Notas de estilo', f_examples: 'Ejemplos de diálogo',
+      personality: 'Estilo de Ashley', personality_hint: 'Cómo quieres que hable. Sus reglas básicas no se tocan.',
+      you: 'Tú', you_persona: 'Sobre ti', you_persona_hint: 'Lo que el companion debe saber de ti (500 caracteres).',
+      you_address: '¿Cómo quieres que te llame?', you_address_hint: 'Un nombre o cómo quieres que te trate.',
+      settings: 'Ajustes', set_memory: 'Memoria a largo plazo', set_memory_sub: 'Recuerda cosas de ti de un chat a otro.',
+      set_scene_chat: 'Fondo según el lugar', set_scene_chat_sub: 'El fondo del chat sigue el sitio donde estáis.',
+      set_scene_stories: 'Fondo según el lugar en historias', set_scene_stories_sub: 'Encendido de serie en las historias de rol.',
+      needs_vision: 'Tu modelo no ve imágenes. Elige uno con visión en el PC.', pic_failed: 'No pude leer esa imagen.',
+      applying: 'Un momento…', not_here: 'Aquí no está disponible.', failed: 'No se pudo. Prueba otra vez.',
+      portrait: 'Retrato', version: 'Versión',
     },
     fr: {
       online: 'en ligne', typing: 'écrit…', reconnecting: 'reconnexion…', unreachable: 'PC injoignable',
       placeholder: 'Écris à {name}…', empty: 'Dis quelque chose à {name}.', new_messages: 'Nouveaux messages',
-      today: 'Aujourd’hui', yesterday: 'Hier', story: 'Histoire', picture: 'Image (ouvre-la sur le PC)',
+      today: 'Aujourd’hui', yesterday: 'Hier', picture: 'Image (ouvre-la sur le PC)',
       pair_title: 'Connecte-toi à ton PC', pair_body: 'Sur ton PC, ouvre Ashley, appuie sur le bouton 📱 Mobile et pointe l’appareil photo du téléphone vers le code.',
       off_title: 'Le téléphone est désactivé', off_body: 'Active-le depuis le bouton 📱 Mobile d’Ashley sur ton PC.',
       bad_title: 'Ce code ne marche plus', bad_body: 'Il a été changé sur le PC. Scanne le nouveau code depuis le bouton 📱 Mobile.',
@@ -61,13 +110,37 @@
       err_access: 'Ouvre Ashley sur ton PC pour activer une licence.', err_long: 'Ce message est trop long.',
       err_network: 'Pas de connexion avec ton PC. Ton message est revenu dans la zone de texte.',
       memories: 'Souvenirs', memories_empty: '{name} n’a encore rien gardé sur toi.',
+      mem_pins: 'Épinglés', mem_pin_ph: 'À ne jamais oublier…', mem_pin_add: 'Épingler', mem_tastes: 'Goûts', mem_facts: 'Sur toi',
       forget: 'Déconnecter ce téléphone', forget_confirm: 'Déconnecter ce téléphone ? Il faudra rescanner le code.',
       menu: 'Menu', send: 'Envoyer',
+      send_picture: 'Envoyer une image', listen: 'Écouter', listen_stop: 'Arrêter', copy: 'Copier', copied: 'Copié', pin: 'Épingler', unpin: 'Désépingler', pinned: 'Épinglé dans la mémoire', unpinned: 'Désépinglé',
+      pins_full: 'Les épingles sont pleines (20). Retires-en une d’abord.',
+      edit: 'Modifier', edit_title: 'Modifier le message', save: 'Enregistrer', cancel: 'Annuler', saved: 'Enregistré',
+      redo: 'Refaire', redoing: 'Écriture d’une autre version…', rewind: 'Revenir ici',
+      rewind_q: 'Revenir à ce message ? Les suivants quittent le chat et ce qui y a été appris est oublié. Les épingles restent.',
+      rewound: 'La conversation est revenue en arrière', undo: 'Annuler',
+      delete: 'Supprimer', delete_q: 'Supprimer ce message ?', deleted: 'Message supprimé',
+      leave_story: 'Quitter', companions: 'Personnages', stories: 'Histoires de jeu de rôle',
+      normal_chat: 'Chat normal', normal_chat_sub: 'Ton chat de tous les jours', ready_scenes: 'Scènes prêtes',
+      saved_stories: 'Tes histoires', no_stories: 'Pas encore d’histoire enregistrée.', scene_starting: 'La scène commence…',
+      new_chat: 'Nouveau chat', new_chat_q: 'Commencer un nouveau chat ? L’actuel est gardé dans un fichier et la mémoire de {name} reste telle quelle.',
+      new_chat_done: 'Nouveau chat commencé',
+      profile: 'Fiche du personnage', f_name: 'Nom', f_story: 'Histoire', f_behavior: 'Personnalité et comportement',
+      f_relationship: 'Relation avec toi', f_extra: 'Notes de style', f_examples: 'Exemples de dialogue',
+      personality: 'Le style d’Ashley', personality_hint: 'Comment tu veux qu’elle parle. Ses règles de base ne changent pas.',
+      you: 'Toi', you_persona: 'À propos de toi', you_persona_hint: 'Ce que le compagnon doit savoir sur toi (500 caractères).',
+      you_address: 'Comment veux-tu qu’on t’appelle ?', you_address_hint: 'Un prénom ou la façon dont tu veux être traité.',
+      settings: 'Réglages', set_memory: 'Mémoire à long terme', set_memory_sub: 'Se souvient de toi d’un chat à l’autre.',
+      set_scene_chat: 'Fond selon le lieu', set_scene_chat_sub: 'Le fond du chat suit l’endroit où vous êtes.',
+      set_scene_stories: 'Fond selon le lieu dans les histoires', set_scene_stories_sub: 'Activé par défaut dans les histoires.',
+      needs_vision: 'Ton modèle ne voit pas les images. Choisis-en un avec vision sur le PC.', pic_failed: 'Impossible de lire cette image.',
+      applying: 'Un instant…', not_here: 'Pas disponible ici.', failed: 'Ça n’a pas marché. Réessaie.',
+      portrait: 'Portrait', version: 'Version',
     },
     ja: {
       online: 'オンライン', typing: '入力中…', reconnecting: '再接続中…', unreachable: 'PCに接続できません',
       placeholder: '{name}にメッセージ…', empty: '{name}に話しかけてみよう。', new_messages: '新しいメッセージ',
-      today: '今日', yesterday: '昨日', story: 'ストーリー', picture: '画像（PCで開いてください）',
+      today: '今日', yesterday: '昨日', picture: '画像（PCで開いてください）',
       pair_title: 'PCに接続', pair_body: 'PCでAshleyを開き、📱 モバイルボタンを押して、スマホのカメラをコードに向けてください。',
       off_title: 'スマホ接続はオフです', off_body: 'PCのAshleyの📱 モバイルボタンからオンにしてください。',
       bad_title: 'このコードはもう使えません', bad_body: 'PCで変更されました。📱 モバイルボタンから新しいコードを読み取ってください。',
@@ -77,14 +150,38 @@
       err_busy: '返事が終わるまで待ってください。', err_trial: 'トライアルが終了しました。PCでAshleyを開いて解除してください。',
       err_access: 'PCでAshleyを開いてライセンスを有効にしてください。', err_long: 'メッセージが長すぎます。',
       err_network: 'PCと接続できません。メッセージは入力欄に戻しました。',
-      memories: '記憶', memories_empty: '{name}はまだあなたについて何も覚えていません。',
+      memories: '思い出', memories_empty: '{name}はまだあなたについて何も覚えていません。',
+      mem_pins: 'ピン留め', mem_pin_ph: 'ずっと覚えていてほしいこと…', mem_pin_add: 'ピン留め', mem_tastes: '好きなもの', mem_facts: 'あなたについて',
       forget: 'このスマホの接続を切る', forget_confirm: 'このスマホの接続を切りますか？もう一度コードを読み取る必要があります。',
       menu: 'メニュー', send: '送信',
+      send_picture: '画像を送る', listen: '読み上げ', listen_stop: '停止', copy: 'コピー', copied: 'コピーしました', pin: 'ピン留め', unpin: 'ピンを外す', pinned: '記憶にピン留めしました', unpinned: 'ピンを外しました',
+      pins_full: 'ピン留めがいっぱいです（20件）。先にどれかを外してください。',
+      edit: '編集', edit_title: 'メッセージを編集', save: '保存', cancel: 'キャンセル', saved: '保存しました',
+      redo: 'やり直す', redoing: '別のバージョンを書いています…', rewind: 'ここまで戻る',
+      rewind_q: 'このメッセージまで戻りますか？それ以降のメッセージはチャットから消え、そこで覚えたことも忘れます。ピン留めは残ります。',
+      rewound: '会話を戻しました', undo: '元に戻す',
+      delete: '削除', delete_q: 'このメッセージを削除しますか？', deleted: 'メッセージを削除しました',
+      leave_story: '終了', companions: 'キャラクター', stories: 'ロールプレイ',
+      normal_chat: '通常のチャット', normal_chat_sub: 'いつものチャット', ready_scenes: '用意されたシーン',
+      saved_stories: 'あなたのストーリー', no_stories: '保存されたストーリーはまだありません。', scene_starting: 'シーンを始めています…',
+      new_chat: '新しいチャット', new_chat_q: '新しいチャットを始めますか？今のチャットはファイルに保存され、{name}の記憶はそのまま残ります。',
+      new_chat_done: '新しいチャットを始めました',
+      profile: 'キャラクターシート', f_name: '名前', f_story: '経歴', f_behavior: '性格とふるまい',
+      f_relationship: 'あなたとの関係', f_extra: 'スタイルのメモ', f_examples: '会話の例',
+      personality: 'Ashleyのスタイル', personality_hint: 'どう話してほしいか。基本のルールは変わりません。',
+      you: 'あなた', you_persona: 'あなたについて', you_persona_hint: 'コンパニオンに知っておいてほしいこと（500文字）。',
+      you_address: 'なんと呼んでほしいですか？', you_address_hint: '名前や、どう接してほしいか。',
+      settings: '設定', set_memory: '長期記憶', set_memory_sub: 'チャットをまたいであなたのことを覚えます。',
+      set_scene_chat: '場所に合わせた背景', set_scene_chat_sub: 'チャットの背景がいる場所に合わせて変わります。',
+      set_scene_stories: 'ストーリーで場所に合わせた背景', set_scene_stories_sub: 'ロールプレイではデフォルトでオン。',
+      needs_vision: 'このモデルは画像を見られません。PCで画像対応のモデルを選んでください。', pic_failed: 'その画像を読み込めませんでした。',
+      applying: '少々お待ちください…', not_here: 'ここでは使えません。', failed: 'うまくいきませんでした。もう一度試してください。',
+      portrait: 'ポートレート', version: 'バージョン',
     },
     de: {
       online: 'online', typing: 'schreibt…', reconnecting: 'verbinde neu…', unreachable: 'PC nicht erreichbar',
       placeholder: 'Nachricht an {name}…', empty: 'Sag {name} etwas.', new_messages: 'Neue Nachrichten',
-      today: 'Heute', yesterday: 'Gestern', story: 'Geschichte', picture: 'Bild (am PC öffnen)',
+      today: 'Heute', yesterday: 'Gestern', picture: 'Bild (am PC öffnen)',
       pair_title: 'Mit deinem PC verbinden', pair_body: 'Öffne Ashley am PC, drück den Button 📱 Mobil und richte die Handykamera auf den Code.',
       off_title: 'Handyzugang ist aus', off_body: 'Schalte ihn über den Button 📱 Mobil in Ashley am PC ein.',
       bad_title: 'Dieser Code gilt nicht mehr', bad_body: 'Er wurde am PC geändert. Scanne den neuen Code über den Button 📱 Mobil.',
@@ -95,13 +192,37 @@
       err_access: 'Öffne Ashley am PC, um eine Lizenz zu aktivieren.', err_long: 'Diese Nachricht ist zu lang.',
       err_network: 'Keine Verbindung zum PC. Deine Nachricht ist wieder im Feld.',
       memories: 'Erinnerungen', memories_empty: '{name} hat sich noch nichts über dich gemerkt.',
+      mem_pins: 'Angeheftet', mem_pin_ph: 'Was nie vergessen werden soll…', mem_pin_add: 'Anheften', mem_tastes: 'Vorlieben', mem_facts: 'Über dich',
       forget: 'Dieses Handy trennen', forget_confirm: 'Dieses Handy trennen? Du musst den Code dann neu scannen.',
       menu: 'Menü', send: 'Senden',
+      send_picture: 'Bild senden', listen: 'Anhören', listen_stop: 'Stopp', copy: 'Kopieren', copied: 'Kopiert', pin: 'Anheften', unpin: 'Lösen', pinned: 'Im Gedächtnis angeheftet', unpinned: 'Nicht mehr angeheftet',
+      pins_full: 'Die Anheftungen sind voll (20). Löse zuerst eine.',
+      edit: 'Bearbeiten', edit_title: 'Nachricht bearbeiten', save: 'Speichern', cancel: 'Abbrechen', saved: 'Gespeichert',
+      redo: 'Neu schreiben', redoing: 'Eine andere Version wird geschrieben…', rewind: 'Hierher zurück',
+      rewind_q: 'Zu dieser Nachricht zurück? Die späteren verlassen den Chat und was daraus gelernt wurde, wird vergessen. Angeheftetes bleibt.',
+      rewound: 'Das Gespräch wurde zurückgesetzt', undo: 'Rückgängig',
+      delete: 'Löschen', delete_q: 'Diese Nachricht löschen?', deleted: 'Nachricht gelöscht',
+      leave_story: 'Verlassen', companions: 'Charaktere', stories: 'Rollenspiel-Geschichten',
+      normal_chat: 'Normaler Chat', normal_chat_sub: 'Dein alltäglicher Chat', ready_scenes: 'Fertige Szenen',
+      saved_stories: 'Deine Geschichten', no_stories: 'Noch keine gespeicherten Geschichten.', scene_starting: 'Die Szene beginnt…',
+      new_chat: 'Neuer Chat', new_chat_q: 'Einen neuen Chat beginnen? Der aktuelle wird in einer Datei gespeichert, das Gedächtnis von {name} bleibt, wie es ist.',
+      new_chat_done: 'Neuer Chat begonnen',
+      profile: 'Charakterbogen', f_name: 'Name', f_story: 'Hintergrund', f_behavior: 'Persönlichkeit und Verhalten',
+      f_relationship: 'Beziehung zu dir', f_extra: 'Stil-Notizen', f_examples: 'Beispieldialog',
+      personality: 'Ashleys Stil', personality_hint: 'Wie sie sprechen soll. Ihre Grundregeln bleiben, wie sie sind.',
+      you: 'Du', you_persona: 'Über dich', you_persona_hint: 'Was der Companion über dich wissen soll (500 Zeichen).',
+      you_address: 'Wie soll man dich nennen?', you_address_hint: 'Ein Name oder wie du behandelt werden möchtest.',
+      settings: 'Einstellungen', set_memory: 'Langzeitgedächtnis', set_memory_sub: 'Merkt sich Dinge über dich von Chat zu Chat.',
+      set_scene_chat: 'Hintergrund nach Ort', set_scene_chat_sub: 'Der Hintergrund folgt dem Ort, an dem ihr seid.',
+      set_scene_stories: 'Hintergrund nach Ort in Geschichten', set_scene_stories_sub: 'In Rollenspiel-Geschichten standardmäßig an.',
+      needs_vision: 'Dein Modell sieht keine Bilder. Wähle am PC eines mit Bildverständnis.', pic_failed: 'Das Bild konnte nicht gelesen werden.',
+      applying: 'Einen Moment…', not_here: 'Hier nicht verfügbar.', failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
+      portrait: 'Porträt', version: 'Version',
     },
     ru: {
       online: 'в сети', typing: 'печатает…', reconnecting: 'переподключение…', unreachable: 'ПК недоступен',
       placeholder: 'Сообщение для {name}…', empty: 'Скажи что-нибудь {name}.', new_messages: 'Новые сообщения',
-      today: 'Сегодня', yesterday: 'Вчера', story: 'История', picture: 'Изображение (открой на ПК)',
+      today: 'Сегодня', yesterday: 'Вчера', picture: 'Изображение (открой на ПК)',
       pair_title: 'Подключись к ПК', pair_body: 'На ПК открой Ashley, нажми кнопку 📱 Мобиль и наведи камеру телефона на код.',
       off_title: 'Доступ с телефона выключен', off_body: 'Включи его кнопкой 📱 Мобиль в Ashley на ПК.',
       bad_title: 'Этот код больше не работает', bad_body: 'Его сменили на ПК. Отсканируй новый код с кнопки 📱 Мобиль.',
@@ -112,13 +233,37 @@
       err_access: 'Открой Ashley на ПК, чтобы активировать лицензию.', err_long: 'Сообщение слишком длинное.',
       err_network: 'Нет связи с ПК. Твоё сообщение вернулось в поле.',
       memories: 'Воспоминания', memories_empty: '{name} пока ничего о тебе не запомнила.',
+      mem_pins: 'Закреплённое', mem_pin_ph: 'Что стоит помнить всегда…', mem_pin_add: 'Закрепить', mem_tastes: 'Вкусы', mem_facts: 'О тебе',
       forget: 'Отключить этот телефон', forget_confirm: 'Отключить этот телефон? Код придётся сканировать заново.',
       menu: 'Меню', send: 'Отправить',
+      send_picture: 'Отправить изображение', listen: 'Озвучить', listen_stop: 'Стоп', copy: 'Копировать', copied: 'Скопировано', pin: 'Закрепить', unpin: 'Открепить', pinned: 'Закреплено в памяти', unpinned: 'Откреплено',
+      pins_full: 'Закрепов уже 20. Сначала открепи один.',
+      edit: 'Изменить', edit_title: 'Изменить сообщение', save: 'Сохранить', cancel: 'Отмена', saved: 'Сохранено',
+      redo: 'Переписать', redoing: 'Пишу другой вариант…', rewind: 'Вернуться сюда',
+      rewind_q: 'Вернуться к этому сообщению? Более поздние уйдут из чата, а то, что из них узнано, забудется. Закрепы останутся.',
+      rewound: 'Разговор вернулся назад', undo: 'Отменить',
+      delete: 'Удалить', delete_q: 'Удалить это сообщение?', deleted: 'Сообщение удалено',
+      leave_story: 'Выйти', companions: 'Персонажи', stories: 'Ролевые истории',
+      normal_chat: 'Обычный чат', normal_chat_sub: 'Твой повседневный чат', ready_scenes: 'Готовые сцены',
+      saved_stories: 'Твои истории', no_stories: 'Сохранённых историй пока нет.', scene_starting: 'Начинаю сцену…',
+      new_chat: 'Новый чат', new_chat_q: 'Начать новый чат? Текущий сохранится в файл, а память {name} останется как есть.',
+      new_chat_done: 'Новый чат начат',
+      profile: 'Анкета персонажа', f_name: 'Имя', f_story: 'Предыстория', f_behavior: 'Характер и поведение',
+      f_relationship: 'Отношения с тобой', f_extra: 'Заметки о стиле', f_examples: 'Примеры диалога',
+      personality: 'Стиль Ashley', personality_hint: 'Как ты хочешь, чтобы она говорила. Её основные правила не меняются.',
+      you: 'Ты', you_persona: 'О тебе', you_persona_hint: 'Что компаньон должен знать о тебе (500 символов).',
+      you_address: 'Как тебя называть?', you_address_hint: 'Имя или то, как к тебе обращаться.',
+      settings: 'Настройки', set_memory: 'Долгосрочная память', set_memory_sub: 'Помнит о тебе от одного чата к другому.',
+      set_scene_chat: 'Фон по месту', set_scene_chat_sub: 'Фон чата следует за тем, где вы находитесь.',
+      set_scene_stories: 'Фон по месту в историях', set_scene_stories_sub: 'В ролевых историях включён по умолчанию.',
+      needs_vision: 'Твоя модель не видит изображения. Выбери на ПК модель со зрением.', pic_failed: 'Не удалось прочитать это изображение.',
+      applying: 'Секунду…', not_here: 'Здесь недоступно.', failed: 'Не получилось. Попробуй ещё раз.',
+      portrait: 'Портрет', version: 'Версия',
     },
     ko: {
       online: '온라인', typing: '입력 중…', reconnecting: '다시 연결 중…', unreachable: 'PC에 연결할 수 없음',
       placeholder: '{name}에게 메시지…', empty: '{name}에게 말을 걸어 봐.', new_messages: '새 메시지',
-      today: '오늘', yesterday: '어제', story: '스토리', picture: '이미지 (PC에서 열어 줘)',
+      today: '오늘', yesterday: '어제', picture: '이미지 (PC에서 열어 줘)',
       pair_title: 'PC에 연결하기', pair_body: 'PC에서 Ashley를 열고 📱 모바일 버튼을 누른 다음, 휴대폰 카메라를 코드에 비춰.',
       off_title: '휴대폰 연결이 꺼져 있어', off_body: 'PC의 Ashley에서 📱 모바일 버튼으로 켜 줘.',
       bad_title: '이 코드는 더 이상 안 돼', bad_body: 'PC에서 바뀌었어. 📱 모바일 버튼에서 새 코드를 스캔해 줘.',
@@ -128,9 +273,33 @@
       err_busy: '답이 끝날 때까지 기다려 줘.', err_trial: '체험이 끝났어. PC에서 Ashley를 열어 잠금을 풀어 줘.',
       err_access: 'PC에서 Ashley를 열어 라이선스를 활성화해 줘.', err_long: '메시지가 너무 길어.',
       err_network: 'PC와 연결이 안 돼. 메시지는 입력창으로 돌려놨어.',
-      memories: '기억', memories_empty: '{name}은(는) 아직 너에 대해 저장한 게 없어.',
+      memories: '추억', memories_empty: '{name}은(는) 아직 너에 대해 저장한 게 없어.',
+      mem_pins: '고정', mem_pin_ph: '늘 기억했으면 하는 것…', mem_pin_add: '고정', mem_tastes: '좋아하는 것', mem_facts: '너에 대해',
       forget: '이 휴대폰 연결 끊기', forget_confirm: '이 휴대폰 연결을 끊을까? 코드를 다시 스캔해야 해.',
       menu: '메뉴', send: '보내기',
+      send_picture: '이미지 보내기', listen: '듣기', listen_stop: '멈추기', copy: '복사', copied: '복사했어', pin: '고정', unpin: '고정 해제', pinned: '기억에 고정했어', unpinned: '고정을 해제했어',
+      pins_full: '고정이 가득 찼어 (20개). 먼저 하나를 해제해 줘.',
+      edit: '수정', edit_title: '메시지 수정', save: '저장', cancel: '취소', saved: '저장했어',
+      redo: '다시 쓰기', redoing: '다른 버전을 쓰는 중…', rewind: '여기로 돌아가기',
+      rewind_q: '이 메시지로 돌아갈까? 그 뒤의 메시지는 채팅에서 빠지고, 거기서 배운 것도 잊어. 고정은 그대로야.',
+      rewound: '대화를 되돌렸어', undo: '되돌리기 취소',
+      delete: '삭제', delete_q: '이 메시지를 삭제할까?', deleted: '메시지를 삭제했어',
+      leave_story: '나가기', companions: '캐릭터', stories: '롤플레이 스토리',
+      normal_chat: '일반 채팅', normal_chat_sub: '평소 채팅', ready_scenes: '준비된 장면',
+      saved_stories: '내 스토리', no_stories: '저장된 스토리가 아직 없어.', scene_starting: '장면을 시작하는 중…',
+      new_chat: '새 채팅', new_chat_q: '새 채팅을 시작할까? 지금 채팅은 파일로 저장되고, {name}의 기억은 그대로 남아.',
+      new_chat_done: '새 채팅을 시작했어',
+      profile: '캐릭터 시트', f_name: '이름', f_story: '배경 이야기', f_behavior: '성격과 행동',
+      f_relationship: '너와의 관계', f_extra: '스타일 메모', f_examples: '대화 예시',
+      personality: 'Ashley의 스타일', personality_hint: '어떻게 말했으면 좋겠는지. 기본 규칙은 그대로야.',
+      you: '나', you_persona: '나에 대해', you_persona_hint: '컴패니언이 알아야 할 너에 대한 것 (500자).',
+      you_address: '뭐라고 불러 줄까?', you_address_hint: '이름이나 어떻게 대해 줬으면 하는지.',
+      settings: '설정', set_memory: '장기 기억', set_memory_sub: '채팅이 바뀌어도 너에 대한 걸 기억해.',
+      set_scene_chat: '장소에 맞춘 배경', set_scene_chat_sub: '채팅 배경이 있는 장소를 따라가.',
+      set_scene_stories: '스토리에서 장소에 맞춘 배경', set_scene_stories_sub: '롤플레이 스토리에서는 기본으로 켜져 있어.',
+      needs_vision: '지금 모델은 이미지를 못 봐. PC에서 이미지를 볼 수 있는 모델을 골라 줘.', pic_failed: '그 이미지를 읽지 못했어.',
+      applying: '잠깐만…', not_here: '여기서는 쓸 수 없어.', failed: '잘 안 됐어. 다시 해 봐.',
+      portrait: '초상화', version: '버전',
     },
   };
 
@@ -141,6 +310,7 @@
     lang: 'ashley.m.lang',
     chat: 'ashley.m.chat',
     draft: 'ashley.m.draft',
+    stage: 'ashley.m.stage',
   };
   const store = {
     get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
@@ -155,6 +325,8 @@
     if (vars) for (const [k, v] of Object.entries(vars)) s = s.split('{' + k + '}').join(v);
     return s;
   };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const buzz = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch { /* not allowed */ } };
 
   // ── State ───────────────────────────────────────────────────────────
   // The page normally lives on Ashley's website; the PC also serves a copy
@@ -168,10 +340,12 @@
   let relayAskedAt = 0;
   let rev = '';
   let messages = [];         // the chat as the PC has it
-  let pending = null;        // {text, at}: sent, not yet in the PC's chat
+  let pins = new Set();      // ids of pinned messages
+  let pending = null;        // {text, image, at}: sent, not yet in the PC's chat
   let sending = false;
-  let replying = false;      // the PC is writing a phone reply
-  let companion = { key: 'ashley', name: 'Ashley' };
+  let replying = false;      // the PC is writing a reply (or a new version)
+  let companion = { key: 'ashley', name: 'Ashley', story: '' };
+  let lookKey = '';
   let avatarFor = '';
   let avatarUrl = '';
   let failures = 0;
@@ -179,7 +353,12 @@
   let polling = false;
   let pinned = true;         // the chat sits at the newest message
   let seen = new Set();      // ids already drawn (new ones get the entry animation)
+  let justSent = false;      // the next own message pops instead of sliding
   let connected = false;
+  let options = null;        // /api/mobile/options, for the menus
+  let attachment = '';       // a picture waiting to be sent (data URL)
+  let stageOpen = store.get(K.stage) !== '0';
+  let typingFocus = false;
 
   const $ = (id) => document.getElementById(id);
   const app = $('app');
@@ -191,8 +370,6 @@
   const newPill = $('new-pill');
 
   // ── The keyboard never covers the box you type in ───────────────────
-  // The page is sized to the visible part of the screen (visualViewport),
-  // and if you were at the newest message you stay there while it resizes.
   function fitViewport() {
     const vv = window.visualViewport;
     if (!vv) return;
@@ -211,9 +388,7 @@
     return chat.scrollHeight - chat.scrollTop - chat.clientHeight < 90;
   }
   function toBottom(smooth) {
-    const go = () => {
-      chat.scrollTo({ top: chat.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
-    };
+    const go = () => chat.scrollTo({ top: chat.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
     go();
     requestAnimationFrame(go);
     pinned = true;
@@ -223,10 +398,12 @@
     pinned = nearBottom();
     if (pinned) newPill.hidden = true;
   }, { passive: true });
-  // Pictures and fonts arriving late grow the chat: keep the newest message
-  // in view if that's where you were.
+  // Pictures arriving late, the portrait folding, the keyboard: the chat
+  // changes size; keep the newest message in view if that's where you were.
   if ('ResizeObserver' in window) {
-    new ResizeObserver(() => { if (pinned) toBottom(false); }).observe(inner);
+    const ro = new ResizeObserver(() => { if (pinned) toBottom(false); });
+    ro.observe(inner);
+    ro.observe(chat);
   }
   newPill.addEventListener('click', () => toBottom(true));
 
@@ -258,6 +435,42 @@
       return `<p>${lines.join('<br>')}</p>`;
     }).join('');
   }
+  // Reading a reply aloud with the phone's own voice (free, nothing sent
+  // anywhere). The *acotaciones* are skipped, as the PC's voice does.
+  const SPEECH_LANG = { en: 'en-US', es: 'es-ES', fr: 'fr-FR', ja: 'ja-JP', de: 'de-DE', ru: 'ru-RU', ko: 'ko-KR' };
+  const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  let speakingId = '';
+  function speakText(text) {
+    return String(text || '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/\*[^*]+\*/g, ' ')
+      .replace(/\*/g, ' ')
+      .replace(/[_~`#>]+/g, ' ')
+      .replace(/https?:\/\/\S+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function stopSpeaking() {
+    speakingId = '';
+    try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
+  }
+  function speak(m) {
+    stopSpeaking();
+    const text = speakText(m.content);
+    if (!text) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = SPEECH_LANG[lang] || 'en-US';
+    const voices = window.speechSynthesis.getVoices() || [];
+    const v = voices.find((x) => x.lang && x.lang.toLowerCase().startsWith(u.lang.slice(0, 2)));
+    if (v) u.voice = v;
+    speakingId = m.id;
+    u.onend = u.onerror = () => { if (speakingId === m.id) speakingId = ''; };
+    window.speechSynthesis.speak(u);
+  }
+
+  function plain(text) {
+    return String(text || '').replace(/\*\*?([^*]+)\*\*?/g, '$1').trim();
+  }
 
   // ── Times ───────────────────────────────────────────────────────────
   function parseTs(ts) {
@@ -277,11 +490,24 @@
     try { return d.toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'short' }); } catch { return d.toDateString(); }
   }
 
+  // ── Which messages allow what (same rules as the PC's message bar) ──
+  function lastAssistantId() {
+    for (let i = messages.length - 1; i >= 0; i--) if (messages[i].role === 'assistant') return messages[i].id;
+    return '';
+  }
+  function regenerableId() {
+    let idx = -1;
+    for (let i = messages.length - 1; i >= 0; i--) if (messages[i].role === 'assistant') { idx = i; break; }
+    if (idx < 0) return '';
+    if (messages.slice(idx + 1).some((m) => m.role === 'user')) return '';
+    return messages.slice(0, idx).some((m) => m.role === 'user') ? messages[idx].id : '';
+  }
+
   // ── Drawing the chat ────────────────────────────────────────────────
   function visibleList() {
     const list = messages.slice();
     if (pending) {
-      list.push({ id: 'pending', role: 'user', content: pending.text, ts: pending.at, pending: true });
+      list.push({ id: 'pending', role: 'user', content: pending.text, image: pending.image, ts: pending.at, pending: true });
     }
     return list;
   }
@@ -289,9 +515,11 @@
   function render(opts) {
     const force = opts && opts.forceBottom;
     const stay = force || pinned || nearBottom();
-    const prevCount = inner.querySelectorAll('[data-id]').length;
+    const hadAny = inner.querySelector('[data-id]') !== null;
     const frag = document.createDocumentFragment();
     const list = visibleList();
+    const lastA = lastAssistantId();
+    const animate = seen.size > 0;
     let lastDay = '';
     let gotNew = false;
     list.forEach((m, i) => {
@@ -306,35 +534,51 @@
       }
       const next = list[i + 1];
       const prev = list[i - 1];
-      const isNew = !seen.has(m.id);
-      if (isNew && !m.pending) gotNew = gotNew || m.role !== 'user';
+      const isNew = animate && !seen.has(m.id);
+      if (isNew && !m.pending && m.role !== 'user') gotNew = true;
       frag.appendChild(m.role === 'system'
         ? sysNode(m, isNew)
-        : msgNode(m, isNew, !next || next.role !== m.role, !prev || prev.role !== m.role));
+        : msgNode(m, isNew, !next || next.role !== m.role, !prev || prev.role !== m.role, m.id === lastA));
     });
     if (!list.length) {
+      // A fresh chat: the companion's face, name and a nudge to start.
       const e = document.createElement('div');
       e.className = 'empty';
-      e.textContent = t('empty', { name: companion.name });
+      const card = document.createElement('div');
+      card.className = 'empty-card';
+      const av = document.createElement('div');
+      av.className = 'empty-av';
+      if (avatarUrl) av.style.backgroundImage = `url("${avatarUrl}")`;
+      else av.textContent = (companion.name || 'A').charAt(0).toUpperCase();
+      const nm = document.createElement('b');
+      nm.textContent = companion.name;
+      const hint = document.createElement('span');
+      hint.textContent = t('empty', { name: companion.name });
+      card.append(av, nm, hint);
+      e.appendChild(card);
       frag.appendChild(e);
     }
     if (replying || (sending && pending)) frag.appendChild(typingNode());
     inner.replaceChildren(frag);
     list.forEach((m) => { if (!m.pending) seen.add(m.id); });
-    if (stay) toBottom(prevCount > 0 && !force);
+    seen.add('·');
+    if (stay) toBottom(hadAny && !force);
     else if (gotNew) {
       $('new-pill-text').textContent = t('new_messages');
       newPill.hidden = false;
     }
+    refreshPortrait();
   }
 
-  function msgNode(m, isNew, isLast, isFirst) {
+  function msgNode(m, isNew, isLast, isFirst, isLastAssistant) {
     const row = document.createElement('div');
     row.className = 'row ' + (m.role === 'user' ? 'user' : 'assistant');
     if (isLast) row.classList.add('last');
     if (isFirst) row.classList.add('gap');
-    if (m.pending) row.classList.add('pending');
-    if (isNew && seen.size) row.classList.add('enter');
+    if (m.pending) {
+      row.classList.add('pending');
+      if (justSent) { row.classList.add('pop'); justSent = false; }
+    } else if (isNew) row.classList.add(m.role === 'user' ? 'enter' : 'hop');
     row.dataset.id = m.id;
     if (m.role !== 'user') {
       const mini = document.createElement('div');
@@ -342,6 +586,8 @@
       if (avatarUrl) mini.style.backgroundImage = `url("${avatarUrl}")`;
       row.appendChild(mini);
     }
+    const col = document.createElement('div');
+    col.className = 'col';
     const b = document.createElement('div');
     b.className = 'bubble';
     if (m.image) {
@@ -356,23 +602,63 @@
       off.textContent = '📷 ' + t('picture');
       b.appendChild(off);
     }
-    const body = document.createElement('div');
-    body.innerHTML = format(m.content);
-    b.appendChild(body);
-    const d = parseTs(m.ts);
-    if (isLast && d) {
-      const tm = document.createElement('span');
-      tm.className = 'time';
-      tm.textContent = timeOf(d);
-      b.appendChild(tm);
+    if (m.content) {
+      const body = document.createElement('div');
+      body.innerHTML = format(m.content);
+      b.appendChild(body);
     }
-    row.appendChild(b);
+    const d = parseTs(m.ts);
+    const isPinned = pins.has(m.id);
+    if ((isLast && d) || isPinned) {
+      const meta = document.createElement('span');
+      meta.className = 'meta';
+      if (isPinned) {
+        const p = document.createElement('span');
+        p.className = 'pin';
+        p.textContent = '📌';
+        meta.appendChild(p);
+      }
+      if (isLast && d) {
+        const tm = document.createElement('span');
+        tm.textContent = timeOf(d);
+        meta.appendChild(tm);
+      }
+      b.appendChild(meta);
+    }
+    if (!m.pending) b.addEventListener('click', (e) => onBubbleTap(e, m));
+    col.appendChild(b);
+    if (isLastAssistant && m.variant && !replying) col.appendChild(versionsNode(m));
+    row.appendChild(col);
     return row;
+  }
+
+  function versionsNode(m) {
+    const box = document.createElement('div');
+    box.className = 'versions';
+    const mk = (dir, path) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', t('version'));
+      btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        buzz();
+        const r = await messageOp('version', m.id, { dir });
+        if (!r.ok) toast(errorText(r.error));
+      });
+      return btn;
+    };
+    box.appendChild(mk('prev', 'm15 18-6-6 6-6'));
+    const lab = document.createElement('span');
+    lab.textContent = m.variant;
+    box.appendChild(lab);
+    box.appendChild(mk('next', 'm9 18 6-6-6-6'));
+    return box;
   }
 
   function sysNode(m, isNew) {
     const el = document.createElement('div');
-    el.className = 'sys' + (m.verdict ? ' card ' + m.verdict : '') + (isNew && seen.size ? ' enter' : '');
+    el.className = 'sys' + (m.verdict ? ' card ' + m.verdict : '') + (isNew ? ' enter' : '');
     el.dataset.id = m.id;
     el.innerHTML = format(m.content);
     return el;
@@ -380,7 +666,7 @@
 
   function typingNode() {
     const row = document.createElement('div');
-    row.className = 'row assistant last gap typing';
+    row.className = 'row assistant last gap typing enter';
     const mini = document.createElement('div');
     mini.className = 'mini';
     if (avatarUrl) mini.style.backgroundImage = `url("${avatarUrl}")`;
@@ -392,10 +678,9 @@
     return row;
   }
 
-  // ── Header ──────────────────────────────────────────────────────────
+  // ── Header, portrait, background ────────────────────────────────────
   function setStatus(kind) {
-    const map = { online: 'online', typing: 'typing', reconnecting: 'reconnecting', unreachable: 'unreachable' };
-    statusEl.textContent = kind ? t(map[kind] || kind) : '';
+    statusEl.textContent = kind ? t(kind) : '';
     statusEl.className = 'status' + (kind === 'typing' ? ' typing' : (kind === 'reconnecting' || kind === 'unreachable') ? ' warn' : '');
   }
   function refreshStatus() {
@@ -411,15 +696,49 @@
     $('avatar-initial').textContent = (companion.name || 'A').trim().charAt(0).toUpperCase();
     document.title = companion.name;
     input.placeholder = t('placeholder', { name: companion.name });
-    const story = $('story');
-    story.hidden = !companion.story;
-    story.textContent = companion.story ? '📖 ' + companion.story : '';
+    $('story').hidden = !companion.story || !connected;
+    $('story-title').textContent = companion.story ? '📖 ' + companion.story : '';
+    if (changed) {
+      portraitCache.forEach((url) => URL.revokeObjectURL(url));
+      portraitCache.clear();
+      shownPortrait = '';
+      options = null;
+    }
     if (changed || avatarFor !== companion.key) loadAvatar();
   }
+  // Pictures kept on the phone so the page opens already painted, before the
+  // PC answers (the Cache API: no size worries, never sent anywhere).
+  const IMG_CACHE = 'ashley-m-img';
+  const imgStore = {
+    ok: typeof caches !== 'undefined' && window.isSecureContext,
+    async get(name) {
+      if (!this.ok) return null;
+      try {
+        const c = await caches.open(IMG_CACHE);
+        const r = await c.match('/__ashley_img/' + encodeURIComponent(name));
+        return r ? await r.blob() : null;
+      } catch { return null; }
+    },
+    put(name, blob) {
+      if (!this.ok || !blob) return;
+      caches.open(IMG_CACHE)
+        .then((c) => c.put('/__ashley_img/' + encodeURIComponent(name), new Response(blob)))
+        .catch(() => {});
+    },
+    clear() { if (this.ok) caches.delete(IMG_CACHE).catch(() => {}); },
+  };
+  function setAvatarUrl(url) {
+    if (avatarUrl && avatarUrl !== url) URL.revokeObjectURL(avatarUrl);
+    avatarUrl = url;
+    const av = $('avatar');
+    av.style.backgroundImage = `url("${avatarUrl}")`;
+    av.classList.add('has-img');
+    inner.querySelectorAll('.mini').forEach((el) => { el.style.backgroundImage = `url("${avatarUrl}")`; });
+    inner.querySelectorAll('.empty-av').forEach((el) => { el.textContent = ''; el.style.backgroundImage = `url("${avatarUrl}")`; });
+  }
+
   let avatarLoading = '';
   async function loadAvatar() {
-    // Only once the token is known (the cached chat is drawn before that),
-    // and marked as done only when the picture really arrived.
     const forKey = companion.key;
     if (!token || avatarLoading === forKey) return;
     avatarLoading = forKey;
@@ -428,18 +747,141 @@
       if (!res.ok || forKey !== companion.key) return;
       avatarFor = forKey;
       const blob = await res.blob();
-      if (avatarUrl) URL.revokeObjectURL(avatarUrl);
-      avatarUrl = URL.createObjectURL(blob);
-      const av = $('avatar');
-      av.style.backgroundImage = `url("${avatarUrl}")`;
-      av.classList.add('has-img');
-      inner.querySelectorAll('.mini').forEach((el) => { el.style.backgroundImage = `url("${avatarUrl}")`; });
+      imgStore.put('a:' + forKey, blob);
+      setAvatarUrl(URL.createObjectURL(blob));
     } catch { /* keep the initial */ } finally {
       avatarLoading = '';
     }
   }
+
+  // The portrait follows the mood of the latest reply, like the PC's.
+  const portraitCache = new Map();
+  let shownPortrait = '';
+  let portraitFront = 'a';
+  function currentMood() {
+    if (replying || sending) return 'thinking';
+    for (let i = messages.length - 1; i >= 0; i--) {
+      if (messages[i].role === 'assistant') return messages[i].mood || 'default';
+    }
+    return 'default';
+  }
+  async function refreshPortrait() {
+    if (!connected || !token) return;
+    const mood = currentMood();
+    const key = companion.key + '|' + mood;
+    if (key === shownPortrait) return;
+    shownPortrait = key;
+    let url = portraitCache.get(key);
+    if (!url) {
+      try {
+        const res = await api('/api/mobile/portrait?mood=' + encodeURIComponent(mood), { timeout: 20000 });
+        if (!res.ok) { shownPortrait = ''; return; }
+        const blob = await res.blob();
+        imgStore.put('p:' + key, blob);
+        url = URL.createObjectURL(blob);
+        portraitCache.set(key, url);
+      } catch { shownPortrait = ''; return; }
+    }
+    if (key !== shownPortrait) return;
+    showPortrait(url);
+  }
+  function showPortrait(url) {
+    const back = portraitFront === 'a' ? 'b' : 'a';
+    const img = $('portrait-' + back);
+    img.onload = () => {
+      img.classList.add('on');
+      $('portrait-' + portraitFront).classList.remove('on');
+      portraitFront = back;
+    };
+    img.src = url;
+    if ($('stage').hidden) {
+      $('stage').hidden = false;
+      $('stage-btn').hidden = false;
+      applyStage();
+    }
+  }
+  function applyStage() {
+    const open = stageOpen && !typingFocus && !$('stage').hidden;
+    app.classList.toggle('stage-open', open);
+    app.classList.toggle('stage-closed', !open);
+    $('stage-btn').classList.toggle('on', stageOpen);
+    if (pinned) setTimeout(() => toBottom(false), 420);
+  }
+  function toggleStage() {
+    stageOpen = !stageOpen;
+    store.set(K.stage, stageOpen ? '1' : '0');
+    buzz();
+    applyStage();
+  }
+  $('stage').addEventListener('click', toggleStage);
+  $('stage-btn').addEventListener('click', toggleStage);
+
+  // The chat's background, as the PC draws it.
+  const bgCache = new Map();
+  let bgFront = 'a';
+  let lastLook = null;
+  let lastTheme = null;
+  async function applyLook(lk, storedUrl) {
+    if (!lk) return;
+    const key = JSON.stringify(lk);
+    if (key === lookKey) return;
+    lookKey = key;
+    lastLook = lk;
+    const mode = lk.mode;
+    const dim = $('bg-dim');
+    if (mode === 'none') {
+      $('bg-a').classList.remove('on');
+      $('bg-b').classList.remove('on');
+      dim.classList.remove('on');
+      app.classList.remove('has-bg');
+      return;
+    }
+    const style = { backgroundImage: 'none', backgroundColor: 'transparent', filter: 'none', transform: 'none',
+      backgroundPosition: `${lk.x}% ${lk.y}%`, transformOrigin: `${lk.x}% ${lk.y}%` };
+    if (mode === 'color') {
+      style.backgroundColor = lk.color;
+    } else if (mode === 'gradient') {
+      style.backgroundImage = `linear-gradient(160deg, ${lk.color} 0%, ${lk.color2} 100%)`;
+    } else {
+      let url = bgCache.get(lk.rev) || storedUrl;
+      if (storedUrl) bgCache.set(lk.rev, storedUrl);
+      if (!url) {
+        try {
+          const res = await api('/api/mobile/background?v=' + encodeURIComponent(lk.rev), { timeout: 25000 });
+          if (!res.ok) { lookKey = ''; return; }
+          const blob = await res.blob();
+          imgStore.put('bg', blob);
+          url = URL.createObjectURL(blob);
+          bgCache.set(lk.rev, url);
+          if (bgCache.size > 6) {
+            const first = bgCache.keys().next().value;
+            URL.revokeObjectURL(bgCache.get(first));
+            bgCache.delete(first);
+          }
+        } catch { lookKey = ''; return; }
+      }
+      if (key !== lookKey) return;
+      style.backgroundImage = `url("${url}")`;
+      const blur = Number(lk.blur) || 0;
+      const zoom = (Number(lk.zoom) || 100) / 100;
+      const scale = zoom * (blur ? 1.06 : 1);
+      if (blur) style.filter = `blur(${blur}px)`;
+      if (scale !== 1) style.transform = `scale(${scale})`;
+    }
+    const back = bgFront === 'a' ? 'b' : 'a';
+    const el = $('bg-' + back);
+    Object.assign(el.style, style);
+    el.classList.add('on');
+    $('bg-' + bgFront).classList.remove('on');
+    bgFront = back;
+    dim.style.background = `rgba(0,0,0,${Number(lk.dim) || 0})`;
+    dim.classList.add('on');
+    app.classList.add('has-bg');
+  }
+
   function applyTheme(th) {
     if (!th) return;
+    lastTheme = th;
     const root = document.documentElement.style;
     const ok = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
     if (ok(th.accent)) root.setProperty('--accent', th.accent);
@@ -457,13 +899,19 @@
     lang = l;
     store.set(K.lang, l);
     document.documentElement.lang = l;
-    sendBtn.setAttribute('aria-label', t('send'));
-    $('menu-btn').setAttribute('aria-label', t('menu'));
-    input.placeholder = t('placeholder', { name: companion.name });
+    labelChrome();
     render();
   }
+  function labelChrome() {
+    sendBtn.setAttribute('aria-label', t('send'));
+    $('menu-btn').setAttribute('aria-label', t('menu'));
+    $('stage-btn').setAttribute('aria-label', t('portrait'));
+    $('pic-btn').setAttribute('aria-label', t('send_picture'));
+    $('story-leave').textContent = t('leave_story');
+    input.placeholder = t('placeholder', { name: companion.name });
+  }
 
-  // ── Full screens and messages ───────────────────────────────────────
+  // ── Full screens and little messages ────────────────────────────────
   function showScreen(icon, title, body, btnLabel, onBtn) {
     connected = false;
     $('screen-icon').textContent = icon;
@@ -474,26 +922,37 @@
     btn.textContent = btnLabel || '';
     btn.onclick = onBtn || null;
     $('screen').hidden = false;
-    chat.hidden = true;
-    $('composer').hidden = true;
-    $('menu-btn').hidden = true;
-    $('banner').hidden = true;
+    for (const id of ['chat', 'composer', 'menu-btn', 'stage-btn', 'stage', 'banner', 'story', 'attach']) $(id).hidden = true;
     newPill.hidden = true;
     statusEl.textContent = '';
+    app.classList.remove('stage-open');
   }
   function showChat() {
     $('screen').hidden = true;
     chat.hidden = false;
     $('composer').hidden = false;
     $('menu-btn').hidden = false;
+    $('attach').hidden = !attachment;
+    $('story').hidden = !companion.story;
   }
   let toastTimer = null;
-  function toast(text) {
+  function toast(text, action) {
     const el = $('toast');
-    el.textContent = text;
+    $('toast-text').textContent = text;
+    const btn = $('toast-btn');
+    btn.hidden = !action;
+    if (action) {
+      btn.textContent = action.label;
+      btn.onclick = () => { el.hidden = true; action.run(); };
+    }
+    // With a sheet open the toast goes to the top, clear of its fields.
+    el.classList.toggle('top', !$('sheet-wrap').hidden);
     el.hidden = false;
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
+    toastTimer = setTimeout(() => { el.hidden = true; }, action ? 8000 : 3800);
   }
   function banner(text) {
     const el = $('banner');
@@ -517,23 +976,6 @@
     } finally {
       clearTimeout(timer);
     }
-  }
-
-  function saveCache() {
-    try {
-      store.set(K.chat, JSON.stringify({ companion, messages: messages.slice(-50) }));
-    } catch { /* storage full */ }
-  }
-  function loadCache() {
-    try {
-      const c = JSON.parse(store.get(K.chat) || 'null');
-      if (c && Array.isArray(c.messages)) {
-        messages = c.messages;
-        if (c.companion) applyCompanion(c.companion);
-        return true;
-      }
-    } catch { /* broken cache */ }
-    return false;
   }
 
   // The PC's address changed (Ashley restarted): the relay knows the new one.
@@ -564,10 +1006,56 @@
       if (!ok) { server = before; return false; }
       store.set(K.server, url);
       rev = '';
+      lookKey = '';
       return true;
     } catch {
       return false;
     }
+  }
+
+  function saveCache() {
+    try {
+      store.set(K.chat, JSON.stringify({
+        companion,
+        look: lastLook,
+        theme: lastTheme,
+        messages: messages.slice(-50).map((m) => ({ ...m, image: m.image && m.image.length < 120000 ? m.image : '' })),
+      }));
+    } catch { /* storage full */ }
+  }
+  // The portrait, avatar and background from last time, shown at once.
+  let cachedLook = null;
+  async function paintFromStore() {
+    const key = companion.key;
+    const [av, pic] = await Promise.all([
+      avatarUrl ? null : imgStore.get('a:' + key),
+      imgStore.get('p:' + key + '|' + currentMood()),
+    ]);
+    if (key !== companion.key) return;
+    if (av && !avatarUrl) setAvatarUrl(URL.createObjectURL(av));
+    if (pic && !shownPortrait && $('stage').hidden) showPortrait(URL.createObjectURL(pic));
+    if (cachedLook && !lookKey) {
+      if (!['none', 'color', 'gradient'].includes(cachedLook.mode)) {
+        const bg = await imgStore.get('bg');
+        if (bg && !lookKey) applyLook(cachedLook, URL.createObjectURL(bg));
+      } else {
+        applyLook(cachedLook);
+      }
+    }
+  }
+
+  function loadCache() {
+    try {
+      const c = JSON.parse(store.get(K.chat) || 'null');
+      if (c && Array.isArray(c.messages)) {
+        messages = c.messages;
+        if (c.theme) applyTheme(c.theme);
+        if (c.companion) applyCompanion(c.companion);
+        cachedLook = c.look || null;
+        return true;
+      }
+    } catch { /* broken cache */ }
+    return false;
   }
 
   function settlePending() {
@@ -593,18 +1081,23 @@
       applyLang(data.lang);
       applyTheme(data.theme);
       applyCompanion(data.companion);
+      applyLook(data.look);
       const wasReplying = replying;
       replying = !!data.replying;
+      const newPins = new Set(data.pins || []);
+      const pinsChanged = newPins.size !== pins.size || [...newPins].some((p) => !pins.has(p));
+      pins = newPins;
       if (Array.isArray(data.messages)) {
         messages = data.messages;
         rev = data.rev || '';
         settlePending();
         render();
         saveCache();
-      } else if (wasReplying !== replying) {
+      } else if (wasReplying !== replying || pinsChanged) {
         render();
       }
       refreshStatus();
+      refreshPortrait();
     } catch (e) {
       failures += 1;
       if (failures >= 2 && await askRelay()) {
@@ -636,9 +1129,11 @@
   function badToken() {
     store.del(K.token);
     token = '';
+    closeSheet(true);
     showScreen('🔑', t('bad_title'), t('bad_body'));
   }
   function accessOff() {
+    closeSheet(true);
     showScreen('📵', t('off_title'), t('off_body'), t('retry'), start);
   }
 
@@ -646,14 +1141,17 @@
   function autosize() {
     input.style.height = 'auto';
     input.style.height = Math.min(input.scrollHeight, 150) + 'px';
-    // A scroll bar only once the text is taller than the box can grow.
     input.style.overflowY = input.scrollHeight > 150 ? 'auto' : 'hidden';
-    sendBtn.disabled = !input.value.trim() || sending;
+    sendBtn.disabled = (!input.value.trim() && !attachment) || sending;
   }
   input.addEventListener('input', () => {
     autosize();
     store.set(K.draft, input.value);
   });
+  // While typing on a phone the portrait folds away to leave room.
+  const touchDevice = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  input.addEventListener('focus', () => { if (touchDevice) { typingFocus = true; applyStage(); } });
+  input.addEventListener('blur', () => { if (typingFocus) { typingFocus = false; setTimeout(applyStage, 120); } });
   // A finger on the button must not take the focus off the box (the
   // keyboard would close and reopen on every message).
   sendBtn.addEventListener('pointerdown', (e) => e.preventDefault());
@@ -673,19 +1171,26 @@
 
   async function send() {
     const text = input.value.trim();
-    if (!text || sending) return;
+    const image = attachment;
+    if ((!text && !image) || sending) return;
     if (text.length > 4096) { toast(t('err_long')); return; }
+    if (image && options && options.vision === false) { toast(t('needs_vision')); return; }
     sending = true;
-    pending = { text, at: new Date().toISOString() };
+    buzz();
+    justSent = true;
+    pending = { text, image, at: new Date().toISOString() };
     input.value = '';
     store.del(K.draft);
+    setAttachment('');
     autosize();
     render({ forceBottom: true });
     refreshStatus();
     schedule();
     let error = '';
     try {
-      const res = await api('/api/mobile/send', { method: 'POST', body: { message: text }, timeout: 200000 });
+      const body = { message: text };
+      if (image) body.image = image;
+      const res = await api('/api/mobile/send', { method: 'POST', body, timeout: 200000 });
       let data = {};
       try { data = await res.json(); } catch { /* not json */ }
       if (res.status === 401) { sending = false; pending = null; return badToken(); }
@@ -696,6 +1201,7 @@
           : code === 'trial_over' ? 'err_trial'
           : code === 'access_required' ? 'err_access'
           : code === 'message_too_long' ? 'err_long'
+          : code === 'needs_vision' ? 'needs_vision'
           : 'err_reply';
       }
     } catch (e) {
@@ -708,8 +1214,9 @@
       if (!input.value.trim()) {
         input.value = text;
         store.set(K.draft, text);
-        autosize();
       }
+      if (image && !attachment) setAttachment(image);
+      autosize();
       toast(t(error));
       render();
       refreshStatus();
@@ -719,96 +1226,851 @@
     await poll();
   }
 
-  // ── Menu and memories ───────────────────────────────────────────────
-  function openSheet(title, body) {
-    $('sheet-title').textContent = title;
-    const el = $('sheet-body');
-    el.replaceChildren(body);
-    $('sheet-wrap').hidden = false;
+  // ── Pictures ────────────────────────────────────────────────────────
+  function setAttachment(dataUrl) {
+    attachment = dataUrl || '';
+    $('attach').hidden = !attachment;
+    if (attachment) $('attach-img').src = attachment;
+    $('pic-btn').classList.toggle('has', !!attachment);
+    autosize();
   }
-  function closeSheet() { $('sheet-wrap').hidden = true; }
-  $('sheet-close').addEventListener('click', closeSheet);
-  $('sheet-backdrop').addEventListener('click', closeSheet);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
-
-  function menuItem(icon, label, onClick, danger) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'menu-item' + (danger ? ' danger' : '');
-    b.innerHTML = icon;
-    const span = document.createElement('span');
-    span.textContent = label;
-    b.appendChild(span);
-    b.addEventListener('click', onClick);
-    return b;
+  async function shrink(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = url;
+      });
+      const scale = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      let q = 0.84;
+      let data = canvas.toDataURL('image/jpeg', q);
+      while (data.length > 560000 && q > 0.4) {
+        q -= 0.12;
+        data = canvas.toDataURL('image/jpeg', q);
+      }
+      return data.length <= 590000 ? data : '';
+    } finally {
+      URL.revokeObjectURL(url);
+    }
   }
-  const ICON_BRAIN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>';
-  const ICON_OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"/><path d="M12 2v10"/></svg>';
+  $('pic-btn').addEventListener('click', async () => {
+    if (options === null) await loadOptions();
+    if (options && options.vision === false) { toast(t('needs_vision')); return; }
+    $('pic-input').click();
+  });
+  $('pic-input').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const data = await shrink(file);
+      if (!data) throw new Error('too big');
+      setAttachment(data);
+    } catch {
+      toast(t('pic_failed'));
+    }
+  });
+  $('attach-x').addEventListener('click', () => setAttachment(''));
 
-  $('menu-btn').addEventListener('click', () => {
-    const box = document.createElement('div');
-    box.appendChild(menuItem(ICON_BRAIN, t('memories'), showMemories));
-    box.appendChild(menuItem(ICON_OFF, t('forget'), () => {
-      if (!window.confirm(t('forget_confirm'))) return;
+  // ── The phone's back button ─────────────────────────────────────────
+  // An open menu or picture takes one step of history, so Back closes it
+  // (or goes to the menu it came from) instead of leaving the page.
+  let layerPushed = false;
+  let poppingSelf = false;
+  const layerOpen = () => !$('viewer').hidden || !$('sheet-wrap').hidden;
+  function pushLayer() {
+    if (layerPushed || poppingSelf) return;
+    try { history.pushState({ ashleyLayer: 1 }, ''); layerPushed = true; } catch { /* ignore */ }
+  }
+  function dropLayer() {
+    // Closed from the page itself: take its history step back out.
+    if (!layerPushed || layerOpen()) return;
+    layerPushed = false;
+    poppingSelf = true;
+    try { history.back(); } catch { poppingSelf = false; }
+  }
+  window.addEventListener('popstate', () => {
+    if (poppingSelf) {
+      poppingSelf = false;
+      if (layerOpen()) pushLayer();
+      return;
+    }
+    layerPushed = false;
+    if (!$('viewer').hidden) { closeViewer(); }
+    else if (!$('sheet-wrap').hidden) {
+      if (sheetBack) { sheetBack(); return; }
       closeSheet();
-      store.del(K.token);
-      store.del(K.chat);
-      store.del(K.relay);
-      store.del(K.server);
-      token = '';
-      relay = '';
-      connected = false;
-      clearTimeout(pollTimer);
-      showScreen('📱', t('pair_title'), t('pair_body'));
-    }, true));
-    openSheet(companion.name, box);
+    }
+    if (layerOpen()) pushLayer();
   });
 
-  async function showMemories() {
+  // A picture in the chat opens big; a tap closes it.
+  function openViewer(src) {
+    $('viewer-img').src = src;
+    const v = $('viewer');
+    v.classList.remove('closing');
+    v.hidden = false;
+    pushLayer();
+  }
+  function closeViewer() {
+    const v = $('viewer');
+    if (v.hidden) return;
+    v.classList.add('closing');
+    setTimeout(() => { v.hidden = true; v.classList.remove('closing'); dropLayer(); }, 170);
+  }
+  $('viewer').addEventListener('click', closeViewer);
+
+  // ── Sheets (menus that rise from the bottom) ────────────────────────
+  // opts.back: what the ‹ button reopens (the menu this one came from).
+  let sheetBack = null;
+  function openSheet(title, build, opts) {
+    const o = opts || {};
+    const wasOpen = !$('sheet-wrap').hidden;
+    sheetBack = o.back || null;
+    $('sheet-title').textContent = title;
+    const body = $('sheet-body');
+    body.replaceChildren();
+    build(body);
+    body.classList.remove('slide');
+    if (wasOpen) { void body.offsetWidth; body.classList.add('slide'); }
+    body.scrollTop = 0;
+    $('sheet-back').hidden = !sheetBack;
+    document.querySelector('.sheet-head').classList.toggle('has-back', !!sheetBack);
+    const wrap = $('sheet-wrap');
+    wrap.classList.remove('closing');
+    wrap.hidden = false;
+    pushLayer();
+  }
+  function closeSheet(now) {
+    const wrap = $('sheet-wrap');
+    inner.querySelectorAll('.bubble.picked').forEach((b) => b.classList.remove('picked'));
+    if (wrap.hidden) return;
+    sheetBack = null;
+    if (now) { wrap.hidden = true; dropLayer(); return; }
+    wrap.classList.add('closing');
+    setTimeout(() => {
+      // Opened again meanwhile (one menu leading to another): leave it.
+      if (!wrap.classList.contains('closing')) return;
+      wrap.hidden = true;
+      wrap.classList.remove('closing');
+      dropLayer();
+    }, 210);
+  }
+  $('sheet-close').addEventListener('click', () => closeSheet());
+  $('sheet-backdrop').addEventListener('click', () => closeSheet());
+  $('sheet-back').addEventListener('click', () => { if (sheetBack) sheetBack(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!$('viewer').hidden) closeViewer();
+    else closeSheet();
+  });
+  // Swipe the sheet down to close it.
+  (() => {
+    const sheet = $('sheet');
+    let y0 = null;
+    let dy = 0;
+    sheet.addEventListener('touchstart', (e) => {
+      const body = $('sheet-body');
+      if (body.scrollTop > 0 && body.contains(e.target)) { y0 = null; return; }
+      if (e.target.closest && e.target.closest('textarea, input')) { y0 = null; return; }
+      y0 = e.touches[0].clientY;
+      dy = 0;
+    }, { passive: true });
+    sheet.addEventListener('touchmove', (e) => {
+      if (y0 === null) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      sheet.style.transform = dy ? `translateY(${dy}px)` : '';
+    }, { passive: true });
+    sheet.addEventListener('touchend', () => {
+      if (y0 === null) return;
+      sheet.style.transform = '';
+      if (dy > 90) closeSheet();
+      y0 = null;
+    });
+  })();
+
+  const ICONS = {
+    copy: 'M20 9h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1',
+    pin: 'M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z',
+    edit: 'M12 20h9M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86z',
+    redo: 'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',
+    rewind: 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
+    trash: 'M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
+    users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+    book: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20',
+    plus: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM12 7v6M9 10h6',
+    card: 'M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM2 5h20v14H2z',
+    user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+    brain: 'M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18ZM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z',
+    sliders: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
+    off: 'M18.36 6.64A9 9 0 1 1 5.64 6.64M12 2v10',
+    chat: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+    spark: 'M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z',
+    check: 'M20 6 9 17l-5-5',
+    speaker: 'M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5zM16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.8',
+    stop: 'M6 6h12v12H6z',
+  };
+  function svg(name, size) {
+    const s = size || 20;
+    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+  }
+  function menuItem(icon, labelText, onClick, extra) {
+    const o = extra || {};
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'menu-item' + (o.danger ? ' danger' : '') + (o.active ? ' active' : '');
+    b.innerHTML = (o.lead || svg(icon)) + `<span class="grow"><span class="lab"></span>${o.sub ? '<span class="sub"></span>' : ''}</span>` + (o.active ? svg('check', 18) : '');
+    b.querySelector('.lab').textContent = labelText;
+    if (o.sub) b.querySelector('.sub').textContent = o.sub;
+    b.addEventListener('click', onClick);
+    if (o.delay) b.style.animationDelay = o.delay + 'ms';
+    return b;
+  }
+  function menuLabel(text) {
+    const el = document.createElement('div');
+    el.className = 'menu-label';
+    el.textContent = text;
+    return el;
+  }
+  function menuSep() {
+    const el = document.createElement('div');
+    el.className = 'menu-sep';
+    return el;
+  }
+  function busyOn(btn) {
+    if (!btn.querySelector('.spin')) btn.insertAdjacentHTML('beforeend', '<span class="spin"></span>');
+  }
+  function confirmBox(text, okLabel, onOk, danger) {
     const box = document.createElement('div');
-    box.innerHTML = '<div class="muted"><span class="dots"><i></i><i></i><i></i></span></div>';
-    openSheet(t('memories'), box);
+    box.className = 'confirm-box';
+    const p = document.createElement('p');
+    p.textContent = text;
+    const row = document.createElement('div');
+    row.className = 'row-btns';
+    const no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'ghost';
+    no.textContent = t('cancel');
+    no.addEventListener('click', () => closeSheet());
+    const yes = document.createElement('button');
+    yes.type = 'button';
+    yes.className = 'primary' + (danger ? ' danger-btn' : '');
+    yes.textContent = okLabel;
+    yes.addEventListener('click', async () => {
+      yes.disabled = true;
+      yes.innerHTML = '<span class="spin"></span>';
+      await onOk();
+    });
+    row.append(no, yes);
+    box.append(p, row);
+    return box;
+  }
+  function footButtons(okLabel, onOk) {
+    const foot = document.createElement('div');
+    foot.className = 'sheet-foot';
+    const no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'ghost';
+    no.textContent = t('cancel');
+    no.addEventListener('click', () => closeSheet());
+    const yes = document.createElement('button');
+    yes.type = 'button';
+    yes.className = 'primary';
+    yes.textContent = okLabel;
+    yes.addEventListener('click', async () => {
+      yes.disabled = true;
+      yes.innerHTML = '<span class="spin"></span>';
+      await onOk(yes);
+    });
+    foot.append(no, yes);
+    return foot;
+  }
+  function restoreBtn(btn, text) { btn.disabled = false; btn.textContent = text; }
+  function errorText(code) {
+    return t(code === 'busy' ? 'err_busy' : code === 'not_here' ? 'not_here' : code === 'full' ? 'pins_full' : 'failed');
+  }
+
+  // ── The message's options (the PC's message bar) ────────────────────
+  async function messageOp(action, id, extra) {
     try {
-      const res = await api('/api/mobile/facts');
-      const data = res.ok ? await res.json() : { facts: [] };
-      const facts = (data.facts || []).slice().sort((a, b) =>
-        (parseInt(b.importancia || b.importance, 10) || 0) - (parseInt(a.importancia || a.importance, 10) || 0));
-      box.replaceChildren();
-      if (!facts.length) {
-        const e = document.createElement('div');
-        e.className = 'muted';
-        e.textContent = t('memories_empty', { name: companion.name });
-        box.appendChild(e);
-        return;
-      }
-      for (const f of facts) {
-        const item = document.createElement('div');
-        item.className = 'fact';
-        const cat = f.categoria || f.category || '';
-        if (cat) {
-          const c = document.createElement('div');
-          c.className = 'cat';
-          c.textContent = cat;
-          item.appendChild(c);
-        }
-        const txt = document.createElement('div');
-        txt.textContent = f.hecho || f.fact || f.text || '';
-        item.appendChild(txt);
-        box.appendChild(item);
-      }
+      const res = await api('/api/mobile/message', {
+        method: 'POST', body: Object.assign({ action, id }, extra || {}),
+        timeout: action === 'regenerate' ? 200000 : 20000,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) { rev = ''; await poll(); return { ok: true }; }
+      return { ok: false, error: data.error || 'failed' };
     } catch {
-      box.innerHTML = '';
-      const e = document.createElement('div');
-      e.className = 'muted';
-      e.textContent = t('err_network').split('.')[0] + '.';
-      box.appendChild(e);
+      return { ok: false, error: 'network' };
     }
+  }
+
+  function onBubbleTap(e, m) {
+    const tgt = e.target;
+    if (tgt.closest && tgt.closest('a')) return;
+    if (tgt.tagName === 'IMG' && tgt.classList.contains('pic')) { openViewer(tgt.src); return; }
+    const sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    buzz();
+    e.currentTarget.classList.add('picked');
+    openMessageSheet(m);
+  }
+
+  function openMessageSheet(m) {
+    const isLast = messages.length && messages[messages.length - 1].id === m.id;
+    const canEdit = m.role === 'user' || m.id === lastAssistantId();
+    const canRedo = m.id === regenerableId();
+    openSheet(m.role === 'user' ? t('you') : companion.name, (body) => {
+      const q = document.createElement('div');
+      q.className = 'quote';
+      const qt = document.createElement('span');
+      qt.textContent = plain(m.content) || '📷';
+      q.appendChild(qt);
+      body.appendChild(q);
+      const grid = document.createElement('div');
+      grid.className = 'actions-grid';
+      const act = (icon, lab, run, danger) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'act-btn' + (danger ? ' danger' : '');
+        b.innerHTML = svg(icon, 22) + '<span></span>';
+        b.querySelector('span').textContent = lab;
+        b.addEventListener('click', run);
+        grid.appendChild(b);
+      };
+      if (canSpeak && m.role === 'assistant' && speakText(m.content)) {
+        const on = speakingId === m.id;
+        act(on ? 'stop' : 'speaker', t(on ? 'listen_stop' : 'listen'), () => {
+          if (on) stopSpeaking(); else speak(m);
+          closeSheet();
+        });
+      }
+      act('copy', t('copy'), async () => {
+        try { await navigator.clipboard.writeText(plain(m.content)); toast(t('copied')); } catch { toast(t('failed')); }
+        closeSheet();
+      });
+      const isPinned = pins.has(m.id);
+      act('pin', isPinned ? t('unpin') : t('pin'), async () => {
+        closeSheet();
+        const r = await messageOp('pin', m.id);
+        toast(r.ok ? t(isPinned ? 'unpinned' : 'pinned') : errorText(r.error));
+      });
+      if (canEdit) act('edit', t('edit'), () => openEditSheet(m));
+      if (canRedo) act('redo', t('redo'), async () => {
+        closeSheet();
+        replying = true;
+        render();
+        refreshStatus();
+        toast(t('redoing'));
+        const r = await messageOp('regenerate', m.id);
+        replying = false;
+        if (!r.ok) toast(errorText(r.error));
+        render();
+        refreshStatus();
+      });
+      if (!isLast) act('rewind', t('rewind'), () => {
+        grid.replaceWith(confirmBox(t('rewind_q'), t('rewind'), async () => {
+          const r = await messageOp('rewind', m.id);
+          closeSheet();
+          if (r.ok) {
+            toast(t('rewound'), { label: t('undo'), run: async () => {
+              const u = await messageOp('undo_rewind', '');
+              if (!u.ok) toast(errorText(u.error));
+            } });
+          } else toast(errorText(r.error));
+        }));
+      });
+      act('trash', t('delete'), () => {
+        grid.replaceWith(confirmBox(t('delete_q'), t('delete'), async () => {
+          const r = await messageOp('delete', m.id);
+          closeSheet();
+          toast(r.ok ? t('deleted') : errorText(r.error));
+        }, true));
+      }, true);
+      body.appendChild(grid);
+    });
+  }
+
+  function openEditSheet(m) {
+    openSheet(t('edit_title'), (body) => {
+      const tf = textField('', m.content || '', { rows: 6 });
+      body.appendChild(tf.field);
+      body.appendChild(footButtons(t('save'), async (btn) => {
+        const text = tf.el.value.trim();
+        if (!text) { restoreBtn(btn, t('save')); return; }
+        const r = await messageOp('edit', m.id, { text });
+        if (r.ok) { closeSheet(); toast(t('saved')); } else { toast(errorText(r.error)); restoreBtn(btn, t('save')); }
+      }));
+      setTimeout(() => { tf.el.focus(); tf.el.setSelectionRange(tf.el.value.length, tf.el.value.length); }, 280);
+    }, { back: () => openMessageSheet(m) });
+  }
+
+  // ── Requests the PC carries out (companion, story, sheet, settings) ─
+  async function command(action, args) {
+    try {
+      const res = await api('/api/mobile/command', { method: 'POST', body: Object.assign({ action }, args || {}) });
+      if (!res.ok) return { ok: false, error: 'failed' };
+      const { id } = await res.json();
+      const t0 = Date.now();
+      while (Date.now() - t0 < 30000) {
+        await sleep(450);
+        const r = await api('/api/mobile/command?id=' + encodeURIComponent(id), { timeout: 8000 });
+        const d = await r.json();
+        if (d.done) {
+          options = null;
+          rev = '';
+          await poll();
+          return d;
+        }
+      }
+      return { ok: false, error: 'timeout' };
+    } catch {
+      return { ok: false, error: 'network' };
+    }
+  }
+  async function loadOptions() {
+    try {
+      const res = await api('/api/mobile/options', { timeout: 12000 });
+      if (res.ok) options = await res.json();
+    } catch { /* keep the last */ }
+    return options;
+  }
+  async function withOptions(title, back, build) {
+    openSheet(title, (body) => {
+      const m = document.createElement('div');
+      m.className = 'muted';
+      m.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+      body.appendChild(m);
+    }, { back });
+    await loadOptions();
+    build();
+  }
+
+  function openMainMenu() {
+    openSheet(companion.name, (body) => {
+      const items = [
+        ['users', t('companions'), openCompanions],
+        ['book', t('stories'), openStories],
+      ];
+      if (!companion.story) items.push(['plus', t('new_chat'), openNewChat]);
+      items.push(['card', t('profile'), openProfile], ['user', t('you'), openYou],
+        ['brain', t('memories'), openMemories], ['sliders', t('settings'), openSettings]);
+      items.forEach(([icon, lab, fn], i) => body.appendChild(menuItem(icon, lab, () => fn(openMainMenu), { delay: i * 25 })));
+      body.appendChild(menuSep());
+      body.appendChild(menuItem('off', t('forget'), () => {
+        body.replaceChildren(confirmBox(t('forget_confirm'), t('forget'), async () => {
+          closeSheet(true);
+          for (const k of [K.token, K.chat, K.relay, K.server]) store.del(k);
+          imgStore.clear();
+          token = '';
+          relay = '';
+          connected = false;
+          clearTimeout(pollTimer);
+          showScreen('📱', t('pair_title'), t('pair_body'));
+        }, true));
+      }, { danger: true, delay: items.length * 25 }));
+    });
+  }
+  $('menu-btn').addEventListener('click', () => { buzz(); openMainMenu(); });
+  $('who').addEventListener('click', () => { if (connected) { buzz(); openCompanions(null); } });
+  $('story-leave').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    const r = await command('story_leave', {});
+    btn.disabled = false;
+    if (!r.ok) toast(errorText(r.error));
+  });
+
+  // Every companion's little picture for the list: the copy kept on the
+  // phone first, then the PC's (once per visit, in case it changed).
+  const listAvatars = new Map();
+  async function fillListAvatar(el) {
+    const key = el.dataset.av;
+    const show = (url) => {
+      if (!url || !el.isConnected) return;
+      el.style.backgroundImage = `url("${url}")`;
+      el.classList.add('has-img');
+    };
+    if (listAvatars.has(key)) { show(listAvatars.get(key)); return; }
+    const kept = await imgStore.get('a:' + key);
+    if (kept) show(URL.createObjectURL(kept));
+    try {
+      const res = await api('/api/mobile/avatar?key=' + encodeURIComponent(key), { timeout: 15000 });
+      if (!res.ok) { listAvatars.set(key, ''); return; }
+      const blob = await res.blob();
+      imgStore.put('a:' + key, blob);
+      const url = URL.createObjectURL(blob);
+      listAvatars.set(key, url);
+      show(url);
+    } catch { /* keep what is there */ }
+  }
+
+  function openCompanions(back) {
+    withOptions(t('companions'), back, () => {
+      openSheet(t('companions'), (body) => {
+        ((options && options.companions) || []).forEach((c, i) => {
+          const lead = `<span class="initial" data-av="${esc(c.key)}">${esc((c.name || '?').charAt(0).toUpperCase())}</span>`;
+          body.appendChild(menuItem('user', c.name, async (e) => {
+            if (c.active) { closeSheet(); return; }
+            busyOn(e.currentTarget);
+            const r = await command('companion', { mode: c.mode, slot: c.slot });
+            closeSheet();
+            if (!r.ok) toast(errorText(r.error));
+          }, { lead, active: c.active, delay: i * 30 }));
+        });
+        body.appendChild(menuSep());
+        body.appendChild(menuItem('book', t('stories'), () => openStories(() => openCompanions(back))));
+        body.querySelectorAll('[data-av]').forEach(fillListAvatar);
+      }, { back });
+    });
+  }
+
+  function openStories(back) {
+    withOptions(t('stories'), back, () => {
+      const st = (options && options.stories) || { saves: [], ready: [], open: false };
+      openSheet(t('stories'), (body) => {
+        body.appendChild(menuItem('chat', t('normal_chat'), async (e) => {
+          if (!st.open) { closeSheet(); return; }
+          busyOn(e.currentTarget);
+          const r = await command('story_leave', {});
+          closeSheet();
+          if (!r.ok) toast(errorText(r.error));
+        }, { sub: t('normal_chat_sub'), active: !st.open }));
+        body.appendChild(menuLabel(t('saved_stories')));
+        if (!st.saves.length) {
+          const m = document.createElement('div');
+          m.className = 'muted';
+          m.textContent = t('no_stories');
+          body.appendChild(m);
+        }
+        st.saves.forEach((s, i) => body.appendChild(menuItem('book', s.title || '…', async (e) => {
+          if (s.open) { closeSheet(); return; }
+          busyOn(e.currentTarget);
+          const r = await command('story_open', { id: s.id });
+          closeSheet();
+          if (!r.ok) toast(errorText(r.error));
+        }, { active: s.open, delay: i * 25 })));
+        if (st.ready.length) body.appendChild(menuLabel(t('ready_scenes')));
+        st.ready.forEach((s, i) => body.appendChild(menuItem('spark', s.title, async (e) => {
+          busyOn(e.currentTarget);
+          const r = await command('ready_scene', { id: s.id });
+          closeSheet();
+          toast(r.ok ? t('scene_starting') : errorText(r.error));
+        }, { sub: s.desc, delay: i * 25 })));
+      }, { back });
+    });
+  }
+
+  function openNewChat(back) {
+    openSheet(t('new_chat'), (body) => {
+      body.appendChild(confirmBox(t('new_chat_q', { name: companion.name }), t('new_chat'), async () => {
+        const r = await command('new_chat', {});
+        closeSheet();
+        if (r.ok) toast(t('new_chat_done'));
+        else toast(errorText(r.error));
+      }));
+    }, { back });
+  }
+
+  function textField(labelText, value, opts) {
+    const o = opts || {};
+    const field = document.createElement('label');
+    field.className = 'field';
+    if (labelText) {
+      const span = document.createElement('span');
+      span.textContent = labelText;
+      field.appendChild(span);
+    }
+    const el = document.createElement(o.single ? 'input' : 'textarea');
+    if (!o.single) el.rows = o.rows || 4;
+    el.value = value || '';
+    if (o.max) el.maxLength = o.max;
+    field.appendChild(el);
+    if (o.hint) {
+      const small = document.createElement('small');
+      small.textContent = o.hint;
+      field.appendChild(small);
+    }
+    if (!o.single) {
+      const fit = () => { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight + 2, 420) + 'px'; };
+      el.addEventListener('input', fit);
+      setTimeout(fit, 0);
+    }
+    return { field, el };
+  }
+
+  function openProfile(back) {
+    withOptions(t('profile'), back, () => {
+      const p = (options && options.profile) || {};
+      openSheet(t('profile'), (body) => {
+        const inputs = {};
+        if (p.custom) {
+          const f = p.fields || {};
+          const add = (key, lab, o) => { const tf = textField(lab, f[key], o); inputs[key] = tf.el; body.appendChild(tf.field); };
+          add('name', t('f_name'), { single: true, max: 80 });
+          add('story', t('f_story'), { rows: 5 });
+          add('behavior', t('f_behavior'), { rows: 5 });
+          add('relationship', t('f_relationship'), { rows: 3 });
+          add('extra', t('f_extra'), { rows: 3 });
+          add('examples', t('f_examples'), { rows: 4 });
+        } else {
+          const tf = textField(t('personality'), p.personality, { rows: 6, hint: t('personality_hint') });
+          inputs.personality = tf.el;
+          body.appendChild(tf.field);
+        }
+        body.appendChild(footButtons(t('save'), async (btn) => {
+          const args = p.custom
+            ? { fields: Object.fromEntries(Object.entries(inputs).map(([k, el]) => [k, el.value])) }
+            : { personality: inputs.personality.value };
+          const r = await command('profile', args);
+          if (r.ok) { closeSheet(); toast(t('saved')); } else { toast(errorText(r.error)); restoreBtn(btn, t('save')); }
+        }));
+      }, { back });
+    });
+  }
+
+  function openYou(back) {
+    withOptions(t('you'), back, () => {
+      const p = (options && options.profile) || {};
+      openSheet(t('you'), (body) => {
+        const a = textField(t('you_address'), p.address, { single: true, max: 200, hint: t('you_address_hint') });
+        const b = textField(t('you_persona'), p.persona, { rows: 5, max: 500, hint: t('you_persona_hint') });
+        body.append(a.field, b.field);
+        body.appendChild(footButtons(t('save'), async (btn) => {
+          const r = await command('persona', { persona: b.el.value, address: a.el.value });
+          if (r.ok) { closeSheet(); toast(t('saved')); } else { toast(errorText(r.error)); restoreBtn(btn, t('save')); }
+        }));
+      }, { back });
+    });
+  }
+
+  function openSettings(back) {
+    withOptions(t('settings'), back, () => {
+      const s = (options && options.settings) || {};
+      openSheet(t('settings'), (body) => {
+        const row = (key, lab, sub, value, i) => {
+          const el = document.createElement('div');
+          el.className = 'switch-row';
+          el.style.animationDelay = (i * 30) + 'ms';
+          el.innerHTML = '<span class="grow"><span class="lab"></span><span class="sub"></span></span>';
+          el.querySelector('.lab').textContent = lab;
+          el.querySelector('.sub').textContent = sub;
+          const sw = document.createElement('button');
+          sw.type = 'button';
+          sw.className = 'switch' + (value ? ' on' : '');
+          sw.setAttribute('role', 'switch');
+          sw.setAttribute('aria-checked', value ? 'true' : 'false');
+          sw.setAttribute('aria-label', lab);
+          sw.addEventListener('click', async () => {
+            if (sw.classList.contains('busy')) return;
+            const next = !sw.classList.contains('on');
+            buzz();
+            sw.classList.toggle('on', next);
+            sw.setAttribute('aria-checked', next ? 'true' : 'false');
+            sw.classList.add('busy');
+            const r = await command('setting', { key, value: next });
+            sw.classList.remove('busy');
+            if (!r.ok) {
+              sw.classList.toggle('on', !next);
+              sw.setAttribute('aria-checked', !next ? 'true' : 'false');
+              toast(errorText(r.error));
+            }
+          });
+          el.appendChild(sw);
+          body.appendChild(el);
+        };
+        row('memory', t('set_memory'), t('set_memory_sub'), s.memory, 0);
+        row('scene_everyday', t('set_scene_chat'), t('set_scene_chat_sub'), s.scene_everyday, 1);
+        row('scene_stories', t('set_scene_stories'), t('set_scene_stories_sub'), s.scene_stories, 2);
+      }, { back });
+    });
+  }
+
+  function openMemories(back) {
+    openSheet(t('memories'), (body) => {
+      const box = document.createElement('div');
+      box.innerHTML = '<div class="muted"><span class="dots"><i></i><i></i><i></i></span></div>';
+      body.appendChild(box);
+      const label = (text, extra) => {
+        const l = document.createElement('div');
+        l.className = 'menu-label';
+        l.textContent = text;
+        if (extra) {
+          const c = document.createElement('span');
+          c.className = 'count';
+          c.textContent = extra;
+          l.appendChild(c);
+        }
+        return l;
+      };
+      // quiet: after adding a pin only the new one animates in.
+      const load = async (quiet) => {
+        let data;
+        try {
+          const res = await api('/api/mobile/facts');
+          data = res.ok ? await res.json() : null;
+        } catch { data = null; }
+        box.replaceChildren();
+        if (!data) {
+          const e = document.createElement('div');
+          e.className = 'muted';
+          e.textContent = t('failed');
+          box.appendChild(e);
+          return;
+        }
+        const pins = data.pins || [];
+        const tastes = data.tastes || [];
+        const facts = (data.facts || []).slice().sort((a, b) =>
+          (parseInt(b.importancia || b.importance, 10) || 0) - (parseInt(a.importancia || a.importance, 10) || 0));
+        let n = 0;
+        const delay = (el) => {
+          if (quiet) el.style.animation = 'none';
+          else el.style.animationDelay = Math.min(n++, 14) * 22 + 'ms';
+          return el;
+        };
+
+        // Pinned: always in the prompt. Write one by hand, or unpin.
+        const pinsLabel = label(t('mem_pins'), pins.length + '/20');
+        box.appendChild(pinsLabel);
+        const add = document.createElement('div');
+        add.className = 'pin-add';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = 300;
+        input.enterKeyHint = 'done';
+        input.placeholder = t('mem_pin_ph');
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'pin-add-btn';
+        addBtn.innerHTML = svg('pin', 18);
+        addBtn.setAttribute('aria-label', t('mem_pin_add'));
+        addBtn.disabled = true;
+        input.addEventListener('input', () => { addBtn.disabled = !input.value.trim(); });
+        const submit = async () => {
+          const text = input.value.trim();
+          if (!text || addBtn.disabled) return;
+          addBtn.disabled = true;
+          addBtn.innerHTML = '<span class="spin"></span>';
+          const r = await messageOp('add_pin', '', { text });
+          if (r.ok) {
+            buzz();
+            toast(t('pinned'));
+            await load(true);
+            const all = box.querySelectorAll('.pin-item');
+            if (all.length) all[all.length - 1].classList.add('fresh');
+            const again = box.querySelector('.pin-add input');
+            if (again) again.focus();
+            return;
+          }
+          addBtn.innerHTML = svg('pin', 18);
+          addBtn.disabled = false;
+          toast(errorText(r.error));
+        };
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); }
+        });
+        addBtn.addEventListener('click', submit);
+        add.append(input, addBtn);
+        box.appendChild(delay(add));
+        pins.forEach((pin) => {
+          const item = delay(document.createElement('div'));
+          item.className = 'fact pin-item';
+          const txt = document.createElement('div');
+          txt.className = 'grow';
+          const who = document.createElement('div');
+          who.className = 'cat';
+          who.textContent = pin.by === 'companion' ? companion.name : t('you');
+          const line = document.createElement('div');
+          line.className = 'pin-text';
+          line.textContent = pin.text;
+          txt.append(who, line);
+          const x = document.createElement('button');
+          x.type = 'button';
+          x.className = 'pin-x';
+          x.setAttribute('aria-label', t('unpin'));
+          x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+          x.addEventListener('click', async () => {
+            x.disabled = true;
+            item.classList.add('leaving');
+            const r = await messageOp('unpin', pin.id);
+            if (r.ok) {
+              toast(t('unpinned'));
+              // Fold it away instead of redrawing the list.
+              item.style.height = item.offsetHeight + 'px';
+              void item.offsetHeight;
+              item.classList.add('gone');
+              setTimeout(() => item.remove(), 280);
+              pinsLabel.querySelector('.count').textContent = box.querySelectorAll('.pin-item:not(.gone)').length + '/20';
+              return;
+            }
+            item.classList.remove('leaving');
+            x.disabled = false;
+            toast(errorText(r.error));
+          });
+          item.append(txt, x);
+          box.appendChild(item);
+        });
+
+        if (tastes.length) {
+          box.appendChild(label(t('mem_tastes')));
+          const chips = document.createElement('div');
+          chips.className = 'chips';
+          tastes.slice().reverse().forEach((tt) => {
+            const c = delay(document.createElement('span'));
+            c.className = 'chip';
+            if (tt.category) {
+              const k = document.createElement('b');
+              k.textContent = tt.category;
+              c.append(k, document.createTextNode(' ' + tt.value));
+            } else {
+              c.textContent = tt.value;
+            }
+            chips.appendChild(c);
+          });
+          box.appendChild(chips);
+        }
+
+        if (facts.length) {
+          box.appendChild(label(t('mem_facts')));
+          facts.forEach((f) => {
+            const item = delay(document.createElement('div'));
+            item.className = 'fact';
+            const cat = f.categoria || f.category || '';
+            if (cat) {
+              const c = document.createElement('div');
+              c.className = 'cat';
+              c.textContent = cat;
+              item.appendChild(c);
+            }
+            const txt = document.createElement('div');
+            txt.textContent = f.hecho || f.fact || f.text || '';
+            item.appendChild(txt);
+            box.appendChild(item);
+          });
+        }
+        if (!pins.length && !tastes.length && !facts.length) {
+          const e = document.createElement('div');
+          e.className = 'muted';
+          e.textContent = t('memories_empty', { name: companion.name });
+          box.appendChild(e);
+        }
+      };
+      load();
+    }, { back });
   }
 
   // ── Start ───────────────────────────────────────────────────────────
   function readLink() {
-    // <tunnel>/m/#k=<token> (and, from another origin, &s=<server>). The
-    // fragment is removed from the address bar and history right away.
+    // <page>#r=<relay>&k=<token>&s=<tunnel>. The fragment is removed from
+    // the address bar and history right away.
     const hash = location.hash.replace(/^#/, '');
     if (!hash) return;
     const params = new URLSearchParams(hash);
@@ -816,7 +2078,7 @@
     const s = params.get('s');
     const r = params.get('r');
     if (k && /^[A-Za-z0-9_-]{16,128}$/.test(k)) {
-      if (k !== store.get(K.token)) store.del(K.chat);
+      if (k !== store.get(K.token)) { store.del(K.chat); imgStore.clear(); }
       store.set(K.token, k);
     }
     if (r && /^[A-Za-z0-9_-]{22,64}$/.test(r)) store.set(K.relay, r);
@@ -843,8 +2105,8 @@
       if (await askRelay()) res = await status();
     }
     if (!res || (!res.ok && res.status !== 404)) {
-      // The PC is off, Ashley is closed, or the address changed. Keep the
-      // chat from last time on screen if there is one.
+      // The PC is off or Ashley is closed. Keep the chat from last time on
+      // screen if there is one.
       if (messages.length) {
         connected = true;
         showChat();
@@ -863,14 +2125,15 @@
     if (!data.paired) return badToken();
     applyLang(data.lang);
     applyTheme(data.theme);
-    applyCompanion(data.companion);
     connected = true;
+    applyCompanion(data.companion);
     failures = 0;
     banner('');
     showChat();
     render({ forceBottom: true });
     refreshStatus();
     poll();
+    loadOptions();
   }
 
   readLink();
@@ -888,15 +2151,16 @@
     start();
   });
   document.documentElement.lang = lang;
-  sendBtn.setAttribute('aria-label', t('send'));
-  input.placeholder = t('placeholder', { name: companion.name });
+  labelChrome();
   const draft = store.get(K.draft);
   if (draft) input.value = draft;
   autosize();
   fitViewport();
+  app.classList.add(stageOpen ? 'stage-open' : 'stage-closed');
   if (loadCache() && store.get(K.token)) {
     showChat();
     render({ forceBottom: true });
+    paintFromStore();
   }
   start();
 })();
