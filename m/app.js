@@ -55,6 +55,7 @@
       applying: 'One moment…', not_here: 'Not available here.', failed: 'That didn’t work. Try again.',
       version: 'Version',
       appearance: 'Chat appearance', expressions: 'Expressions', bg_saving: 'Saving the picture…',
+      mood_pics: 'Pictures by mood', mood_pics_hint: 'Tap one to change it. The PC changes too.', pick_image: 'Choose a picture', remove_image: 'Remove picture', img_too_large: 'That picture is too big.', img_not_image: 'I couldn’t read that picture.', sounds: 'Sounds', sounds_sub: 'The PC app’s sounds: sending, replies and buttons. Only on this phone.',
     },
     es: {
       online: 'en línea', typing: 'escribiendo…', reconnecting: 'reconectando…', unreachable: 'PC no disponible',
@@ -97,6 +98,7 @@
       applying: 'Un momento…', not_here: 'Aquí no está disponible.', failed: 'No se pudo. Prueba otra vez.',
       version: 'Versión',
       appearance: 'Apariencia del chat', expressions: 'Expresiones', bg_saving: 'Guardando la imagen…',
+      mood_pics: 'Imágenes por humor', mood_pics_hint: 'Toca una para cambiarla. En el PC cambia también.', pick_image: 'Elegir imagen', remove_image: 'Quitar imagen', img_too_large: 'Esa imagen es demasiado grande.', img_not_image: 'No pude leer esa imagen.', sounds: 'Sonidos', sounds_sub: 'Los de la app del PC: al enviar, al responder y en los botones. Solo en este móvil.',
     },
     fr: {
       online: 'en ligne', typing: 'écrit…', reconnecting: 'reconnexion…', unreachable: 'PC injoignable',
@@ -139,6 +141,7 @@
       applying: 'Un instant…', not_here: 'Pas disponible ici.', failed: 'Ça n’a pas marché. Réessaie.',
       version: 'Version',
       appearance: 'Apparence du chat', expressions: 'Expressions', bg_saving: 'Enregistrement de l’image…',
+      mood_pics: 'Images par humeur', mood_pics_hint: 'Touche-en une pour la changer. Sur le PC aussi.', pick_image: 'Choisir une image', remove_image: 'Retirer l’image', img_too_large: 'Cette image est trop lourde.', img_not_image: 'Je n’ai pas pu lire cette image.', sounds: 'Sons', sounds_sub: 'Ceux de l’app PC : à l’envoi, aux réponses et sur les boutons. Seulement sur ce téléphone.',
     },
     ja: {
       online: 'オンライン', typing: '入力中…', reconnecting: '再接続中…', unreachable: 'PCに接続できません',
@@ -181,6 +184,7 @@
       applying: '少々お待ちください…', not_here: 'ここでは使えません。', failed: 'うまくいきませんでした。もう一度試してください。',
       version: 'バージョン',
       appearance: 'チャットの見た目', expressions: '表情', bg_saving: '画像を保存しています…',
+      mood_pics: '気分ごとの画像', mood_pics_hint: 'タップして変更できます。PCにも反映されます。', pick_image: '画像を選ぶ', remove_image: '画像を外す', img_too_large: 'その画像は大きすぎます。', img_not_image: 'その画像を読み込めませんでした。', sounds: 'サウンド', sounds_sub: 'PCアプリと同じ音：送信、返事、ボタン。このスマホだけの設定です。',
     },
     de: {
       online: 'online', typing: 'schreibt…', reconnecting: 'verbinde neu…', unreachable: 'PC nicht erreichbar',
@@ -223,6 +227,7 @@
       applying: 'Einen Moment…', not_here: 'Hier nicht verfügbar.', failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
       version: 'Version',
       appearance: 'Chat-Aussehen', expressions: 'Gesichtsausdrücke', bg_saving: 'Bild wird gespeichert…',
+      mood_pics: 'Bilder nach Stimmung', mood_pics_hint: 'Tipp auf eines, um es zu ändern. Am PC ändert es sich mit.', pick_image: 'Bild auswählen', remove_image: 'Bild entfernen', img_too_large: 'Das Bild ist zu groß.', img_not_image: 'Ich konnte das Bild nicht lesen.', sounds: 'Töne', sounds_sub: 'Die der PC-App: beim Senden, bei Antworten und auf Knöpfen. Nur auf diesem Handy.',
     },
     ru: {
       online: 'в сети', typing: 'печатает…', reconnecting: 'переподключение…', unreachable: 'ПК недоступен',
@@ -265,6 +270,7 @@
       applying: 'Секунду…', not_here: 'Здесь недоступно.', failed: 'Не получилось. Попробуй ещё раз.',
       version: 'Версия',
       appearance: 'Внешний вид чата', expressions: 'Выражения', bg_saving: 'Сохраняю картинку…',
+      mood_pics: 'Картинки по настроению', mood_pics_hint: 'Нажми, чтобы сменить. На ПК она тоже сменится.', pick_image: 'Выбрать картинку', remove_image: 'Убрать картинку', img_too_large: 'Картинка слишком большая.', img_not_image: 'Не получилось прочитать картинку.', sounds: 'Звуки', sounds_sub: 'Как в приложении на ПК: отправка, ответы и кнопки. Только на этом телефоне.',
     },
     ko: {
       online: '온라인', typing: '입력 중…', reconnecting: '다시 연결 중…', unreachable: 'PC에 연결할 수 없음',
@@ -307,6 +313,7 @@
       applying: '잠깐만…', not_here: '여기서는 쓸 수 없어.', failed: '잘 안 됐어. 다시 해 봐.',
       version: '버전',
       appearance: '채팅 모양', expressions: '표정', bg_saving: '이미지 저장 중…',
+      mood_pics: '기분별 이미지', mood_pics_hint: '눌러서 바꿀 수 있어. PC에서도 같이 바뀌어.', pick_image: '이미지 고르기', remove_image: '이미지 빼기', img_too_large: '이미지가 너무 커.', img_not_image: '이미지를 읽지 못했어.', sounds: '소리', sounds_sub: 'PC 앱과 같은 소리: 보낼 때, 답장, 버튼. 이 휴대폰에서만.',
     },
   };
 
@@ -317,6 +324,8 @@
     lang: 'ashley.m.lang',
     chat: 'ashley.m.chat',
     draft: 'ashley.m.draft',
+    imgv: 'ashley.m.imgv',
+    sounds: 'ashley.m.sounds',
   };
   const store = {
     get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
@@ -333,6 +342,82 @@
   };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const buzz = () => { try { if (navigator.vibrate) navigator.vibrate(8); } catch { /* not allowed */ } };
+
+  // ── Sounds: the PC app's own (ashley_fx.js) ─────────────────────────
+  // Soft warm tones made on the spot, nothing downloaded: a tap when you
+  // send, a little chord when the reply starts and when it's done, a click
+  // on buttons and up/down on switches. They start with the first touch
+  // (browsers allow no sound before) and can be turned off in Settings.
+  const sound = (() => {
+    let ctx = null;
+    let ready = false;
+    const unlock = () => {
+      ready = true;
+      try {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+      } catch { ctx = null; }
+    };
+    ['pointerdown', 'touchstart', 'keydown', 'click'].forEach((ev) =>
+      document.addEventListener(ev, unlock, { passive: true, capture: true }));
+    function tone(freq, dur, vol, overtone) {
+      if (!ready || !ctx || document.hidden || store.get(K.sounds) === 'off') return;
+      try {
+        const t0 = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(freq * 3.5, t0);
+        filter.Q.setValueAtTime(1, t0);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0, t0);
+        gain.gain.linearRampToValueAtTime(vol, t0 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.05);
+        if (overtone !== false) {
+          const harm = ctx.createOscillator();
+          const hg = ctx.createGain();
+          harm.connect(hg);
+          hg.connect(ctx.destination);
+          harm.type = 'sine';
+          harm.frequency.setValueAtTime(freq * 2, t0);
+          hg.gain.setValueAtTime(0, t0);
+          hg.gain.linearRampToValueAtTime(vol * 0.15, t0 + 0.03);
+          hg.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * 0.7);
+          harm.start(t0);
+          harm.stop(t0 + dur * 0.7 + 0.05);
+        }
+      } catch { /* no sound then */ }
+    }
+    const later = (ms, f) => setTimeout(f, ms);
+    return {
+      send() { tone(196, 0.20, 0.18); },
+      writing() { tone(196, 0.18, 0.14); later(80, () => tone(262, 0.22, 0.12)); },
+      response() {
+        tone(262, 0.32, 0.18);
+        later(90, () => tone(330, 0.32, 0.16));
+        later(200, () => tone(392, 0.44, 0.15));
+      },
+      click() { tone(440, 0.10, 0.10); later(55, () => tone(587, 0.12, 0.08)); },
+      toggle(on) {
+        if (on) { tone(330, 0.10, 0.06); later(60, () => tone(440, 0.12, 0.05)); } else { tone(440, 0.10, 0.05); later(60, () => tone(330, 0.12, 0.04)); }
+      },
+    };
+  })();
+  // Buttons click like the PC's; a switch goes up or down. The send button
+  // has its own sound.
+  document.addEventListener('click', (e) => {
+    const el = e.target && e.target.closest && e.target.closest('button, [role="button"]');
+    if (!el || el.disabled || el.id === 'send') return;
+    if (el.getAttribute('role') === 'switch') sound.toggle(el.classList.contains('on'));
+    else sound.click();
+  });
 
   // ── State ───────────────────────────────────────────────────────────
   // The page normally lives on Ashley's website; the PC also serves a copy
@@ -527,14 +612,22 @@
     return list;
   }
 
-  // ── The reply as it's written (like c.ai: the words come out bit by bit) ─
+  // ── The reply as it's written (like c.ai) ───────────────────────────
   // While the PC writes a phone reply, /api/mobile/live gives the text so far
-  // and the page shows it word by word at an even pace, catching up when the
-  // model runs ahead. A reply that lands whole (written on the PC, or with no
-  // live text) comes out the same way once, when it arrives.
-  const reveal = { id: '', target: '', shown: 0, open: false, mode: 'live', rate: 0, raf: 0, last: 0, el: null, painted: null };
+  // in bursts, a few times a second. Shown as they arrive, the words would
+  // come out in clumps and stop; instead the page stays a little behind and
+  // lets them out at an even pace that follows how fast the text is coming,
+  // each word fading in. A reply that lands whole (written on the PC, or
+  // with no live text) comes out the same way once.
+  const FADE_MS = 340;          // how long a new word takes to fade in
+  const LAG_S = 1.1;            // how far behind the arriving text the words stay
+  const READ_CPS = 150;         // letters a second: the pace the words come out at most
+  const reveal = {
+    id: '', target: '', shown: 0, open: false, mode: 'live', rate: 0, speed: 0,
+    inRate: 0, lastArrive: 0, raf: 0, last: 0, el: null, painted: null, times: [], lastWordAt: 0,
+  };
   function revealing(id) {
-    return !!id && reveal.id === id && (reveal.open || reveal.shown < reveal.target.length);
+    return !!id && reveal.id === id && (reveal.open || reveal.shown < reveal.target.length || !!reveal.raf);
   }
   function cutAt(text, n) {
     if (n >= text.length) return text;
@@ -552,7 +645,50 @@
     return format(x);
   }
   const DOTS = '<span class="dots"><i></i><i></i><i></i></span>';
-  function paintInto(el, text) {
+  // The words that came out in the last FADE_MS are wrapped in a span whose
+  // fade starts as far back as the word is old, so painting the text again
+  // (one more word) never restarts a fade that's under way.
+  function fadeYoungWords(el, now) {
+    const nodes = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    const counts = nodes.map((n) => (n.nodeValue.match(/\S+/g) || []).length);
+    const total = counts.reduce((a, b) => a + b, 0);
+    const times = reveal.times;
+    if (times.length > total) times.length = total;
+    if (times.length < total) {
+      while (times.length < total) times.push(now);
+      reveal.lastWordAt = now;
+    }
+    let young = total;
+    while (young > 0 && now - times[young - 1] < FADE_MS) young--;
+    if (young >= total || reduceMotion) return;
+    let k = total;
+    for (let i = nodes.length - 1; i >= 0 && k > young; i--) {
+      const start = k - counts[i];
+      k = start;
+      if (!counts[i]) continue;
+      const frag = document.createDocumentFragment();
+      let w = start;
+      for (const part of nodes[i].nodeValue.split(/(\s+)/)) {
+        if (!part) continue;
+        const word = !/^\s+$/.test(part);
+        if (!word || w < young) {
+          frag.appendChild(document.createTextNode(part));
+          if (word) w++;
+          continue;
+        }
+        const span = document.createElement('span');
+        span.className = 'w';
+        span.style.animationDelay = -Math.round(now - times[w]) + 'ms';
+        span.textContent = part;
+        frag.appendChild(span);
+        w++;
+      }
+      nodes[i].parentNode.replaceChild(frag, nodes[i]);
+    }
+  }
+  function paintInto(el, text, now) {
     const row = el.closest('.row');
     if (!text) {
       el.innerHTML = DOTS;
@@ -561,39 +697,71 @@
     }
     if (row) row.classList.remove('typing');
     el.innerHTML = formatPartial(text);
+    fadeYoungWords(el, now || performance.now());
   }
-  function paintReveal() {
+  function paintReveal(now) {
     const el = reveal.el;
     if (!el || !el.isConnected) return;
     const text = cutAt(reveal.target, reveal.shown);
     if (text === reveal.painted) return;
     reveal.painted = text;
-    paintInto(el, text);
+    paintInto(el, text, now);
   }
   function step(now) {
     reveal.raf = 0;
     // Real time since the last frame (a slow or busy phone skips frames: the
     // words keep their pace instead of crawling); a long pause counts as 1 s.
-    const dt = Math.min(1000, Math.max(0, now - (reveal.last || now)));
+    const dt = Math.min(1000, Math.max(0, now - (reveal.last || now))) / 1000;
     reveal.last = now;
     const len = reveal.target.length;
-    if (reveal.shown < len) {
-      const rate = reveal.mode === 'paced'
-        ? reveal.rate
-        : Math.max(40, Math.min(240, (len - reveal.shown) * 1.5));
-      reveal.shown = Math.min(len, reveal.shown + rate * dt / 1000);
-      paintReveal();
+    const backlog = len - reveal.shown;
+    let want;
+    if (reveal.mode === 'paced') want = reveal.rate;
+    else if (reveal.open) {
+      // Follow the text's own speed, a bit faster when it piles up and a bit
+      // slower when the words are about to run out, so they never stop dead;
+      // at most a reading pace (a fast model would throw it all out at once),
+      // a little more if it falls far behind.
+      const inRate = reveal.inRate || 45;
+      want = inRate * Math.max(0.15, Math.min(3, backlog / Math.max(8, inRate * LAG_S)));
+      want = Math.min(want, READ_CPS + Math.max(0, backlog - 300) * 0.4);
+    } else {
+      // It's all here: speed up gently and finish within a couple of seconds.
+      want = Math.max(40, reveal.speed, Math.min(READ_CPS * 2.5, backlog / 1.8));
+    }
+    want = Math.min(600, want);
+    reveal.speed += (want - reveal.speed) * (1 - Math.exp(-dt / 0.25));   // the pace changes smoothly
+    if (backlog > 0) {
+      reveal.shown = Math.min(len, reveal.shown + Math.max(4, reveal.speed) * dt);
+      paintReveal(now);
     }
     if (reveal.shown < len) { reveal.raf = requestAnimationFrame(step); return; }
-    if (!reveal.open) finishReveal();
+    if (reveal.open) return;            // waits for more text (kickReveal)
+    if (now - reveal.lastWordAt < FADE_MS) { reveal.raf = requestAnimationFrame(step); return; }
+    finishReveal();
   }
   function kickReveal() {
     if (reveal.raf) return;
     reveal.last = performance.now();
     reveal.raf = requestAnimationFrame(step);
   }
+  // More of the live text: note how fast it's coming.
+  function feedLive(text) {
+    const now = performance.now();
+    const added = text.length - reveal.target.length;
+    if (added > 0) {
+      if (reveal.lastArrive && reveal.target.length) {
+        const inst = added / Math.max(0.05, (now - reveal.lastArrive) / 1000);
+        reveal.inRate = reveal.inRate ? reveal.inRate * 0.65 + inst * 0.35 : inst;
+        reveal.inRate = Math.max(12, Math.min(400, reveal.inRate));
+      }
+      reveal.lastArrive = now;
+    }
+    reveal.target = text;
+    kickReveal();
+  }
   function pace(text) {
-    const dur = Math.max(0.9, Math.min(3.5, text.length / 110));
+    const dur = Math.max(0.9, Math.min(4, text.length / READ_CPS));
     return text.length / dur;
   }
   function startReveal(id, text, mode) {
@@ -604,6 +772,11 @@
     reveal.open = mode === 'live';
     reveal.mode = mode;
     reveal.rate = mode === 'paced' ? pace(reveal.target) : 0;
+    reveal.speed = mode === 'paced' ? reveal.rate * 0.5 : 0;
+    reveal.inRate = 0;
+    reveal.lastArrive = 0;
+    reveal.times = [];
+    reveal.lastWordAt = 0;
     // the first word straight away: no empty bubble
     const sp = reveal.target.search(/\s/);
     reveal.shown = mode === 'paced' ? (sp > 0 ? sp : reveal.target.length) : 0;
@@ -618,6 +791,7 @@
     reveal.open = false;
     reveal.el = null;
     reveal.painted = null;
+    reveal.times = [];
   }
   function finishReveal() {
     const id = reveal.id;
@@ -654,11 +828,12 @@
       landed = true;
       if (!fresh.content) { stopReveal(); return; }
       seen.add(fresh.id);            // it's already on screen: no landing hop
+      sound.response();
       const had = reveal.shown;
       reveal.id = fresh.id;
       reveal.target = fresh.content;
       reveal.open = false;
-      if (!had) { reveal.mode = 'paced'; reveal.rate = pace(fresh.content); }
+      if (!had) { reveal.mode = 'paced'; reveal.rate = pace(fresh.content); reveal.speed = reveal.rate * 0.5; }
       if (reveal.shown > fresh.content.length) reveal.shown = fresh.content.length;
       kickReveal();
     } else if (synced && fresh.content && !document.hidden && !reduceMotion && fresh.content.length > 24) {
@@ -718,6 +893,7 @@
     inner.replaceChildren(frag);
     list.forEach((m) => { if (!m.pending) seen.add(m.id); });
     seen.add('·');
+    if (gotNew) sound.response();
     if (stay) toBottom(hadAny && !force);
     else if (gotNew) {
       $('new-pill-text').textContent = t('new_messages');
@@ -856,7 +1032,10 @@
   // phone like the avatar. Until it's here, the avatar stands in.
   const faceCache = new Map();    // 'companion|mood' → blob URL ('' = none)
   const faceAsked = new Set();    // fetched from the PC this visit
-  const faceKey = (mood) => companion.key + '|' + (mood || 'default');
+  // Changes when the companion's pictures do (a new one chosen on the
+  // phone or the PC): the faces and portraits kept on the phone go with it.
+  let imgV = store.get(K.imgv) || '';
+  const faceKey = (mood) => companion.key + '@' + imgV + '|' + (mood || 'default');
   function faceNode(mood) {
     const el = document.createElement('div');
     el.className = 'face';
@@ -886,8 +1065,9 @@
     el.classList.add('swap');
   }
   function showFace(key, url) {
-    const [comp, md] = key.split('|');
-    if (comp !== companion.key) return;
+    const cut = key.lastIndexOf('|');
+    const md = key.slice(cut + 1);
+    if (key.slice(0, cut) !== companion.key + '@' + imgV) return;
     document.querySelectorAll(`[data-face][data-mood="${md}"]`).forEach((el) => {
       if (url) { el.style.backgroundImage = `url("${url}")`; el.dataset.has = '1'; }
     });
@@ -920,6 +1100,12 @@
   // ── Header, portrait, background ────────────────────────────────────
   function setStatus(kind) {
     statusEl.textContent = kind ? t(kind) : '';
+    if (kind === 'online') {
+      const dot = document.createElement('span');
+      dot.className = 'live-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      statusEl.prepend(dot);
+    }
     statusEl.className = 'status' + (kind === 'typing' ? ' typing' : (kind === 'reconnecting' || kind === 'unreachable') ? ' warn' : '');
   }
   function refreshStatus() {
@@ -941,6 +1127,21 @@
       portraitCache.forEach((url) => URL.revokeObjectURL(url));
       portraitCache.clear();
       options = null;
+    }
+    if (typeof c.img_v === 'string' && c.img_v !== imgV) {
+      // New pictures: ask for the faces and portraits again.
+      imgV = c.img_v;
+      store.set(K.imgv, imgV);
+      faceAsked.clear();
+      portraitCache.forEach((url) => URL.revokeObjectURL(url));
+      portraitCache.clear();
+      avatarFor = '';
+      if (!changed) {
+        document.querySelectorAll('[data-face]').forEach((el) => {
+          delete el.dataset.has;
+          paintFace(el, el.dataset.mood);
+        });
+      }
     }
     if (changed || avatarFor !== companion.key) loadAvatar();
   }
@@ -995,7 +1196,7 @@
   // A mood's whole picture (the character sheet shows it big).
   const portraitCache = new Map();
   async function portraitUrl(mood) {
-    const key = companion.key + '|' + (mood || 'default');
+    const key = companion.key + '@' + imgV + '|' + (mood || 'default');
     if (portraitCache.has(key)) return portraitCache.get(key);
     const kept = await imgStore.get('p:' + key);
     if (kept) {
@@ -1392,7 +1593,7 @@
   function scheduleLive(ms) {
     clearTimeout(liveTimer);
     if (!connected || document.hidden || !(sending || replying)) return;
-    liveTimer = setTimeout(pollLive, ms === undefined ? 320 : ms);
+    liveTimer = setTimeout(pollLive, ms === undefined ? 250 : ms);
   }
   async function pollLive() {
     if (livePolling || !token) return;
@@ -1421,13 +1622,16 @@
     const text = String(d.text || '');
     if (d.kind === 'redo' && d.target) {
       if (!redoing) { redoing = d.target; startReveal(d.target, '', 'live'); render(); }
-      if (reveal.id === d.target && reveal.open && text) { reveal.target = text; kickReveal(); }
+      if (reveal.id === d.target && reveal.open && text) feedLive(text);
       const row = inner.querySelector(`.row[data-id="${CSS.escape(d.target)}"] .face`);
       setFace(row, liveMood || 'thinking');
       return;
     }
     if (!streamRow) render();
-    if (reveal.id === 'live' && text) { reveal.target = text; kickReveal(); }
+    if (reveal.id === 'live' && text) {
+      if (!reveal.target) sound.writing();
+      feedLive(text);
+    }
     if (streamRow) setFace(streamRow.querySelector('.face'), liveMood || 'thinking');
   }
   document.addEventListener('visibilitychange', () => {
@@ -1483,6 +1687,7 @@
     if (image && options && options.vision === false) { toast(t('needs_vision')); return; }
     sending = true;
     buzz();
+    sound.send();
     justSent = true;
     pending = { text, image, at: new Date().toISOString() };
     input.value = '';
@@ -1814,6 +2019,7 @@
   }
   function restoreBtn(btn, text) { btn.disabled = false; btn.textContent = text; }
   function errorText(code) {
+    if (code === 'img_too_large' || code === 'img_not_image') return t(code);
     return t(code === 'busy' ? 'err_busy' : code === 'not_here' ? 'not_here' : code === 'full' ? 'pins_full' : 'failed');
   }
 
@@ -1945,6 +2151,14 @@
       const res = await api('/api/mobile/command', { method: 'POST', body: Object.assign({ action }, args || {}) });
       if (!res.ok) return { ok: false, error: 'failed' };
       const { id } = await res.json();
+      return await waitCommand(id);
+    } catch {
+      return { ok: false, error: 'network' };
+    }
+  }
+  // The PC window does a request within a second or so; its answer.
+  async function waitCommand(id) {
+    try {
       const t0 = Date.now();
       while (Date.now() - t0 < 30000) {
         await sleep(450);
@@ -2201,6 +2415,7 @@
       const p = (options && options.profile) || {};
       openSheet(t('profile'), (body) => {
         body.appendChild(profileHero(p.moods || []));
+        if (p.custom && p.images) body.appendChild(moodPictures(p.images, back));
         const inputs = {};
         if (p.custom) {
           const f = p.fields || {};
@@ -2225,6 +2440,112 @@
         }));
       }, { back });
     });
+  }
+
+  // The pictures the PC's editor has for this character (the small avatar,
+  // then one per mood), changed or removed from the phone. The PC window
+  // sets them with its own handler, so both show the same.
+  function moodPictures(has, back) {
+    const box = document.createElement('div');
+    box.className = 'pics';
+    const labels = (options && options.image_labels) || {};
+    box.appendChild(menuLabel(t('mood_pics')));
+    const hint = document.createElement('div');
+    hint.className = 'pics-hint';
+    hint.textContent = t('mood_pics_hint');
+    const grid = document.createElement('div');
+    grid.className = 'pic-grid';
+    Object.keys(has).forEach((key, i) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'pic-tile' + (has[key] ? '' : ' empty');
+      tile.style.animationDelay = (i * 24) + 'ms';
+      const face = document.createElement('div');
+      face.className = 'pic-face';
+      if (has[key]) paintFace(face, key);
+      else face.textContent = '+';
+      const name = document.createElement('span');
+      name.className = 'pic-name';
+      name.textContent = labels[key] || key;
+      tile.append(face, name);
+      tile.addEventListener('click', () => moodPictureMenu(key, !!has[key], labels[key] || key, back));
+      grid.appendChild(tile);
+    });
+    box.append(hint, grid);
+    return box;
+  }
+  function moodPictureMenu(key, isSet, label, back) {
+    const reopen = () => openProfile(back);
+    const file = document.createElement('input');
+    file.type = 'file';
+    file.accept = 'image/*';
+    file.hidden = true;
+    file.addEventListener('change', () => {
+      const f = file.files && file.files[0];
+      file.value = '';
+      if (f) saveMoodPicture(key, f, reopen);
+    });
+    openSheet(label, (body) => {
+      body.appendChild(menuItem('image', t('pick_image'), () => file.click()));
+      if (isSet) {
+        body.appendChild(menuItem('trash', t('remove_image'), () => saveMoodPicture(key, null, reopen), { danger: true }));
+      }
+      body.appendChild(file);
+    }, { back: reopen });
+  }
+  // A character's picture keeps its see-through parts (a cut-out figure) as a
+  // PNG; anything else goes as a JPEG. Long side at most 1600 px.
+  async function shrinkMoodPicture(f) {
+    const url = URL.createObjectURL(f);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = url;
+      });
+      let side = 1600;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const scale = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(1, Math.round(img.naturalWidth * scale));
+        const h = Math.max(1, Math.round(img.naturalHeight * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const g = canvas.getContext('2d');
+        g.drawImage(img, 0, 0, w, h);
+        let clear = false;
+        if (!/jpe?g/i.test(f.type)) {
+          const px = g.getImageData(0, 0, w, h).data;
+          for (let i = 3; i < px.length; i += 4) if (px[i] < 250) { clear = true; break; }
+        }
+        const data = clear ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.9);
+        if (data.length <= 5800000) return data;
+        side = Math.round(side * 0.75);
+      }
+      return '';
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  async function saveMoodPicture(key, f, done) {
+    toast(t('bg_saving'));
+    let image = '';
+    if (f) {
+      try { image = await shrinkMoodPicture(f); } catch { image = ''; }
+      if (!image) { toast(t('img_not_image')); return; }
+    }
+    try {
+      const res = await api('/api/mobile/mood_image', {
+        method: 'POST', body: f ? { mood: key, image } : { mood: key, remove: true }, timeout: 90000,
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok || !d.ok) { toast(errorText(d.error)); return; }
+      const r = await waitCommand(d.id);
+      if (!r.ok) { toast(errorText(r.error)); return; }
+      toast(t('saved'));
+      done();
+    } catch { toast(t('failed')); }
   }
 
   function openYou(back) {
@@ -2568,6 +2889,29 @@
         row('memory', t('set_memory'), t('set_memory_sub'), s.memory, 0);
         row('scene_everyday', t('set_scene_chat'), t('set_scene_chat_sub'), s.scene_everyday, 1);
         row('scene_stories', t('set_scene_stories'), t('set_scene_stories_sub'), s.scene_stories, 2);
+        // Sounds live on this phone only (nothing to ask the PC).
+        const snd = document.createElement('div');
+        snd.className = 'switch-row';
+        snd.style.animationDelay = '90ms';
+        snd.innerHTML = '<span class="grow"><span class="lab"></span><span class="sub"></span></span>';
+        snd.querySelector('.lab').textContent = t('sounds');
+        snd.querySelector('.sub').textContent = t('sounds_sub');
+        const sw = document.createElement('button');
+        const soundOn = store.get(K.sounds) !== 'off';
+        sw.type = 'button';
+        sw.className = 'switch' + (soundOn ? ' on' : '');
+        sw.setAttribute('role', 'switch');
+        sw.setAttribute('aria-checked', soundOn ? 'true' : 'false');
+        sw.setAttribute('aria-label', t('sounds'));
+        sw.addEventListener('click', () => {
+          const next = !sw.classList.contains('on');
+          buzz();
+          if (next) store.del(K.sounds); else store.set(K.sounds, 'off');
+          sw.classList.toggle('on', next);
+          sw.setAttribute('aria-checked', next ? 'true' : 'false');
+        });
+        snd.appendChild(sw);
+        body.appendChild(snd);
       }, { back });
     });
   }
