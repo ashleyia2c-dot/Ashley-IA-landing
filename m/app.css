@@ -1,15 +1,23 @@
-/* Ashley on the phone. Colours come from the PC's chat theme (app.js sets
-   the variables from the PC); these are the original look. Motion follows
-   the PC: messages slide in, a reply hops once when it lands, sheets rise. */
+/* Ashley on the phone. The look comes from the PC's Ajustes → Apariencia
+   del chat (app.js sets the variables: colours, bubble shape, the text
+   style); these are the original look. Motion follows the PC: messages slide
+   in, a reply hops once when it lands and comes out word by word, sheets
+   rise. */
 :root {
   --accent: #d4a373;
   --surface: #1a0a10;
   --ai: #321a26;
   --user: #523726;
   --text: #f5ebd5;
+  --ai-bg: linear-gradient(135deg, rgba(50,26,38,.92) 0%, rgba(40,21,30,.92) 100%);
+  --user-bg: linear-gradient(135deg, rgba(82,55,38,.92) 0%, rgba(66,44,30,.92) 100%);
+  --r: 18px;
+  --col-w: 82%;
+  --fs: 15.5px;
+  --lh: 1.6;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
   --app-h: 100dvh;
   --app-top: 0px;
-  --stage-h: clamp(170px, 36vh, 360px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
   --ease-out: cubic-bezier(.2, .8, .2, 1);
@@ -98,7 +106,6 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
   transition: transform .3s var(--spring), opacity .3s;
 }
 .avatar.has-img span { display: none; }
-.app.stage-open .avatar { transform: scale(.0001); opacity: 0; width: 0; flex-basis: 0; border-width: 0; }
 .who-text { min-width: 0; }
 .name {
   display: flex; align-items: center; gap: 4px;
@@ -125,36 +132,6 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 }
 .icon-btn:active { background: color-mix(in srgb, var(--text) 10%, transparent); transform: scale(.9); }
 .icon-btn.on { color: var(--accent); opacity: 1; }
-
-/* ── Portrait ─────────────────────────────────────────────────────────── */
-.stage {
-  position: relative;
-  flex: 0 0 auto;
-  height: var(--stage-h);
-  overflow: hidden;
-  z-index: 2;
-  transition: height .38s var(--ease-out), opacity .3s;
-  cursor: pointer;
-}
-.app.stage-closed .stage { height: 0; opacity: 0; }
-.portrait {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity .55s ease, transform 1.2s var(--ease-out);
-}
-.portrait.on { opacity: 1; transform: scale(1); }
-.stage-fade {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--surface) 92%, transparent));
-  pointer-events: none;
-}
-.app.has-bg .stage-fade {
-  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .45));
-}
 
 .story, .banner {
   flex: 0 0 auto;
@@ -222,23 +199,31 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 
 .row { display: flex; align-items: flex-end; gap: 8px; max-width: 100%; }
 .row.user { justify-content: flex-end; }
-.row.gap { margin-top: 8px; }
-.row .mini {
-  width: 28px; height: 28px; flex: 0 0 28px;
+.row.gap { margin-top: 10px; }
+/* The companion's face as their mood was in that reply: big enough to see
+   the expression change from one message to the next. */
+.face {
+  width: 46px; height: 46px; flex: 0 0 46px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 30%, var(--surface)) center/cover no-repeat;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent), 0 3px 10px rgba(0, 0, 0, .28);
+  transition: background-image .35s ease;
   visibility: hidden;
 }
-.row.last .mini { visibility: visible; }
-.col { display: flex; flex-direction: column; max-width: min(82%, 620px); min-width: 0; }
+.row.last .face { visibility: visible; }
+.face.swap { animation: face-swap .42s var(--spring) both; }
+@keyframes face-swap { 0% { transform: scale(.86); } 60% { transform: scale(1.07); } 100% { transform: none; } }
+.row.typing .face { animation: breathe 1.8s ease-in-out infinite; }
+.col { display: flex; flex-direction: column; max-width: min(var(--col-w), 620px); min-width: 0; }
 .row.user .col { align-items: flex-end; }
 
 .bubble {
   position: relative;
   padding: 9px 13px 7px;
-  border-radius: 18px;
-  font-size: 15.5px;
-  line-height: 1.48;
+  border-radius: var(--r);
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: var(--lh);
   overflow-wrap: anywhere;
   user-select: text;
   -webkit-user-select: text;
@@ -248,17 +233,18 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 }
 .bubble:active { transform: scale(.985); }
 .row.assistant .bubble {
-  background: color-mix(in srgb, var(--ai) 94%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
-  border-bottom-left-radius: 6px;
+  background: var(--ai-bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+  border-bottom-left-radius: min(6px, var(--r));
 }
 .row.user .bubble {
-  background: color-mix(in srgb, var(--user) 96%, transparent);
-  border-bottom-right-radius: 6px;
+  background: var(--user-bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  border-bottom-right-radius: min(6px, var(--r));
 }
-.row.assistant:not(.last) .bubble { border-bottom-left-radius: 18px; }
-.row.user:not(.last) .bubble { border-bottom-right-radius: 18px; }
-.app.has-bg .row.assistant .bubble { background: color-mix(in srgb, var(--ai) 86%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.row.assistant:not(.last) .bubble { border-bottom-left-radius: var(--r); }
+.row.user:not(.last) .bubble { border-bottom-right-radius: var(--r); }
+.app.has-bg .row .bubble { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .bubble.picked { filter: brightness(1.18); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
 .bubble p { margin: 0; }
 .bubble p + p { margin-top: .6em; }
@@ -273,8 +259,12 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 .meta {
   display: flex; align-items: center; justify-content: flex-end; gap: 6px;
   font-size: 11px; margin-top: 2px;
+  font-family: system-ui, -apple-system, sans-serif; line-height: 1.4;
   color: color-mix(in srgb, var(--text) 50%, transparent);
+  transition: opacity .3s ease;
 }
+/* The words coming out: the time shows once the reply is whole. */
+.row.revealing .meta { opacity: 0; }
 .meta .pin { font-size: 11px; }
 .row.pending .bubble { opacity: .82; }
 
@@ -366,6 +356,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 }
 
 .typing .bubble { padding: 12px 15px; }
+.typing .bubble .body { line-height: 1; }
 .dots { display: inline-flex; gap: 5px; }
 .dots i {
   width: 7px; height: 7px; border-radius: 50%;
@@ -745,6 +736,152 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ── The character's picture and expressions (character sheet) ──────── */
+.hero { margin: 2px 0 14px; animation: enter .3s var(--ease-out) both; }
+.hero-pic {
+  position: relative; display: block; width: 100%;
+  height: clamp(220px, 46vh, 420px);
+  border: 0; padding: 0; border-radius: 20px; overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .35), inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+  cursor: zoom-in;
+}
+.hero-pic img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 25%;
+  opacity: 0; transform: scale(1.04);
+  transition: opacity .45s ease, transform .9s var(--ease-out);
+}
+.hero-pic img.on { opacity: 1; transform: none; }
+.mood-strip {
+  display: flex; gap: 10px; overflow-x: auto; padding: 4px 4px 8px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.mood-strip::-webkit-scrollbar { display: none; }
+.mood-dot {
+  width: 54px; height: 54px; flex: 0 0 54px;
+  border: 0; border-radius: 50%; padding: 0;
+  background: color-mix(in srgb, var(--accent) 25%, var(--surface)) center/cover no-repeat;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 14%, transparent);
+  cursor: pointer;
+  transition: transform .2s var(--spring), box-shadow .2s;
+  animation: pop .32s var(--spring) both;
+}
+.mood-dot.on { box-shadow: 0 0 0 2.5px var(--accent), 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); transform: scale(1.06); }
+.mood-dot:active { transform: scale(.92); }
+
+/* ── Chat look (the PC's Apariencia del chat) ────────────────────────── */
+.look-preview {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 14px 10px;
+  margin: 0 0 6px;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    color-mix(in srgb, var(--surface) 80%, #000 20%);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  animation: enter .3s var(--ease-out) both;
+}
+.look-preview .bubble { cursor: default; }
+.look-preview .bubble:active { transform: none; }
+.look-preview .face { width: 38px; height: 38px; flex-basis: 38px; }
+.look-warn, .look-note { font-size: 12.5px; line-height: 1.45; margin: 4px 6px 2px; }
+.look-warn { color: #ffb380; }
+.look-note { opacity: .6; }
+.theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.theme-chip {
+  display: flex; align-items: center; gap: 9px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  font-size: 13.5px; text-align: left;
+  cursor: pointer;
+  transition: transform .15s var(--spring), border-color .2s, background .2s;
+  animation: enter .28s var(--ease-out) both;
+}
+.theme-chip:active { transform: scale(.95); }
+.theme-chip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.theme-chip .tl { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw { display: inline-flex; flex: 0 0 auto; }
+.sw i { width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25); }
+.sw i + i { margin-left: -6px; }
+.color-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin: 2px 0 6px; }
+.color-row {
+  display: flex; align-items: center; gap: 9px;
+  padding: 6px 4px;
+  font-size: 13.5px; line-height: 1.3;
+  cursor: pointer;
+}
+.color-row input[type=color] {
+  width: 34px; height: 34px; flex: 0 0 34px;
+  padding: 0; border: 0; border-radius: 50%;
+  background: none; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.color-row input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.color-row input[type=color]::-webkit-color-swatch { border: 2px solid color-mix(in srgb, var(--text) 22%, transparent); border-radius: 50%; }
+.color-row input[type=color]::-moz-color-swatch { border: 2px solid color-mix(in srgb, var(--text) 22%, transparent); border-radius: 50%; }
+.slider-row { padding: 8px 4px 4px; }
+.slider-head { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+.slider-head .val { opacity: .6; font-variant-numeric: tabular-nums; }
+.slider-row input[type=range] {
+  width: 100%; height: 26px; margin: 0;
+  background: transparent;
+  -webkit-appearance: none; appearance: none;
+  cursor: pointer;
+}
+.slider-row input[type=range]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 6px;
+  background: linear-gradient(to right, var(--accent) var(--p, 50%), color-mix(in srgb, var(--text) 16%, transparent) var(--p, 50%));
+}
+.slider-row input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 22px; height: 22px; margin-top: -8px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.slider-row input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--text) 16%, transparent); }
+.slider-row input[type=range]::-moz-range-progress { height: 6px; border-radius: 6px; background: var(--accent); }
+.slider-row input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; }
+.font-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 4px; }
+.font-chip {
+  padding: 11px 10px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  font-size: 16px; line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: transform .15s var(--spring), border-color .2s, background .2s;
+}
+.font-chip:active { transform: scale(.95); }
+.font-chip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.seg {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  margin: 2px 0 6px;
+}
+.seg button {
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 9px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: transform .15s var(--spring), background .2s, border-color .2s, color .2s;
+}
+.seg button:active { transform: scale(.94); }
+.seg button.on { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 650; }
+.bg-box { animation: enter .25s var(--ease-out) both; }
+.bg-box .row-btns { margin: 6px 0 4px; }
+.ghost.danger { color: #ff9a9a; border-color: rgba(255, 120, 120, .35); }
+.ghost.wide { display: block; width: 100%; margin: 18px 0 4px; }
+
+/* A light theme (Claro): the few fixed dark bits follow it. */
+.app.light .toast { background: color-mix(in srgb, var(--surface) 92%, #000 8%); color: var(--text); }
+.app.light .attach-x { background: var(--surface); }
+.app.light .sheet-backdrop { background: rgba(0, 0, 0, .3); }
+
 /* ── Picture viewer ───────────────────────────────────────────────────── */
 .viewer {
   position: fixed; inset: 0; z-index: 30;
@@ -791,8 +928,4 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
   /* Left and right at 0 with a width: margin auto centres it, no transform
      to fight the swipe-down. */
   .sheet { max-width: 560px; margin: 0 auto; }
-}
-@media (max-height: 520px) {
-  .stage { display: none; }
-  .app.stage-open .avatar { transform: none; opacity: 1; width: 40px; flex-basis: 40px; border-width: 2px; }
 }

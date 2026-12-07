@@ -53,7 +53,8 @@
       set_scene_stories: 'Background by place in stories', set_scene_stories_sub: 'On by default in role-play stories.',
       needs_vision: 'Your model can’t see pictures. Pick one with vision on the PC.', pic_failed: 'Couldn’t read that picture.',
       applying: 'One moment…', not_here: 'Not available here.', failed: 'That didn’t work. Try again.',
-      portrait: 'Portrait', version: 'Version',
+      version: 'Version',
+      appearance: 'Chat appearance', expressions: 'Expressions', bg_saving: 'Saving the picture…',
     },
     es: {
       online: 'en línea', typing: 'escribiendo…', reconnecting: 'reconectando…', unreachable: 'PC no disponible',
@@ -94,7 +95,8 @@
       set_scene_stories: 'Fondo según el lugar en historias', set_scene_stories_sub: 'Encendido de serie en las historias de rol.',
       needs_vision: 'Tu modelo no ve imágenes. Elige uno con visión en el PC.', pic_failed: 'No pude leer esa imagen.',
       applying: 'Un momento…', not_here: 'Aquí no está disponible.', failed: 'No se pudo. Prueba otra vez.',
-      portrait: 'Retrato', version: 'Versión',
+      version: 'Versión',
+      appearance: 'Apariencia del chat', expressions: 'Expresiones', bg_saving: 'Guardando la imagen…',
     },
     fr: {
       online: 'en ligne', typing: 'écrit…', reconnecting: 'reconnexion…', unreachable: 'PC injoignable',
@@ -135,7 +137,8 @@
       set_scene_stories: 'Fond selon le lieu dans les histoires', set_scene_stories_sub: 'Activé par défaut dans les histoires.',
       needs_vision: 'Ton modèle ne voit pas les images. Choisis-en un avec vision sur le PC.', pic_failed: 'Impossible de lire cette image.',
       applying: 'Un instant…', not_here: 'Pas disponible ici.', failed: 'Ça n’a pas marché. Réessaie.',
-      portrait: 'Portrait', version: 'Version',
+      version: 'Version',
+      appearance: 'Apparence du chat', expressions: 'Expressions', bg_saving: 'Enregistrement de l’image…',
     },
     ja: {
       online: 'オンライン', typing: '入力中…', reconnecting: '再接続中…', unreachable: 'PCに接続できません',
@@ -176,7 +179,8 @@
       set_scene_stories: 'ストーリーで場所に合わせた背景', set_scene_stories_sub: 'ロールプレイではデフォルトでオン。',
       needs_vision: 'このモデルは画像を見られません。PCで画像対応のモデルを選んでください。', pic_failed: 'その画像を読み込めませんでした。',
       applying: '少々お待ちください…', not_here: 'ここでは使えません。', failed: 'うまくいきませんでした。もう一度試してください。',
-      portrait: 'ポートレート', version: 'バージョン',
+      version: 'バージョン',
+      appearance: 'チャットの見た目', expressions: '表情', bg_saving: '画像を保存しています…',
     },
     de: {
       online: 'online', typing: 'schreibt…', reconnecting: 'verbinde neu…', unreachable: 'PC nicht erreichbar',
@@ -217,7 +221,8 @@
       set_scene_stories: 'Hintergrund nach Ort in Geschichten', set_scene_stories_sub: 'In Rollenspiel-Geschichten standardmäßig an.',
       needs_vision: 'Dein Modell sieht keine Bilder. Wähle am PC eines mit Bildverständnis.', pic_failed: 'Das Bild konnte nicht gelesen werden.',
       applying: 'Einen Moment…', not_here: 'Hier nicht verfügbar.', failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
-      portrait: 'Porträt', version: 'Version',
+      version: 'Version',
+      appearance: 'Chat-Aussehen', expressions: 'Gesichtsausdrücke', bg_saving: 'Bild wird gespeichert…',
     },
     ru: {
       online: 'в сети', typing: 'печатает…', reconnecting: 'переподключение…', unreachable: 'ПК недоступен',
@@ -258,7 +263,8 @@
       set_scene_stories: 'Фон по месту в историях', set_scene_stories_sub: 'В ролевых историях включён по умолчанию.',
       needs_vision: 'Твоя модель не видит изображения. Выбери на ПК модель со зрением.', pic_failed: 'Не удалось прочитать это изображение.',
       applying: 'Секунду…', not_here: 'Здесь недоступно.', failed: 'Не получилось. Попробуй ещё раз.',
-      portrait: 'Портрет', version: 'Версия',
+      version: 'Версия',
+      appearance: 'Внешний вид чата', expressions: 'Выражения', bg_saving: 'Сохраняю картинку…',
     },
     ko: {
       online: '온라인', typing: '입력 중…', reconnecting: '다시 연결 중…', unreachable: 'PC에 연결할 수 없음',
@@ -299,7 +305,8 @@
       set_scene_stories: '스토리에서 장소에 맞춘 배경', set_scene_stories_sub: '롤플레이 스토리에서는 기본으로 켜져 있어.',
       needs_vision: '지금 모델은 이미지를 못 봐. PC에서 이미지를 볼 수 있는 모델을 골라 줘.', pic_failed: '그 이미지를 읽지 못했어.',
       applying: '잠깐만…', not_here: '여기서는 쓸 수 없어.', failed: '잘 안 됐어. 다시 해 봐.',
-      portrait: '초상화', version: '버전',
+      version: '버전',
+      appearance: '채팅 모양', expressions: '표정', bg_saving: '이미지 저장 중…',
     },
   };
 
@@ -310,7 +317,6 @@
     lang: 'ashley.m.lang',
     chat: 'ashley.m.chat',
     draft: 'ashley.m.draft',
-    stage: 'ashley.m.stage',
   };
   const store = {
     get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
@@ -357,8 +363,17 @@
   let connected = false;
   let options = null;        // /api/mobile/options, for the menus
   let attachment = '';       // a picture waiting to be sent (data URL)
-  let stageOpen = store.get(K.stage) !== '0';
-  let typingFocus = false;
+  let liveSeq = -1;          // the reply /api/mobile/live is about
+  let liveTimer = null;
+  let livePolling = false;
+  let liveMood = '';         // the mood the reply being written has said so far
+  let streamRow = null;      // the reply being written: one row kept across redraws
+  let redoing = '';          // id of the reply getting a new version
+  let lookPending = 0;       // chat-look changes the PC hasn't applied yet
+  let landed = false;        // this turn's reply is already in the chat (no more "typing…" row)
+  let synced = false;        // the first chat from the PC is in (what was already
+                             // there when the page opened isn't written out again)
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = (id) => document.getElementById(id);
   const app = $('app');
@@ -512,6 +527,145 @@
     return list;
   }
 
+  // ── The reply as it's written (like c.ai: the words come out bit by bit) ─
+  // While the PC writes a phone reply, /api/mobile/live gives the text so far
+  // and the page shows it word by word at an even pace, catching up when the
+  // model runs ahead. A reply that lands whole (written on the PC, or with no
+  // live text) comes out the same way once, when it arrives.
+  const reveal = { id: '', target: '', shown: 0, open: false, mode: 'live', rate: 0, raf: 0, last: 0, el: null, painted: null };
+  function revealing(id) {
+    return !!id && reveal.id === id && (reveal.open || reveal.shown < reveal.target.length);
+  }
+  function cutAt(text, n) {
+    if (n >= text.length) return text;
+    const i = Math.floor(n);
+    // whole words only: up to the last space or line break before n
+    for (let j = i; j > Math.max(0, i - 40); j--) if (/\s/.test(text[j])) return text.slice(0, j);
+    return text.slice(0, i);
+  }
+  function formatPartial(text) {
+    // An *acotación* or **bold** still open is closed for now, so it shows in
+    // italics as it's written instead of as a stray asterisk.
+    let x = text.replace(/\*+\s*$/, '');
+    if (((x.match(/\*\*/g) || []).length) % 2) x += '**';
+    if (((x.replace(/\*\*/g, '').match(/\*/g) || []).length) % 2) x += '*';
+    return format(x);
+  }
+  const DOTS = '<span class="dots"><i></i><i></i><i></i></span>';
+  function paintInto(el, text) {
+    const row = el.closest('.row');
+    if (!text) {
+      el.innerHTML = DOTS;
+      if (row) row.classList.add('typing');
+      return;
+    }
+    if (row) row.classList.remove('typing');
+    el.innerHTML = formatPartial(text);
+  }
+  function paintReveal() {
+    const el = reveal.el;
+    if (!el || !el.isConnected) return;
+    const text = cutAt(reveal.target, reveal.shown);
+    if (text === reveal.painted) return;
+    reveal.painted = text;
+    paintInto(el, text);
+  }
+  function step(now) {
+    reveal.raf = 0;
+    // Real time since the last frame (a slow or busy phone skips frames: the
+    // words keep their pace instead of crawling); a long pause counts as 1 s.
+    const dt = Math.min(1000, Math.max(0, now - (reveal.last || now)));
+    reveal.last = now;
+    const len = reveal.target.length;
+    if (reveal.shown < len) {
+      const rate = reveal.mode === 'paced'
+        ? reveal.rate
+        : Math.max(40, Math.min(240, (len - reveal.shown) * 1.5));
+      reveal.shown = Math.min(len, reveal.shown + rate * dt / 1000);
+      paintReveal();
+    }
+    if (reveal.shown < len) { reveal.raf = requestAnimationFrame(step); return; }
+    if (!reveal.open) finishReveal();
+  }
+  function kickReveal() {
+    if (reveal.raf) return;
+    reveal.last = performance.now();
+    reveal.raf = requestAnimationFrame(step);
+  }
+  function pace(text) {
+    const dur = Math.max(0.9, Math.min(3.5, text.length / 110));
+    return text.length / dur;
+  }
+  function startReveal(id, text, mode) {
+    if (reveal.raf) cancelAnimationFrame(reveal.raf);
+    reveal.raf = 0;
+    reveal.id = id;
+    reveal.target = text || '';
+    reveal.open = mode === 'live';
+    reveal.mode = mode;
+    reveal.rate = mode === 'paced' ? pace(reveal.target) : 0;
+    // the first word straight away: no empty bubble
+    const sp = reveal.target.search(/\s/);
+    reveal.shown = mode === 'paced' ? (sp > 0 ? sp : reveal.target.length) : 0;
+    reveal.el = null;
+    reveal.painted = null;
+    if (reveal.target) kickReveal();
+  }
+  function stopReveal() {
+    if (reveal.raf) cancelAnimationFrame(reveal.raf);
+    reveal.raf = 0;
+    reveal.id = '';
+    reveal.open = false;
+    reveal.el = null;
+    reveal.painted = null;
+  }
+  function finishReveal() {
+    const id = reveal.id;
+    const el = reveal.el;
+    stopReveal();
+    const m = messages.find((x) => x.id === id);
+    if (el && el.isConnected && m) {
+      el.innerHTML = format(m.content);
+      const row = el.closest('.row');
+      if (row) row.classList.remove('revealing', 'typing');
+    }
+  }
+  // The newest reply, if the page hasn't drawn it yet, comes out bit by bit:
+  // carrying on from the text we watched being written, or from the start.
+  function planReveal(list, animate) {
+    if (redoing && !replying && !sending && reveal.id === redoing) {
+      const m = list.find((x) => x.id === redoing);
+      redoing = '';
+      if (m && m.content && reveal.open) {
+        reveal.target = m.content;
+        reveal.open = false;
+        if (reveal.shown > m.content.length) reveal.shown = m.content.length;
+        kickReveal();
+      } else stopReveal();
+    }
+    if (!animate) return;
+    let fresh = null;
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (list[i].role === 'assistant') { fresh = list[i]; break; }
+    }
+    if (!fresh || seen.has(fresh.id)) return;
+    if (reveal.id === 'live') {
+      streamRow = null;
+      landed = true;
+      if (!fresh.content) { stopReveal(); return; }
+      seen.add(fresh.id);            // it's already on screen: no landing hop
+      const had = reveal.shown;
+      reveal.id = fresh.id;
+      reveal.target = fresh.content;
+      reveal.open = false;
+      if (!had) { reveal.mode = 'paced'; reveal.rate = pace(fresh.content); }
+      if (reveal.shown > fresh.content.length) reveal.shown = fresh.content.length;
+      kickReveal();
+    } else if (synced && fresh.content && !document.hidden && !reduceMotion && fresh.content.length > 24) {
+      startReveal(fresh.id, fresh.content, 'paced');
+    }
+  }
+
   function render(opts) {
     const force = opts && opts.forceBottom;
     const stay = force || pinned || nearBottom();
@@ -520,6 +674,7 @@
     const list = visibleList();
     const lastA = lastAssistantId();
     const animate = seen.size > 0;
+    planReveal(list, animate);
     let lastDay = '';
     let gotNew = false;
     list.forEach((m, i) => {
@@ -558,7 +713,8 @@
       e.appendChild(card);
       frag.appendChild(e);
     }
-    if (replying || (sending && pending)) frag.appendChild(typingNode());
+    if ((sending || replying) && !redoing && !landed) frag.appendChild(streamNode());
+    else streamRow = null;
     inner.replaceChildren(frag);
     list.forEach((m) => { if (!m.pending) seen.add(m.id); });
     seen.add('·');
@@ -567,7 +723,6 @@
       $('new-pill-text').textContent = t('new_messages');
       newPill.hidden = false;
     }
-    refreshPortrait();
   }
 
   function msgNode(m, isNew, isLast, isFirst, isLastAssistant) {
@@ -580,12 +735,8 @@
       if (justSent) { row.classList.add('pop'); justSent = false; }
     } else if (isNew) row.classList.add(m.role === 'user' ? 'enter' : 'hop');
     row.dataset.id = m.id;
-    if (m.role !== 'user') {
-      const mini = document.createElement('div');
-      mini.className = 'mini';
-      if (avatarUrl) mini.style.backgroundImage = `url("${avatarUrl}")`;
-      row.appendChild(mini);
-    }
+    // The companion's face, as their mood was in this reply.
+    if (m.role !== 'user') row.appendChild(faceNode(revealing(m.id) && redoing === m.id ? (liveMood || 'thinking') : m.mood));
     const col = document.createElement('div');
     col.className = 'col';
     const b = document.createElement('div');
@@ -602,10 +753,16 @@
       off.textContent = '📷 ' + t('picture');
       b.appendChild(off);
     }
-    if (m.content) {
+    if (m.content || revealing(m.id)) {
       const body = document.createElement('div');
-      body.innerHTML = format(m.content);
+      body.className = 'body';
       b.appendChild(body);
+      if (revealing(m.id)) {
+        row.classList.add('revealing');
+        reveal.el = body;
+        reveal.painted = cutAt(reveal.target, reveal.shown);
+        paintInto(body, reveal.painted);
+      } else body.innerHTML = format(m.content);
     }
     const d = parseTs(m.ts);
     const isPinned = pins.has(m.id);
@@ -664,18 +821,100 @@
     return el;
   }
 
-  function typingNode() {
-    const row = document.createElement('div');
-    row.className = 'row assistant last gap typing enter';
-    const mini = document.createElement('div');
-    mini.className = 'mini';
-    if (avatarUrl) mini.style.backgroundImage = `url("${avatarUrl}")`;
-    row.appendChild(mini);
-    const b = document.createElement('div');
-    b.className = 'bubble';
-    b.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
-    row.appendChild(b);
-    return row;
+  // The reply being written: the same row from the three dots to the last
+  // word, so nothing jumps; it slides in once.
+  function streamNode() {
+    if (!streamRow) {
+      const row = document.createElement('div');
+      row.className = 'row assistant last gap typing revealing enter';
+      row.dataset.id = 'live';
+      row.addEventListener('animationend', () => row.classList.remove('enter'), { once: true });
+      row.appendChild(faceNode(liveMood || 'thinking'));
+      const col = document.createElement('div');
+      col.className = 'col';
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const body = document.createElement('div');
+      body.className = 'body';
+      body.innerHTML = DOTS;
+      b.appendChild(body);
+      col.appendChild(b);
+      row.appendChild(col);
+      streamRow = row;
+      if (reveal.id !== 'live') startReveal('live', '', 'live');
+    }
+    if (reveal.id === 'live') {
+      reveal.el = streamRow.querySelector('.body');
+      reveal.painted = null;
+      paintReveal();
+    }
+    return streamRow;
+  }
+
+  // ── The companion's face next to each reply ─────────────────────────
+  // The mood's picture cropped round the face (/api/mobile/face), kept on the
+  // phone like the avatar. Until it's here, the avatar stands in.
+  const faceCache = new Map();    // 'companion|mood' → blob URL ('' = none)
+  const faceAsked = new Set();    // fetched from the PC this visit
+  const faceKey = (mood) => companion.key + '|' + (mood || 'default');
+  function faceNode(mood) {
+    const el = document.createElement('div');
+    el.className = 'face';
+    paintFace(el, mood);
+    return el;
+  }
+  function paintFace(el, mood) {
+    const md = mood || 'default';
+    el.dataset.face = '1';
+    el.dataset.mood = md;
+    const url = faceCache.get(faceKey(md));
+    if (url) {
+      el.style.backgroundImage = `url("${url}")`;
+      el.dataset.has = '1';
+    } else {
+      if (avatarUrl && !el.dataset.has) el.style.backgroundImage = `url("${avatarUrl}")`;
+      loadFace(md);
+    }
+  }
+  function setFace(el, mood) {
+    // A face changing on screen gives a little pop.
+    const md = mood || 'default';
+    if (!el || el.dataset.mood === md) return;
+    paintFace(el, md);
+    el.classList.remove('swap');
+    void el.offsetWidth;
+    el.classList.add('swap');
+  }
+  function showFace(key, url) {
+    const [comp, md] = key.split('|');
+    if (comp !== companion.key) return;
+    document.querySelectorAll(`[data-face][data-mood="${md}"]`).forEach((el) => {
+      if (url) { el.style.backgroundImage = `url("${url}")`; el.dataset.has = '1'; }
+    });
+  }
+  async function loadFace(mood) {
+    const key = faceKey(mood);
+    if (faceAsked.has(key)) return;
+    faceAsked.add(key);
+    if (!faceCache.has(key)) {
+      const kept = await imgStore.get('f:' + key);
+      if (kept && !faceCache.get(key)) {
+        faceCache.set(key, URL.createObjectURL(kept));
+        showFace(key, faceCache.get(key));
+      }
+    }
+    if (!token || !connected) { faceAsked.delete(key); return; }
+    try {
+      const res = await api('/api/mobile/face?mood=' + encodeURIComponent(mood || 'default'), { timeout: 15000 });
+      if (!res.ok) { if (!faceCache.has(key)) faceCache.set(key, ''); return; }
+      const blob = await res.blob();
+      imgStore.put('f:' + key, blob);
+      const old = faceCache.get(key);
+      const url = URL.createObjectURL(blob);
+      faceCache.set(key, url);
+      showFace(key, url);
+      if (old) setTimeout(() => URL.revokeObjectURL(old), 4000);
+    } catch { faceAsked.delete(key); }
   }
 
   // ── Header, portrait, background ────────────────────────────────────
@@ -701,7 +940,6 @@
     if (changed) {
       portraitCache.forEach((url) => URL.revokeObjectURL(url));
       portraitCache.clear();
-      shownPortrait = '';
       options = null;
     }
     if (changed || avatarFor !== companion.key) loadAvatar();
@@ -733,7 +971,7 @@
     const av = $('avatar');
     av.style.backgroundImage = `url("${avatarUrl}")`;
     av.classList.add('has-img');
-    inner.querySelectorAll('.mini').forEach((el) => { el.style.backgroundImage = `url("${avatarUrl}")`; });
+    document.querySelectorAll('[data-face]:not([data-has])').forEach((el) => { el.style.backgroundImage = `url("${avatarUrl}")`; });
     inner.querySelectorAll('.empty-av').forEach((el) => { el.textContent = ''; el.style.backgroundImage = `url("${avatarUrl}")`; });
   }
 
@@ -754,67 +992,27 @@
     }
   }
 
-  // The portrait follows the mood of the latest reply, like the PC's.
+  // A mood's whole picture (the character sheet shows it big).
   const portraitCache = new Map();
-  let shownPortrait = '';
-  let portraitFront = 'a';
-  function currentMood() {
-    if (replying || sending) return 'thinking';
-    for (let i = messages.length - 1; i >= 0; i--) {
-      if (messages[i].role === 'assistant') return messages[i].mood || 'default';
+  async function portraitUrl(mood) {
+    const key = companion.key + '|' + (mood || 'default');
+    if (portraitCache.has(key)) return portraitCache.get(key);
+    const kept = await imgStore.get('p:' + key);
+    if (kept) {
+      const url = URL.createObjectURL(kept);
+      portraitCache.set(key, url);
+      return url;
     }
-    return 'default';
+    try {
+      const res = await api('/api/mobile/portrait?mood=' + encodeURIComponent(mood || 'default'), { timeout: 20000 });
+      if (!res.ok) return '';
+      const blob = await res.blob();
+      imgStore.put('p:' + key, blob);
+      const url = URL.createObjectURL(blob);
+      portraitCache.set(key, url);
+      return url;
+    } catch { return ''; }
   }
-  async function refreshPortrait() {
-    if (!connected || !token) return;
-    const mood = currentMood();
-    const key = companion.key + '|' + mood;
-    if (key === shownPortrait) return;
-    shownPortrait = key;
-    let url = portraitCache.get(key);
-    if (!url) {
-      try {
-        const res = await api('/api/mobile/portrait?mood=' + encodeURIComponent(mood), { timeout: 20000 });
-        if (!res.ok) { shownPortrait = ''; return; }
-        const blob = await res.blob();
-        imgStore.put('p:' + key, blob);
-        url = URL.createObjectURL(blob);
-        portraitCache.set(key, url);
-      } catch { shownPortrait = ''; return; }
-    }
-    if (key !== shownPortrait) return;
-    showPortrait(url);
-  }
-  function showPortrait(url) {
-    const back = portraitFront === 'a' ? 'b' : 'a';
-    const img = $('portrait-' + back);
-    img.onload = () => {
-      img.classList.add('on');
-      $('portrait-' + portraitFront).classList.remove('on');
-      portraitFront = back;
-    };
-    img.src = url;
-    if ($('stage').hidden) {
-      $('stage').hidden = false;
-      $('stage-btn').hidden = false;
-      applyStage();
-    }
-  }
-  function applyStage() {
-    const open = stageOpen && !typingFocus && !$('stage').hidden;
-    app.classList.toggle('stage-open', open);
-    app.classList.toggle('stage-closed', !open);
-    $('stage-btn').classList.toggle('on', stageOpen);
-    if (pinned) setTimeout(() => toBottom(false), 420);
-  }
-  function toggleStage() {
-    stageOpen = !stageOpen;
-    store.set(K.stage, stageOpen ? '1' : '0');
-    buzz();
-    applyStage();
-  }
-  $('stage').addEventListener('click', toggleStage);
-  $('stage-btn').addEventListener('click', toggleStage);
 
   // The chat's background, as the PC draws it.
   const bgCache = new Map();
@@ -879,20 +1077,91 @@
     app.classList.add('has-bg');
   }
 
+  // The fonts of Ajustes → Apariencia del chat (the same Google Fonts the PC
+  // loads), fetched only when one is in use.
+  const FONT_STACKS = {
+    inter: "'Inter', system-ui, -apple-system, sans-serif",
+    nunito: "'Nunito', system-ui, sans-serif",
+    rounded: "'M PLUS Rounded 1c', 'Nunito', system-ui, sans-serif",
+    lora: "'Lora', Georgia, serif",
+    cormorant: "'Cormorant Garamond', Georgia, serif",
+    caveat: "'Caveat', 'Segoe Print', cursive",
+    typewriter: "'Courier Prime', 'Courier New', monospace",
+    system: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  };
+  const FONT_FILES = {
+    inter: 'Inter:wght@400;600;700',
+    nunito: 'Nunito:ital,wght@0,400;0,600;1,400',
+    rounded: 'M+PLUS+Rounded+1c:wght@400;700',
+    lora: 'Lora:ital,wght@0,400;0,600;1,400',
+    cormorant: 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500',
+    caveat: 'Caveat:wght@400;600',
+    typewriter: 'Courier+Prime:ital,wght@0,400;0,700;1,400',
+  };
+  const fontsLoaded = new Set();
+  function loadFont(id) {
+    if (!FONT_FILES[id] || fontsLoaded.has(id)) return;
+    fontsLoaded.add(id);
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + FONT_FILES[id] + '&display=swap';
+    document.head.appendChild(l);
+  }
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const rgba = (h, a) => `rgba(${rgbOf(h).join(',')},${a})`;
+  const shade = (h, f) => '#' + rgbOf(h).map((c) => Math.max(0, Math.min(255, Math.round(c * f))).toString(16).padStart(2, '0')).join('');
+  function luminance(h) {
+    const ch = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const [r, g, b] = rgbOf(h);
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b);
+  }
+  function contrast(a, b) {
+    const la = luminance(a), lb = luminance(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+  const numIn = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
+  function blend(top, bottom, a) {
+    const t1 = rgbOf(top), b1 = rgbOf(bottom);
+    return '#' + t1.map((c, i) => Math.round(c * a + b1[i] * (1 - a)).toString(16).padStart(2, '0')).join('');
+  }
+  // Worst text/bubble contrast, as the PC's panel judges it (below 4.5 it warns).
+  function readability(lk) {
+    const op = numIn(lk.opacity, 0.35, 1, 0.92);
+    return Math.min(...['ai_bubble', 'user_bubble'].map((k) => contrast(lk.text, blend(lk[k], '#120a0e', op))));
+  }
+  function paintTheme(th) {
+    const root = document.documentElement.style;
+    const c = (k, d) => (typeof th[k] === 'string' && HEX.test(th[k]) ? th[k] : d);
+    const ai = c('ai_bubble', '#321a26');
+    const user = c('user_bubble', '#523726');
+    const surface = c('surface', '#1a0a10');
+    const op = numIn(th.opacity, 0.35, 1, 0.92);
+    root.setProperty('--accent', c('accent', '#d4a373'));
+    root.setProperty('--surface', surface);
+    root.setProperty('--ai', ai);
+    root.setProperty('--user', user);
+    root.setProperty('--text', c('text', '#f5ebd5'));
+    root.setProperty('--ai-bg', `linear-gradient(135deg, ${rgba(ai, op)} 0%, ${rgba(shade(ai, 0.8), op)} 100%)`);
+    root.setProperty('--user-bg', `linear-gradient(135deg, ${rgba(user, op)} 0%, ${rgba(shade(user, 0.8), op)} 100%)`);
+    // The PC's sizes, scaled to a phone (its 17 px text is 15.5 here).
+    root.setProperty('--r', Math.round(numIn(th.radius, 0, 32, 22) * 0.82) + 'px');
+    root.setProperty('--col-w', Math.min(96, numIn(th.width, 55, 95, 78) + 4) + '%');
+    root.setProperty('--fs', Math.round(numIn(th.font_size, 13, 26, 17) * 0.91 * 2) / 2 + 'px');
+    root.setProperty('--lh', String(numIn(th.line_height, 1.2, 2, 1.6)));
+    const font = FONT_STACKS[th.font] ? th.font : 'inter';
+    loadFont(font);
+    root.setProperty('--font', FONT_STACKS[font]);
+    const light = luminance(surface) > 0.4;
+    document.documentElement.style.colorScheme = light ? 'light' : 'dark';
+    app.classList.toggle('light', light);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', surface);
+  }
   function applyTheme(th) {
     if (!th) return;
     lastTheme = th;
-    const root = document.documentElement.style;
-    const ok = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
-    if (ok(th.accent)) root.setProperty('--accent', th.accent);
-    if (ok(th.surface)) {
-      root.setProperty('--surface', th.surface);
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', th.surface);
-    }
-    if (ok(th.ai_bubble)) root.setProperty('--ai', th.ai_bubble);
-    if (ok(th.user_bubble)) root.setProperty('--user', th.user_bubble);
-    if (ok(th.text)) root.setProperty('--text', th.text);
+    paintTheme(th);
   }
   function applyLang(l) {
     if (!l || !I18N[l] || l === lang) return;
@@ -905,7 +1174,6 @@
   function labelChrome() {
     sendBtn.setAttribute('aria-label', t('send'));
     $('menu-btn').setAttribute('aria-label', t('menu'));
-    $('stage-btn').setAttribute('aria-label', t('portrait'));
     $('pic-btn').setAttribute('aria-label', t('send_picture'));
     $('story-leave').textContent = t('leave_story');
     input.placeholder = t('placeholder', { name: companion.name });
@@ -922,10 +1190,9 @@
     btn.textContent = btnLabel || '';
     btn.onclick = onBtn || null;
     $('screen').hidden = false;
-    for (const id of ['chat', 'composer', 'menu-btn', 'stage-btn', 'stage', 'banner', 'story', 'attach']) $(id).hidden = true;
+    for (const id of ['chat', 'composer', 'menu-btn', 'banner', 'story', 'attach']) $(id).hidden = true;
     newPill.hidden = true;
     statusEl.textContent = '';
-    app.classList.remove('stage-open');
   }
   function showChat() {
     $('screen').hidden = true;
@@ -1027,13 +1294,9 @@
   let cachedLook = null;
   async function paintFromStore() {
     const key = companion.key;
-    const [av, pic] = await Promise.all([
-      avatarUrl ? null : imgStore.get('a:' + key),
-      imgStore.get('p:' + key + '|' + currentMood()),
-    ]);
+    const av = avatarUrl ? null : await imgStore.get('a:' + key);
     if (key !== companion.key) return;
     if (av && !avatarUrl) setAvatarUrl(URL.createObjectURL(av));
-    if (pic && !shownPortrait && $('stage').hidden) showPortrait(URL.createObjectURL(pic));
     if (cachedLook && !lookKey) {
       if (!['none', 'color', 'gradient'].includes(cachedLook.mode)) {
         const bg = await imgStore.get('bg');
@@ -1063,7 +1326,10 @@
     // is no longer needed.
     if (!pending) return;
     const tail = messages.slice(-8);
-    if (tail.some((m) => m.role === 'user' && m.content === pending.text && String(m.id).startsWith('mobile-u-'))) {
+    const real = tail.find((m) => m.role === 'user' && m.content === pending.text && String(m.id).startsWith('mobile-u-'));
+    if (real) {
+      // Same place, same look: it must not slide in again ("sent twice").
+      seen.add(real.id);
       pending = null;
     }
   }
@@ -1079,11 +1345,12 @@
       const data = await res.json();
       if (failures) { failures = 0; banner(''); }
       applyLang(data.lang);
-      applyTheme(data.theme);
+      if (!lookPending) applyTheme(data.theme);
       applyCompanion(data.companion);
       applyLook(data.look);
       const wasReplying = replying;
       replying = !!data.replying;
+      if (replying && !wasReplying) scheduleLive(0);
       const newPins = new Set(data.pins || []);
       const pinsChanged = newPins.size !== pins.size || [...newPins].some((p) => !pins.has(p));
       pins = newPins;
@@ -1096,8 +1363,8 @@
       } else if (wasReplying !== replying || pinsChanged) {
         render();
       }
+      synced = true;
       refreshStatus();
-      refreshPortrait();
     } catch (e) {
       failures += 1;
       if (failures >= 2 && await askRelay()) {
@@ -1120,9 +1387,52 @@
     if (failures) ms = Math.min(20000, 2500 * Math.pow(2, Math.min(failures - 1, 3)));
     pollTimer = setTimeout(poll, ms);
   }
+
+  // The reply being written, a few times a second while there is one.
+  function scheduleLive(ms) {
+    clearTimeout(liveTimer);
+    if (!connected || document.hidden || !(sending || replying)) return;
+    liveTimer = setTimeout(pollLive, ms === undefined ? 320 : ms);
+  }
+  async function pollLive() {
+    if (livePolling || !token) return;
+    livePolling = true;
+    try {
+      const res = await api('/api/mobile/live', { timeout: 6000 });
+      if (res.ok) onLive(await res.json());
+    } catch { /* the chat poll reports trouble */ } finally {
+      livePolling = false;
+      scheduleLive();
+    }
+  }
+  function onLive(d) {
+    if (!d || !d.replying) {
+      // Over: the chat brings the finished message (if send() isn't already).
+      if (replying && !sending) { replying = false; poll(); }
+      return;
+    }
+    if (!replying) { replying = true; refreshStatus(); }
+    if (d.seq !== liveSeq) {
+      liveSeq = d.seq;
+      liveMood = '';
+      if (!sending) landed = false;
+    }
+    if (d.mood && d.mood !== liveMood) liveMood = d.mood;
+    const text = String(d.text || '');
+    if (d.kind === 'redo' && d.target) {
+      if (!redoing) { redoing = d.target; startReveal(d.target, '', 'live'); render(); }
+      if (reveal.id === d.target && reveal.open && text) { reveal.target = text; kickReveal(); }
+      const row = inner.querySelector(`.row[data-id="${CSS.escape(d.target)}"] .face`);
+      setFace(row, liveMood || 'thinking');
+      return;
+    }
+    if (!streamRow) render();
+    if (reveal.id === 'live' && text) { reveal.target = text; kickReveal(); }
+    if (streamRow) setFace(streamRow.querySelector('.face'), liveMood || 'thinking');
+  }
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && connected) poll();
-    else clearTimeout(pollTimer);
+    if (!document.hidden && connected) { poll(); scheduleLive(0); }
+    else { clearTimeout(pollTimer); clearTimeout(liveTimer); }
   });
   window.addEventListener('online', () => { if (connected) poll(); });
 
@@ -1148,10 +1458,6 @@
     autosize();
     store.set(K.draft, input.value);
   });
-  // While typing on a phone the portrait folds away to leave room.
-  const touchDevice = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  input.addEventListener('focus', () => { if (touchDevice) { typingFocus = true; applyStage(); } });
-  input.addEventListener('blur', () => { if (typingFocus) { typingFocus = false; setTimeout(applyStage, 120); } });
   // A finger on the button must not take the focus off the box (the
   // keyboard would close and reopen on every message).
   sendBtn.addEventListener('pointerdown', (e) => e.preventDefault());
@@ -1183,9 +1489,14 @@
     store.del(K.draft);
     setAttachment('');
     autosize();
+    liveMood = '';
+    streamRow = null;
+    landed = false;
+    startReveal('live', '', 'live');
     render({ forceBottom: true });
     refreshStatus();
     schedule();
+    scheduleLive(450);
     let error = '';
     try {
       const body = { message: text };
@@ -1210,6 +1521,8 @@
     sending = false;
     if (error) {
       pending = null;
+      streamRow = null;
+      if (reveal.id === 'live') stopReveal();
       // The words go back where they were, unless something new was typed.
       if (!input.value.trim()) {
         input.value = text;
@@ -1224,6 +1537,9 @@
       return;
     }
     await poll();
+    // The chat may have brought the reply before this answer came back.
+    if (streamRow) render();
+    refreshStatus();
   }
 
   // ── Pictures ────────────────────────────────────────────────────────
@@ -1234,7 +1550,7 @@
     $('pic-btn').classList.toggle('has', !!attachment);
     autosize();
   }
-  async function shrink(file) {
+  async function shrink(file, maxSide) {
     const url = URL.createObjectURL(file);
     try {
       const img = await new Promise((resolve, reject) => {
@@ -1243,7 +1559,7 @@
         im.onerror = reject;
         im.src = url;
       });
-      const scale = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+      const scale = Math.min(1, (maxSide || 1280) / Math.max(img.naturalWidth, img.naturalHeight));
       const w = Math.max(1, Math.round(img.naturalWidth * scale));
       const h = Math.max(1, Math.round(img.naturalHeight * scale));
       const canvas = document.createElement('canvas');
@@ -1418,6 +1734,8 @@
     speaker: 'M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5zM16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.8',
     stop: 'M6 6h12v12H6z',
     download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+    palette: 'M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3.5-4 3.5h-2a2 2 0 0 0-1.6 3.2c.4.5.6 1 .6 1.5 0 1-.9 1.8-3 1.8zM7.5 11.5h.01M10.5 7.5h.01M15.5 7.5h.01M17.5 11.5h.01',
+    image: 'M3 3h18v18H3zM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21',
   };
   function svg(name, size) {
     const s = size || 20;
@@ -1568,12 +1886,19 @@
       if (canRedo) act('redo', t('redo'), async () => {
         closeSheet();
         replying = true;
+        redoing = m.id;
+        liveMood = '';
+        startReveal(m.id, '', 'live');
         render();
         refreshStatus();
-        toast(t('redoing'));
+        scheduleLive(450);
         const r = await messageOp('regenerate', m.id);
         replying = false;
-        if (!r.ok) toast(errorText(r.error));
+        if (!r.ok) {
+          redoing = '';
+          stopReveal();
+          toast(errorText(r.error));
+        }
         render();
         refreshStatus();
       });
@@ -1676,7 +2001,8 @@
       ];
       if (!companion.story) items.push(['plus', t('new_chat'), openNewChat]);
       items.push(['card', t('profile'), openProfile], ['user', t('you'), openYou],
-        ['brain', t('memories'), openMemories], ['sliders', t('settings'), openSettings]);
+        ['brain', t('memories'), openMemories], ['palette', t('appearance'), openLook],
+        ['sliders', t('settings'), openSettings]);
       if (installPrompt) items.push(['download', t('install'), installApp]);
       items.forEach(([icon, lab, fn], i) => body.appendChild(menuItem(icon, lab, () => fn(openMainMenu), { delay: i * 25 })));
       body.appendChild(menuSep());
@@ -1822,10 +2148,59 @@
     return { field, el };
   }
 
+  // The character's picture at the top of their sheet, big; the faces below
+  // it show each expression they have (a tap shows it big, a tap on the
+  // picture opens it full screen).
+  function profileHero(moods) {
+    const box = document.createElement('div');
+    box.className = 'hero';
+    const pic = document.createElement('button');
+    pic.type = 'button';
+    pic.className = 'hero-pic';
+    const a = document.createElement('img');
+    const b = document.createElement('img');
+    a.alt = b.alt = '';
+    pic.append(a, b);
+    box.appendChild(pic);
+    let front = a;
+    let current = '';
+    const strip = document.createElement('div');
+    strip.className = 'mood-strip';
+    const show = async (mood) => {
+      current = mood;
+      strip.querySelectorAll('.mood-dot').forEach((d) => d.classList.toggle('on', d.dataset.mood === mood));
+      const url = await portraitUrl(mood);
+      if (current !== mood || !url) return;
+      const back = front === a ? b : a;
+      back.onload = () => { back.classList.add('on'); front.classList.remove('on'); front = back; };
+      back.src = url;
+    };
+    pic.addEventListener('click', () => { if (front.src) openViewer(front.src); });
+    const list = moods.length ? moods : ['default'];
+    if (list.length > 1) {
+      const lab = document.createElement('div');
+      lab.className = 'menu-label';
+      lab.textContent = t('expressions');
+      list.forEach((mood, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'mood-dot';
+        d.style.animationDelay = (i * 28) + 'ms';
+        paintFace(d, mood);
+        d.addEventListener('click', () => { buzz(); show(mood); });
+        strip.appendChild(d);
+      });
+      box.append(lab, strip);
+    }
+    show(list[0]);
+    return box;
+  }
+
   function openProfile(back) {
     withOptions(t('profile'), back, () => {
       const p = (options && options.profile) || {};
       openSheet(t('profile'), (body) => {
+        body.appendChild(profileHero(p.moods || []));
         const inputs = {};
         if (p.custom) {
           const f = p.fields || {};
@@ -1863,6 +2238,294 @@
           const r = await command('persona', { persona: b.el.value, address: a.el.value });
           if (r.ok) { closeSheet(); toast(t('saved')); } else { toast(errorText(r.error)); restoreBtn(btn, t('save')); }
         }));
+      }, { back });
+    });
+  }
+
+
+  // ── The chat's look (the PC's Ajustes → Apariencia del chat) ─────────
+  // A change shows at once (the chat behind the sheet is the preview) and
+  // goes to the PC, which applies it with its own handlers, so both look
+  // the same. The PC's words are used for every label.
+  function lookChange(args) {
+    lookPending += 1;
+    command('appearance', args).then((r) => {
+      lookPending -= 1;
+      if (!r.ok) toast(errorText(r.error));
+      if (!lookPending) { rev = ''; poll(); }
+    });
+  }
+
+  function openLook(back) {
+    withOptions(t('appearance'), back, () => {
+      const ap = options && options.appearance;
+      if (!ap) { closeSheet(); toast(t('failed')); return; }
+      const L = ap.labels || {};
+      const look = Object.assign({}, ap.look);
+      let hasImage = !!ap.has_image;
+      openSheet(L.heading || t('appearance'), (body) => {
+        const inputs = {};
+        const section = (text, box) => {
+          const l = document.createElement('div');
+          l.className = 'menu-label';
+          l.textContent = text || '';
+          (box || body).appendChild(l);
+        };
+
+        // How the bubbles look, right at the top.
+        const preview = document.createElement('div');
+        preview.className = 'look-preview';
+        const sample = (role, text) => {
+          const row = document.createElement('div');
+          row.className = 'row last ' + role;
+          if (role === 'assistant') row.appendChild(faceNode('default'));
+          const col = document.createElement('div');
+          col.className = 'col';
+          const b = document.createElement('div');
+          b.className = 'bubble';
+          b.innerHTML = format(text || '…');
+          col.appendChild(b);
+          row.appendChild(col);
+          return row;
+        };
+        preview.append(sample('assistant', L.preview_ai), sample('user', L.preview_user));
+        const warn = document.createElement('div');
+        warn.className = 'look-warn';
+        warn.textContent = L.low_contrast || '';
+        body.append(preview, warn);
+
+        section(L.themes);
+        const grid = document.createElement('div');
+        grid.className = 'theme-grid';
+        const customNote = document.createElement('div');
+        customNote.className = 'look-note';
+        customNote.textContent = L.theme_custom || '';
+
+        const live = () => {
+          paintTheme(look);
+          warn.hidden = readability(look) >= 4.5;
+          customNote.hidden = look.theme !== 'custom';
+          grid.querySelectorAll('.theme-chip').forEach((c) => c.classList.toggle('on', c.dataset.id === look.theme));
+        };
+        const syncInputs = () => {
+          Object.entries(inputs).forEach(([key, el]) => {
+            if (look[key] === undefined) return;
+            el.value = look[key];
+            if (el.fill) el.fill();
+          });
+        };
+
+        (ap.themes || []).forEach((th, i) => {
+          const c = document.createElement('button');
+          c.type = 'button';
+          c.className = 'theme-chip';
+          c.dataset.id = th.id;
+          c.style.animationDelay = (i * 25) + 'ms';
+          c.innerHTML = '<span class="sw"><i></i><i></i></span><span class="tl"></span>';
+          const dots = c.querySelectorAll('.sw i');
+          dots[0].style.background = th.a;
+          dots[1].style.background = th.b;
+          c.querySelector('.tl').textContent = th.label;
+          c.addEventListener('click', () => {
+            buzz();
+            Object.assign(look, th.look || {}, { theme: th.id });
+            live();
+            syncInputs();
+            lookChange({ op: 'theme', theme: th.id });
+          });
+          grid.appendChild(c);
+        });
+        body.append(grid, customNote);
+
+        const colorRow = (box, key, lab, custom) => {
+          const row = document.createElement('label');
+          row.className = 'color-row';
+          const sw = document.createElement('input');
+          sw.type = 'color';
+          sw.value = look[key];
+          const span = document.createElement('span');
+          span.textContent = lab || '';
+          row.append(sw, span);
+          sw.addEventListener('input', () => {
+            look[key] = sw.value;
+            if (custom) look.theme = 'custom';
+            live();
+          });
+          sw.addEventListener('change', () => lookChange({ op: 'value', key, value: sw.value }));
+          inputs[key] = sw;
+          box.appendChild(row);
+        };
+        const slider = (box, lab, key, lo, hi, stepv, fmt, custom) => {
+          const row = document.createElement('div');
+          row.className = 'slider-row';
+          row.innerHTML = '<div class="slider-head"><span class="lab"></span><span class="val"></span></div>';
+          row.querySelector('.lab').textContent = lab || '';
+          const val = row.querySelector('.val');
+          const r = document.createElement('input');
+          r.type = 'range';
+          r.min = lo;
+          r.max = hi;
+          r.step = stepv;
+          r.value = look[key];
+          r.fill = () => {
+            r.style.setProperty('--p', ((Number(r.value) - lo) / (hi - lo) * 100) + '%');
+            val.textContent = fmt(Number(r.value));
+          };
+          r.fill();
+          r.addEventListener('input', () => {
+            look[key] = Number(r.value);
+            if (custom) look.theme = 'custom';
+            r.fill();
+            live();
+          });
+          r.addEventListener('change', () => lookChange({ op: 'value', key, value: Number(r.value) }));
+          inputs[key] = r;
+          row.appendChild(r);
+          box.appendChild(row);
+        };
+
+        section(L.colors);
+        const colors = document.createElement('div');
+        colors.className = 'color-grid';
+        [['ai_bubble', L.ai_bubble], ['user_bubble', L.user_bubble], ['text', L.text_color],
+          ['accent', L.accent], ['surface', L.surface]].forEach(([key, lab]) => colorRow(colors, key, lab, true));
+        body.appendChild(colors);
+        slider(body, L.opacity, 'opacity', 0.35, 1, 0.01, (v) => Math.round(v * 100) + '%', true);
+        slider(body, L.radius, 'radius', 0, 32, 1, (v) => v + ' px', true);
+        slider(body, L.width, 'width', 55, 95, 1, (v) => v + '%', true);
+
+        section(L.font);
+        const fonts = document.createElement('div');
+        fonts.className = 'font-grid';
+        const markFont = () => fonts.querySelectorAll('.font-chip').forEach((c) => c.classList.toggle('on', c.dataset.id === look.font));
+        (ap.fonts || []).forEach((f) => {
+          loadFont(f.id);
+          const c = document.createElement('button');
+          c.type = 'button';
+          c.className = 'font-chip';
+          c.dataset.id = f.id;
+          c.textContent = f.label;
+          c.style.fontFamily = FONT_STACKS[f.id] || '';
+          c.addEventListener('click', () => {
+            buzz();
+            look.font = f.id;
+            markFont();
+            live();
+            lookChange({ op: 'value', key: 'font', value: f.id });
+          });
+          fonts.appendChild(c);
+        });
+        markFont();
+        body.appendChild(fonts);
+        slider(body, L.font_size, 'font_size', 13, 26, 1, (v) => v + ' px', false);
+        slider(body, L.line_height, 'line_height', 1.2, 2, 0.05, (v) => v.toFixed(2), false);
+
+        // The chat's background: the same choices as on the PC.
+        section(L.background);
+        const seg = document.createElement('div');
+        seg.className = 'seg';
+        const bgBox = document.createElement('div');
+        bgBox.className = 'bg-box';
+        const file = document.createElement('input');
+        file.type = 'file';
+        file.accept = 'image/*';
+        file.hidden = true;
+        const markMode = () => seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.mode === look.bg_mode));
+        const fillBg = () => {
+          bgBox.replaceChildren();
+          const m = look.bg_mode;
+          if (m === 'color' || m === 'gradient') {
+            const box = document.createElement('div');
+            box.className = 'color-grid';
+            colorRow(box, 'bg_color', L.bg_color, false);
+            if (m === 'gradient') colorRow(box, 'bg_color2', L.bg_gradient, false);
+            bgBox.appendChild(box);
+          }
+          if (m === 'image') {
+            const row = document.createElement('div');
+            row.className = 'row-btns';
+            const pick = document.createElement('button');
+            pick.type = 'button';
+            pick.className = 'ghost';
+            pick.textContent = L.bg_upload || '…';
+            pick.addEventListener('click', () => file.click());
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'ghost danger';
+            del.textContent = L.bg_remove || '✕';
+            del.addEventListener('click', () => {
+              buzz();
+              hasImage = false;
+              look.bg_mode = 'none';
+              markMode();
+              fillBg();
+              lookChange({ op: 'remove_bg' });
+            });
+            row.append(pick, del);
+            bgBox.appendChild(row);
+          }
+          if (m !== 'none') slider(bgBox, L.bg_dim, 'bg_dim', 0, 0.85, 0.05, (v) => Math.round(v * 100) + '%', false);
+          if (m === 'image' || m === 'scene') slider(bgBox, L.bg_blur, 'bg_blur', 0, 20, 1, (v) => v + ' px', false);
+        };
+        [['none', L.bg_none], ['color', L.bg_color], ['gradient', L.bg_gradient],
+          ['image', L.bg_image], ['scene', L.bg_scene]].forEach(([mode, lab]) => {
+          const bt = document.createElement('button');
+          bt.type = 'button';
+          bt.dataset.mode = mode;
+          bt.textContent = lab || mode;
+          bt.addEventListener('click', () => {
+            buzz();
+            if (mode === 'image' && !hasImage) { file.click(); return; }
+            if (look.bg_mode === mode) return;
+            look.bg_mode = mode;
+            markMode();
+            fillBg();
+            lookChange({ op: 'bg_mode', mode });
+          });
+          seg.appendChild(bt);
+        });
+        file.addEventListener('change', async () => {
+          const f = file.files && file.files[0];
+          file.value = '';
+          if (!f) return;
+          toast(t('bg_saving'));
+          let data = '';
+          try { data = await shrink(f, 1600); } catch { data = ''; }
+          if (!data) { toast(L.bg_not_image || t('pic_failed')); return; }
+          try {
+            const res = await api('/api/mobile/background', { method: 'POST', body: { image: data }, timeout: 60000 });
+            const d = await res.json().catch(() => ({}));
+            if (!res.ok || !d.ok) { toast(L[d.error] || t('failed')); return; }
+            hasImage = true;
+            look.bg_mode = 'image';
+            markMode();
+            fillBg();
+            toast(t('saved'));
+            rev = '';
+            poll();
+          } catch { toast(t('failed')); }
+        });
+        markMode();
+        fillBg();
+        body.append(seg, bgBox, file);
+
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'ghost wide';
+        reset.textContent = L.reset || '↺';
+        reset.addEventListener('click', async () => {
+          buzz();
+          busyOn(reset);
+          lookPending += 1;
+          const r = await command('appearance', { op: 'reset' });
+          lookPending -= 1;
+          rev = '';
+          await poll();
+          if (r.ok) openLook(back);
+          else { toast(errorText(r.error)); restoreBtn(reset, L.reset || '↺'); }
+        });
+        body.appendChild(reset);
+        live();
       }, { back });
     });
   }
@@ -2189,7 +2852,6 @@
   if (draft) input.value = draft;
   autosize();
   fitViewport();
-  app.classList.add(stageOpen ? 'stage-open' : 'stage-closed');
   if (loadCache() && store.get(K.token)) {
     showChat();
     render({ forceBottom: true });
