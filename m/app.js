@@ -31,7 +31,7 @@
       mem_pins: 'Pinned', mem_pin_ph: 'Something to always remember…', mem_pin_add: 'Pin', mem_tastes: 'Likes', mem_facts: 'About you',
       forget: 'Disconnect this phone', forget_confirm: 'Disconnect this phone? You’ll need to scan the code again.',
       menu: 'Menu', send: 'Send',
-      send_picture: 'Send a picture', listen: 'Listen', listen_stop: 'Stop', copy: 'Copy', copied: 'Copied', pin: 'Pin', unpin: 'Unpin', pinned: 'Pinned to memory', unpinned: 'Unpinned',
+      install: 'Add to home screen', send_picture: 'Send a picture', listen: 'Listen', listen_stop: 'Stop', copy: 'Copy', copied: 'Copied', pin: 'Pin', unpin: 'Unpin', pinned: 'Pinned to memory', unpinned: 'Unpinned',
       pins_full: 'The pins are full (20). Unpin one first.',
       edit: 'Edit', edit_title: 'Edit message', save: 'Save', cancel: 'Cancel', saved: 'Saved',
       redo: 'Redo', redoing: 'Writing another version…', rewind: 'Go back here',
@@ -72,7 +72,7 @@
       mem_pins: 'Fijados', mem_pin_ph: 'Algo que deba recordar siempre…', mem_pin_add: 'Fijar', mem_tastes: 'Gustos', mem_facts: 'Sobre ti',
       forget: 'Desconectar este móvil', forget_confirm: '¿Desconectar este móvil? Tendrás que volver a escanear el código.',
       menu: 'Menú', send: 'Enviar',
-      send_picture: 'Enviar una imagen', listen: 'Escuchar', listen_stop: 'Parar', copy: 'Copiar', copied: 'Copiado', pin: 'Fijar', unpin: 'Quitar fijado', pinned: 'Fijado en la memoria', unpinned: 'Ya no está fijado',
+      install: 'Añadir a la pantalla de inicio', send_picture: 'Enviar una imagen', listen: 'Escuchar', listen_stop: 'Parar', copy: 'Copiar', copied: 'Copiado', pin: 'Fijar', unpin: 'Quitar fijado', pinned: 'Fijado en la memoria', unpinned: 'Ya no está fijado',
       pins_full: 'Los fijados están llenos (20). Quita uno antes.',
       edit: 'Editar', edit_title: 'Editar mensaje', save: 'Guardar', cancel: 'Cancelar', saved: 'Guardado',
       redo: 'Rehacer', redoing: 'Escribiendo otra versión…', rewind: 'Volver aquí',
@@ -113,7 +113,7 @@
       mem_pins: 'Épinglés', mem_pin_ph: 'À ne jamais oublier…', mem_pin_add: 'Épingler', mem_tastes: 'Goûts', mem_facts: 'Sur toi',
       forget: 'Déconnecter ce téléphone', forget_confirm: 'Déconnecter ce téléphone ? Il faudra rescanner le code.',
       menu: 'Menu', send: 'Envoyer',
-      send_picture: 'Envoyer une image', listen: 'Écouter', listen_stop: 'Arrêter', copy: 'Copier', copied: 'Copié', pin: 'Épingler', unpin: 'Désépingler', pinned: 'Épinglé dans la mémoire', unpinned: 'Désépinglé',
+      install: 'Ajouter à l’écran d’accueil', send_picture: 'Envoyer une image', listen: 'Écouter', listen_stop: 'Arrêter', copy: 'Copier', copied: 'Copié', pin: 'Épingler', unpin: 'Désépingler', pinned: 'Épinglé dans la mémoire', unpinned: 'Désépinglé',
       pins_full: 'Les épingles sont pleines (20). Retires-en une d’abord.',
       edit: 'Modifier', edit_title: 'Modifier le message', save: 'Enregistrer', cancel: 'Annuler', saved: 'Enregistré',
       redo: 'Refaire', redoing: 'Écriture d’une autre version…', rewind: 'Revenir ici',
@@ -154,7 +154,7 @@
       mem_pins: 'ピン留め', mem_pin_ph: 'ずっと覚えていてほしいこと…', mem_pin_add: 'ピン留め', mem_tastes: '好きなもの', mem_facts: 'あなたについて',
       forget: 'このスマホの接続を切る', forget_confirm: 'このスマホの接続を切りますか？もう一度コードを読み取る必要があります。',
       menu: 'メニュー', send: '送信',
-      send_picture: '画像を送る', listen: '読み上げ', listen_stop: '停止', copy: 'コピー', copied: 'コピーしました', pin: 'ピン留め', unpin: 'ピンを外す', pinned: '記憶にピン留めしました', unpinned: 'ピンを外しました',
+      install: 'ホーム画面に追加', send_picture: '画像を送る', listen: '読み上げ', listen_stop: '停止', copy: 'コピー', copied: 'コピーしました', pin: 'ピン留め', unpin: 'ピンを外す', pinned: '記憶にピン留めしました', unpinned: 'ピンを外しました',
       pins_full: 'ピン留めがいっぱいです（20件）。先にどれかを外してください。',
       edit: '編集', edit_title: 'メッセージを編集', save: '保存', cancel: 'キャンセル', saved: '保存しました',
       redo: 'やり直す', redoing: '別のバージョンを書いています…', rewind: 'ここまで戻る',
@@ -195,7 +195,7 @@
       mem_pins: 'Angeheftet', mem_pin_ph: 'Was nie vergessen werden soll…', mem_pin_add: 'Anheften', mem_tastes: 'Vorlieben', mem_facts: 'Über dich',
       forget: 'Dieses Handy trennen', forget_confirm: 'Dieses Handy trennen? Du musst den Code dann neu scannen.',
       menu: 'Menü', send: 'Senden',
-      send_picture: 'Bild senden', listen: 'Anhören', listen_stop: 'Stopp', copy: 'Kopieren', copied: 'Kopiert', pin: 'Anheften', unpin: 'Lösen', pinned: 'Im Gedächtnis angeheftet', unpinned: 'Nicht mehr angeheftet',
+      install: 'Zum Startbildschirm hinzufügen', send_picture: 'Bild senden', listen: 'Anhören', listen_stop: 'Stopp', copy: 'Kopieren', copied: 'Kopiert', pin: 'Anheften', unpin: 'Lösen', pinned: 'Im Gedächtnis angeheftet', unpinned: 'Nicht mehr angeheftet',
       pins_full: 'Die Anheftungen sind voll (20). Löse zuerst eine.',
       edit: 'Bearbeiten', edit_title: 'Nachricht bearbeiten', save: 'Speichern', cancel: 'Abbrechen', saved: 'Gespeichert',
       redo: 'Neu schreiben', redoing: 'Eine andere Version wird geschrieben…', rewind: 'Hierher zurück',
@@ -236,7 +236,7 @@
       mem_pins: 'Закреплённое', mem_pin_ph: 'Что стоит помнить всегда…', mem_pin_add: 'Закрепить', mem_tastes: 'Вкусы', mem_facts: 'О тебе',
       forget: 'Отключить этот телефон', forget_confirm: 'Отключить этот телефон? Код придётся сканировать заново.',
       menu: 'Меню', send: 'Отправить',
-      send_picture: 'Отправить изображение', listen: 'Озвучить', listen_stop: 'Стоп', copy: 'Копировать', copied: 'Скопировано', pin: 'Закрепить', unpin: 'Открепить', pinned: 'Закреплено в памяти', unpinned: 'Откреплено',
+      install: 'Добавить на главный экран', send_picture: 'Отправить изображение', listen: 'Озвучить', listen_stop: 'Стоп', copy: 'Копировать', copied: 'Скопировано', pin: 'Закрепить', unpin: 'Открепить', pinned: 'Закреплено в памяти', unpinned: 'Откреплено',
       pins_full: 'Закрепов уже 20. Сначала открепи один.',
       edit: 'Изменить', edit_title: 'Изменить сообщение', save: 'Сохранить', cancel: 'Отмена', saved: 'Сохранено',
       redo: 'Переписать', redoing: 'Пишу другой вариант…', rewind: 'Вернуться сюда',
@@ -277,7 +277,7 @@
       mem_pins: '고정', mem_pin_ph: '늘 기억했으면 하는 것…', mem_pin_add: '고정', mem_tastes: '좋아하는 것', mem_facts: '너에 대해',
       forget: '이 휴대폰 연결 끊기', forget_confirm: '이 휴대폰 연결을 끊을까? 코드를 다시 스캔해야 해.',
       menu: '메뉴', send: '보내기',
-      send_picture: '이미지 보내기', listen: '듣기', listen_stop: '멈추기', copy: '복사', copied: '복사했어', pin: '고정', unpin: '고정 해제', pinned: '기억에 고정했어', unpinned: '고정을 해제했어',
+      install: '홈 화면에 추가', send_picture: '이미지 보내기', listen: '듣기', listen_stop: '멈추기', copy: '복사', copied: '복사했어', pin: '고정', unpin: '고정 해제', pinned: '기억에 고정했어', unpinned: '고정을 해제했어',
       pins_full: '고정이 가득 찼어 (20개). 먼저 하나를 해제해 줘.',
       edit: '수정', edit_title: '메시지 수정', save: '저장', cancel: '취소', saved: '저장했어',
       redo: '다시 쓰기', redoing: '다른 버전을 쓰는 중…', rewind: '여기로 돌아가기',
@@ -1417,6 +1417,7 @@
     check: 'M20 6 9 17l-5-5',
     speaker: 'M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5zM16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.8',
     stop: 'M6 6h12v12H6z',
+    download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
   };
   function svg(name, size) {
     const s = size || 20;
@@ -1654,6 +1655,19 @@
     build();
   }
 
+  // "Add to home screen" (Android): the page then opens like an app, full
+  // screen, from its own icon.
+  let installPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
+  window.addEventListener('appinstalled', () => { installPrompt = null; });
+  async function installApp() {
+    const p = installPrompt;
+    closeSheet();
+    if (!p) return;
+    installPrompt = null;
+    try { await p.prompt(); } catch { /* dismissed */ }
+  }
+
   function openMainMenu() {
     openSheet(companion.name, (body) => {
       const items = [
@@ -1663,6 +1677,7 @@
       if (!companion.story) items.push(['plus', t('new_chat'), openNewChat]);
       items.push(['card', t('profile'), openProfile], ['user', t('you'), openYou],
         ['brain', t('memories'), openMemories], ['sliders', t('settings'), openSettings]);
+      if (installPrompt) items.push(['download', t('install'), installApp]);
       items.forEach(([icon, lab, fn], i) => body.appendChild(menuItem(icon, lab, () => fn(openMainMenu), { delay: i * 25 })));
       body.appendChild(menuSep());
       body.appendChild(menuItem('off', t('forget'), () => {
@@ -2021,9 +2036,13 @@
 
         if (tastes.length) {
           box.appendChild(label(t('mem_tastes')));
+          // Short likes as chips; long ones (answers from the "how well do I
+          // know you" game) as lines, like the facts.
+          const short = tastes.filter((tt) => tt.value.length <= 40);
+          const long = tastes.filter((tt) => tt.value.length > 40);
           const chips = document.createElement('div');
           chips.className = 'chips';
-          tastes.slice().reverse().forEach((tt) => {
+          short.slice().reverse().forEach((tt) => {
             const c = delay(document.createElement('span'));
             c.className = 'chip';
             if (tt.category) {
@@ -2035,7 +2054,21 @@
             }
             chips.appendChild(c);
           });
-          box.appendChild(chips);
+          if (short.length) box.appendChild(chips);
+          long.slice().reverse().forEach((tt) => {
+            const item = delay(document.createElement('div'));
+            item.className = 'fact';
+            if (tt.category) {
+              const c = document.createElement('div');
+              c.className = 'cat';
+              c.textContent = tt.category;
+              item.appendChild(c);
+            }
+            const txt = document.createElement('div');
+            txt.textContent = tt.value;
+            item.appendChild(txt);
+            box.appendChild(item);
+          });
         }
 
         if (facts.length) {
