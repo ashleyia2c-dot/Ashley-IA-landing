@@ -55,7 +55,7 @@
       applying: 'One moment…', not_here: 'Not available here.', failed: 'That didn’t work. Try again.',
       version: 'Version',
       appearance: 'Chat appearance', expressions: 'Expressions', bg_saving: 'Saving the picture…',
-      mood_pics: 'Pictures by mood', mood_pics_hint: 'Tap one to change it. The PC changes too.', pick_image: 'Choose a picture', remove_image: 'Remove picture', img_too_large: 'That picture is too big.', img_not_image: 'I couldn’t read that picture.', sounds: 'Sounds', sounds_sub: 'The PC app’s sounds: sending, replies and buttons. Only on this phone.',
+      mood_pics: 'Pictures by mood', mood_pics_hint: 'Tap one to change it (the PC changes too) or to frame its little face.', adjust_face: 'Frame the little face', faces_title: 'Faces in the chat', faces_hint: 'Tap one to choose how it shows next to the messages.', crop_hint: 'Drag the circle to move it; use the slider to zoom out or in.', zoom: 'Zoom', reset_face: 'Back to automatic', in_chat: 'In the chat', snd_msg: 'Message sounds', snd_msg_sub: 'When you send, when the reply starts and when it’s done.', snd_ui: 'Button sounds', snd_ui_sub: 'A soft click on buttons and switches.', pick_image: 'Choose a picture', remove_image: 'Remove picture', img_too_large: 'That picture is too big.', img_not_image: 'I couldn’t read that picture.', sounds: 'Sounds', sounds_sub: 'The PC app’s sounds: sending, replies and buttons. Only on this phone.',
     },
     es: {
       online: 'en línea', typing: 'escribiendo…', reconnecting: 'reconectando…', unreachable: 'PC no disponible',
@@ -98,7 +98,7 @@
       applying: 'Un momento…', not_here: 'Aquí no está disponible.', failed: 'No se pudo. Prueba otra vez.',
       version: 'Versión',
       appearance: 'Apariencia del chat', expressions: 'Expresiones', bg_saving: 'Guardando la imagen…',
-      mood_pics: 'Imágenes por humor', mood_pics_hint: 'Toca una para cambiarla. En el PC cambia también.', pick_image: 'Elegir imagen', remove_image: 'Quitar imagen', img_too_large: 'Esa imagen es demasiado grande.', img_not_image: 'No pude leer esa imagen.', sounds: 'Sonidos', sounds_sub: 'Los de la app del PC: al enviar, al responder y en los botones. Solo en este móvil.',
+      mood_pics: 'Imágenes por humor', mood_pics_hint: 'Toca una para cambiarla (en el PC también) o para encuadrar su carita.', adjust_face: 'Encuadrar la carita', faces_title: 'Caritas en el chat', faces_hint: 'Toca una para elegir cómo se ve junto a los mensajes.', crop_hint: 'Arrastra el círculo para moverlo y usa la barra para alejar o acercar.', zoom: 'Zoom', reset_face: 'Volver al automático', in_chat: 'En el chat', snd_msg: 'Sonidos de los mensajes', snd_msg_sub: 'Al enviar, cuando empieza a responder y cuando termina.', snd_ui: 'Sonidos de los botones', snd_ui_sub: 'Un clic suave en botones e interruptores.', pick_image: 'Elegir imagen', remove_image: 'Quitar imagen', img_too_large: 'Esa imagen es demasiado grande.', img_not_image: 'No pude leer esa imagen.', sounds: 'Sonidos', sounds_sub: 'Los de la app del PC: al enviar, al responder y en los botones. Solo en este móvil.',
     },
     fr: {
       online: 'en ligne', typing: 'écrit…', reconnecting: 'reconnexion…', unreachable: 'PC injoignable',
@@ -141,7 +141,7 @@
       applying: 'Un instant…', not_here: 'Pas disponible ici.', failed: 'Ça n’a pas marché. Réessaie.',
       version: 'Version',
       appearance: 'Apparence du chat', expressions: 'Expressions', bg_saving: 'Enregistrement de l’image…',
-      mood_pics: 'Images par humeur', mood_pics_hint: 'Touche-en une pour la changer. Sur le PC aussi.', pick_image: 'Choisir une image', remove_image: 'Retirer l’image', img_too_large: 'Cette image est trop lourde.', img_not_image: 'Je n’ai pas pu lire cette image.', sounds: 'Sons', sounds_sub: 'Ceux de l’app PC : à l’envoi, aux réponses et sur les boutons. Seulement sur ce téléphone.',
+      mood_pics: 'Images par humeur', mood_pics_hint: 'Touche-en une pour la changer (sur le PC aussi) ou cadrer son petit visage.', adjust_face: 'Cadrer le petit visage', faces_title: 'Visages dans le chat', faces_hint: 'Touche-en un pour choisir comment il apparaît à côté des messages.', crop_hint: 'Fais glisser le cercle pour le déplacer et utilise la barre pour dézoomer ou zoomer.', zoom: 'Zoom', reset_face: 'Revenir à l’automatique', in_chat: 'Dans le chat', snd_msg: 'Sons des messages', snd_msg_sub: 'À l’envoi, quand la réponse commence et quand elle est finie.', snd_ui: 'Sons des boutons', snd_ui_sub: 'Un clic doux sur les boutons et interrupteurs.', pick_image: 'Choisir une image', remove_image: 'Retirer l’image', img_too_large: 'Cette image est trop lourde.', img_not_image: 'Je n’ai pas pu lire cette image.', sounds: 'Sons', sounds_sub: 'Ceux de l’app PC : à l’envoi, aux réponses et sur les boutons. Seulement sur ce téléphone.',
     },
     ja: {
       online: 'オンライン', typing: '入力中…', reconnecting: '再接続中…', unreachable: 'PCに接続できません',
@@ -184,7 +184,7 @@
       applying: '少々お待ちください…', not_here: 'ここでは使えません。', failed: 'うまくいきませんでした。もう一度試してください。',
       version: 'バージョン',
       appearance: 'チャットの見た目', expressions: '表情', bg_saving: '画像を保存しています…',
-      mood_pics: '気分ごとの画像', mood_pics_hint: 'タップして変更できます。PCにも反映されます。', pick_image: '画像を選ぶ', remove_image: '画像を外す', img_too_large: 'その画像は大きすぎます。', img_not_image: 'その画像を読み込めませんでした。', sounds: 'サウンド', sounds_sub: 'PCアプリと同じ音：送信、返事、ボタン。このスマホだけの設定です。',
+      mood_pics: '気分ごとの画像', mood_pics_hint: 'タップして変更（PCにも反映）したり、小さな顔の位置を調整できます。', adjust_face: '小さな顔を調整', faces_title: 'チャットの顔', faces_hint: 'タップすると、メッセージの横での見え方を選べます。', crop_hint: '円をドラッグして動かし、スライダーで縮小・拡大します。', zoom: 'ズーム', reset_face: '自動に戻す', in_chat: 'チャットでは', snd_msg: 'メッセージの音', snd_msg_sub: '送信時、返事が始まる時と終わった時。', snd_ui: 'ボタンの音', snd_ui_sub: 'ボタンやスイッチの小さなクリック音。', pick_image: '画像を選ぶ', remove_image: '画像を外す', img_too_large: 'その画像は大きすぎます。', img_not_image: 'その画像を読み込めませんでした。', sounds: 'サウンド', sounds_sub: 'PCアプリと同じ音：送信、返事、ボタン。このスマホだけの設定です。',
     },
     de: {
       online: 'online', typing: 'schreibt…', reconnecting: 'verbinde neu…', unreachable: 'PC nicht erreichbar',
@@ -227,7 +227,7 @@
       applying: 'Einen Moment…', not_here: 'Hier nicht verfügbar.', failed: 'Das hat nicht geklappt. Versuch es noch einmal.',
       version: 'Version',
       appearance: 'Chat-Aussehen', expressions: 'Gesichtsausdrücke', bg_saving: 'Bild wird gespeichert…',
-      mood_pics: 'Bilder nach Stimmung', mood_pics_hint: 'Tipp auf eines, um es zu ändern. Am PC ändert es sich mit.', pick_image: 'Bild auswählen', remove_image: 'Bild entfernen', img_too_large: 'Das Bild ist zu groß.', img_not_image: 'Ich konnte das Bild nicht lesen.', sounds: 'Töne', sounds_sub: 'Die der PC-App: beim Senden, bei Antworten und auf Knöpfen. Nur auf diesem Handy.',
+      mood_pics: 'Bilder nach Stimmung', mood_pics_hint: 'Tipp auf eines, um es zu ändern (auch am PC) oder sein kleines Gesicht auszurichten.', adjust_face: 'Kleines Gesicht ausrichten', faces_title: 'Gesichter im Chat', faces_hint: 'Tipp auf eines, um festzulegen, wie es neben den Nachrichten aussieht.', crop_hint: 'Zieh den Kreis, um ihn zu verschieben; mit dem Regler zoomst du heraus oder hinein.', zoom: 'Zoom', reset_face: 'Zurück zu automatisch', in_chat: 'Im Chat', snd_msg: 'Nachrichtentöne', snd_msg_sub: 'Beim Senden, wenn die Antwort beginnt und wenn sie fertig ist.', snd_ui: 'Knopftöne', snd_ui_sub: 'Ein leiser Klick auf Knöpfen und Schaltern.', pick_image: 'Bild auswählen', remove_image: 'Bild entfernen', img_too_large: 'Das Bild ist zu groß.', img_not_image: 'Ich konnte das Bild nicht lesen.', sounds: 'Töne', sounds_sub: 'Die der PC-App: beim Senden, bei Antworten und auf Knöpfen. Nur auf diesem Handy.',
     },
     ru: {
       online: 'в сети', typing: 'печатает…', reconnecting: 'переподключение…', unreachable: 'ПК недоступен',
@@ -270,7 +270,7 @@
       applying: 'Секунду…', not_here: 'Здесь недоступно.', failed: 'Не получилось. Попробуй ещё раз.',
       version: 'Версия',
       appearance: 'Внешний вид чата', expressions: 'Выражения', bg_saving: 'Сохраняю картинку…',
-      mood_pics: 'Картинки по настроению', mood_pics_hint: 'Нажми, чтобы сменить. На ПК она тоже сменится.', pick_image: 'Выбрать картинку', remove_image: 'Убрать картинку', img_too_large: 'Картинка слишком большая.', img_not_image: 'Не получилось прочитать картинку.', sounds: 'Звуки', sounds_sub: 'Как в приложении на ПК: отправка, ответы и кнопки. Только на этом телефоне.',
+      mood_pics: 'Картинки по настроению', mood_pics_hint: 'Нажми, чтобы сменить картинку (на ПК тоже) или подогнать мини-лицо.', adjust_face: 'Подогнать мини-лицо', faces_title: 'Лица в чате', faces_hint: 'Нажми, чтобы выбрать, как оно выглядит рядом с сообщениями.', crop_hint: 'Перетащи круг, чтобы сдвинуть его, а ползунком отдаляй или приближай.', zoom: 'Масштаб', reset_face: 'Вернуть как было', in_chat: 'В чате', snd_msg: 'Звуки сообщений', snd_msg_sub: 'При отправке, когда начинается ответ и когда он готов.', snd_ui: 'Звуки кнопок', snd_ui_sub: 'Мягкий щелчок на кнопках и переключателях.', pick_image: 'Выбрать картинку', remove_image: 'Убрать картинку', img_too_large: 'Картинка слишком большая.', img_not_image: 'Не получилось прочитать картинку.', sounds: 'Звуки', sounds_sub: 'Как в приложении на ПК: отправка, ответы и кнопки. Только на этом телефоне.',
     },
     ko: {
       online: '온라인', typing: '입력 중…', reconnecting: '다시 연결 중…', unreachable: 'PC에 연결할 수 없음',
@@ -313,7 +313,7 @@
       applying: '잠깐만…', not_here: '여기서는 쓸 수 없어.', failed: '잘 안 됐어. 다시 해 봐.',
       version: '버전',
       appearance: '채팅 모양', expressions: '표정', bg_saving: '이미지 저장 중…',
-      mood_pics: '기분별 이미지', mood_pics_hint: '눌러서 바꿀 수 있어. PC에서도 같이 바뀌어.', pick_image: '이미지 고르기', remove_image: '이미지 빼기', img_too_large: '이미지가 너무 커.', img_not_image: '이미지를 읽지 못했어.', sounds: '소리', sounds_sub: 'PC 앱과 같은 소리: 보낼 때, 답장, 버튼. 이 휴대폰에서만.',
+      mood_pics: '기분별 이미지', mood_pics_hint: '눌러서 바꾸거나(PC에서도 바뀌어) 작은 얼굴 위치를 맞출 수 있어.', adjust_face: '작은 얼굴 맞추기', faces_title: '채팅 속 얼굴', faces_hint: '눌러서 메시지 옆에 어떻게 보일지 정해.', crop_hint: '원을 끌어서 옮기고, 막대로 멀리/가까이 조절해.', zoom: '확대', reset_face: '자동으로 되돌리기', in_chat: '채팅에서', snd_msg: '메시지 소리', snd_msg_sub: '보낼 때, 답장이 시작될 때와 끝났을 때.', snd_ui: '버튼 소리', snd_ui_sub: '버튼과 스위치의 부드러운 클릭.', pick_image: '이미지 고르기', remove_image: '이미지 빼기', img_too_large: '이미지가 너무 커.', img_not_image: '이미지를 읽지 못했어.', sounds: '소리', sounds_sub: 'PC 앱과 같은 소리: 보낼 때, 답장, 버튼. 이 휴대폰에서만.',
     },
   };
 
@@ -325,7 +325,9 @@
     chat: 'ashley.m.chat',
     draft: 'ashley.m.draft',
     imgv: 'ashley.m.imgv',
-    sounds: 'ashley.m.sounds',
+    sounds: 'ashley.m.sounds',      // old single switch (read once, then gone)
+    sndMsg: 'ashley.m.snd.msg',
+    sndUi: 'ashley.m.snd.ui',
   };
   const store = {
     get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
@@ -348,6 +350,11 @@
   // send, a little chord when the reply starts and when it's done, a click
   // on buttons and up/down on switches. They start with the first touch
   // (browsers allow no sound before) and can be turned off in Settings.
+  if (store.get(K.sounds) === 'off') {    // the old single switch was off
+    store.set(K.sndMsg, 'off');
+    store.set(K.sndUi, 'off');
+    store.del(K.sounds);
+  }
   const sound = (() => {
     let ctx = null;
     let ready = false;
@@ -360,8 +367,9 @@
     };
     ['pointerdown', 'touchstart', 'keydown', 'click'].forEach((ev) =>
       document.addEventListener(ev, unlock, { passive: true, capture: true }));
-    function tone(freq, dur, vol, overtone) {
-      if (!ready || !ctx || document.hidden || store.get(K.sounds) === 'off') return;
+    function tone(kind, freq, dur, vol, overtone) {
+      if (!ready || !ctx || document.hidden) return;
+      if (store.get(kind === 'ui' ? K.sndUi : K.sndMsg) === 'off') return;
       try {
         const t0 = ctx.currentTime;
         const osc = ctx.createOscillator();
@@ -396,17 +404,19 @@
       } catch { /* no sound then */ }
     }
     const later = (ms, f) => setTimeout(f, ms);
+    const msg = (...a) => tone('msg', ...a);
+    const ui = (...a) => tone('ui', ...a);
     return {
-      send() { tone(196, 0.20, 0.18); },
-      writing() { tone(196, 0.18, 0.14); later(80, () => tone(262, 0.22, 0.12)); },
+      send() { msg(196, 0.20, 0.18); },
+      writing() { msg(196, 0.18, 0.14); later(80, () => msg(262, 0.22, 0.12)); },
       response() {
-        tone(262, 0.32, 0.18);
-        later(90, () => tone(330, 0.32, 0.16));
-        later(200, () => tone(392, 0.44, 0.15));
+        msg(262, 0.32, 0.18);
+        later(90, () => msg(330, 0.32, 0.16));
+        later(200, () => msg(392, 0.44, 0.15));
       },
-      click() { tone(440, 0.10, 0.10); later(55, () => tone(587, 0.12, 0.08)); },
+      click() { ui(440, 0.10, 0.10); later(55, () => ui(587, 0.12, 0.08)); },
       toggle(on) {
-        if (on) { tone(330, 0.10, 0.06); later(60, () => tone(440, 0.12, 0.05)); } else { tone(440, 0.10, 0.05); later(60, () => tone(330, 0.12, 0.04)); }
+        if (on) { ui(330, 0.10, 0.06); later(60, () => ui(440, 0.12, 0.05)); } else { ui(440, 0.10, 0.05); later(60, () => ui(330, 0.12, 0.04)); }
       },
     };
   })();
@@ -1901,7 +1911,7 @@
     sheet.addEventListener('touchstart', (e) => {
       const body = $('sheet-body');
       if (body.scrollTop > 0 && body.contains(e.target)) { y0 = null; return; }
-      if (e.target.closest && e.target.closest('textarea, input')) { y0 = null; return; }
+      if (e.target.closest && e.target.closest('textarea, input, .crop-stage')) { y0 = null; return; }
       y0 = e.touches[0].clientY;
       dy = 0;
     }, { passive: true });
@@ -1941,6 +1951,7 @@
     download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
     palette: 'M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3.5-4 3.5h-2a2 2 0 0 0-1.6 3.2c.4.5.6 1 .6 1.5 0 1-.9 1.8-3 1.8zM7.5 11.5h.01M10.5 7.5h.01M15.5 7.5h.01M17.5 11.5h.01',
     image: 'M3 3h18v18H3zM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21',
+    face: 'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
   };
   function svg(name, size) {
     const s = size || 20;
@@ -2416,6 +2427,7 @@
       openSheet(t('profile'), (body) => {
         body.appendChild(profileHero(p.moods || []));
         if (p.custom && p.images) body.appendChild(moodPictures(p.images, back));
+        else if (!p.custom) body.appendChild(faceList(['avatar'].concat(p.moods || []), back));
         const inputs = {};
         if (p.custom) {
           const f = p.fields || {};
@@ -2474,6 +2486,209 @@
     box.append(hint, grid);
     return box;
   }
+  // Ashley's pictures are her own: on her sheet each face can only be framed.
+  function faceList(moods, back) {
+    const box = document.createElement('div');
+    box.className = 'pics';
+    const labels = (options && options.image_labels) || {};
+    const reopen = () => openProfile(back);
+    box.appendChild(menuLabel(t('faces_title')));
+    const hint = document.createElement('div');
+    hint.className = 'pics-hint';
+    hint.textContent = t('faces_hint');
+    const grid = document.createElement('div');
+    grid.className = 'pic-grid';
+    moods.forEach((key, i) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'pic-tile';
+      tile.style.animationDelay = (i * 24) + 'ms';
+      const face = document.createElement('div');
+      face.className = 'pic-face';
+      paintFace(face, key);
+      const name = document.createElement('span');
+      name.className = 'pic-name';
+      name.textContent = labels[key] || key;
+      tile.append(face, name);
+      tile.addEventListener('click', () => openFaceEditor(key, labels[key] || key, reopen));
+      grid.appendChild(tile);
+    });
+    box.append(hint, grid);
+    return box;
+  }
+
+  // ── The little face next to the messages, framed by hand ────────────
+  // The circle is the part of the picture the phone shows next to each
+  // reply: drag it, zoom out to fit more of the face (or in), and see it at
+  // the size it has in the chat. Only the phone uses it.
+  const CROP_MIN = 0.15;
+  function openFaceEditor(mood, label, back) {
+    openSheet(label, (body) => {
+      const hint = document.createElement('div');
+      hint.className = 'pics-hint';
+      hint.textContent = t('crop_hint');
+      const stage = document.createElement('div');
+      stage.className = 'crop-stage loading';
+      const img = document.createElement('img');
+      img.className = 'crop-img';
+      img.alt = '';
+      img.draggable = false;
+      const shade = document.createElement('div');
+      shade.className = 'crop-shade';
+      const ring = document.createElement('div');
+      ring.className = 'crop-ring';
+      stage.append(img, shade, ring);
+      const previews = document.createElement('div');
+      previews.className = 'crop-previews';
+      const big = document.createElement('div');
+      big.className = 'crop-prev big';
+      const small = document.createElement('div');
+      small.className = 'crop-prev small';
+      const cap = document.createElement('span');
+      cap.className = 'crop-cap';
+      cap.textContent = t('in_chat');
+      previews.append(big, small, cap);
+      const row = document.createElement('div');
+      row.className = 'slider-row';
+      row.innerHTML = '<div class="slider-head"><span class="lab"></span><span class="val"></span></div>';
+      row.querySelector('.lab').textContent = t('zoom');
+      const val = row.querySelector('.val');
+      const range = document.createElement('input');
+      range.type = 'range';
+      range.min = '1';
+      range.max = String(Math.floor(100 / CROP_MIN) / 100);
+      range.step = '0.01';
+      row.appendChild(range);
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'ghost wide';
+      reset.textContent = t('reset_face');
+      body.append(hint, stage, previews, row, reset);
+
+      let crop = null;
+      let W = 0;
+      let H = 0;
+      let k = 1;
+      const clampCrop = () => {
+        crop.s = Math.min(1, Math.max(CROP_MIN, crop.s));
+        const side = crop.s * Math.min(W, H);
+        const left = Math.min(Math.max(0, crop.cx * W - side / 2), W - side);
+        const top = Math.min(Math.max(0, crop.cy * H - side / 2), H - side);
+        crop.cx = (left + side / 2) / W;
+        crop.cy = (top + side / 2) / H;
+        return { side, left, top };
+      };
+      const layout = () => {
+        if (!crop || !W || !img.naturalWidth || !stage.isConnected) return;
+        const { side, left, top } = clampCrop();
+        const sr = stage.getBoundingClientRect();
+        const ir = img.getBoundingClientRect();
+        k = ir.width / W;
+        const rx = ir.left - sr.left + left * k;
+        const ry = ir.top - sr.top + top * k;
+        const rr = side * k / 2;
+        ring.style.left = rx + 'px';
+        ring.style.top = ry + 'px';
+        ring.style.width = ring.style.height = (rr * 2) + 'px';
+        // Everything outside the circle a little darker: what's in is what shows.
+        shade.style.background = `radial-gradient(circle ${rr}px at ${rx + rr}px ${ry + rr}px, transparent ${Math.max(0, rr - 0.5)}px, rgba(0, 0, 0, .55) ${rr + 0.5}px)`;
+        [big, small].forEach((el) => {
+          const scale = el.clientWidth / side;
+          el.style.backgroundImage = `url("${img.src}")`;
+          el.style.backgroundSize = `${W * scale}px ${H * scale}px`;
+          el.style.backgroundPosition = `${-left * scale}px ${-top * scale}px`;
+        });
+        range.value = String(1 / crop.s);
+        range.style.setProperty('--p', ((1 / crop.s - 1) / (Number(range.max) - 1) * 100) + '%');
+        val.textContent = Math.round(100 / crop.s) + '%';
+      };
+      range.addEventListener('input', () => {
+        if (!crop) return;
+        crop.s = 1 / Number(range.value);
+        layout();
+      });
+      // One finger moves the circle, two pinch it bigger or smaller.
+      const pts = new Map();
+      let pinchFrom = 0;
+      let sFrom = 0;
+      const spread = () => {
+        const [a, b] = [...pts.values()];
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      };
+      stage.addEventListener('pointerdown', (e) => {
+        if (!crop) return;
+        try { stage.setPointerCapture(e.pointerId); } catch { /* fine */ }
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 2) { pinchFrom = spread(); sFrom = crop.s; }
+      });
+      stage.addEventListener('pointermove', (e) => {
+        const prev = pts.get(e.pointerId);
+        if (!prev || !crop) return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.size === 1) {
+          crop.cx += (e.clientX - prev.x) / (k * W);
+          crop.cy += (e.clientY - prev.y) / (k * H);
+        } else if (pts.size === 2 && pinchFrom) {
+          crop.s = sFrom * pinchFrom / Math.max(1, spread());
+        }
+        layout();
+      });
+      const lift = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinchFrom = 0; };
+      stage.addEventListener('pointerup', lift);
+      stage.addEventListener('pointercancel', lift);
+      stage.addEventListener('wheel', (e) => {
+        if (!crop) return;
+        e.preventDefault();
+        crop.s *= e.deltaY > 0 ? 1.06 : 1 / 1.06;
+        layout();
+      }, { passive: false });
+
+      const done = async () => {
+        rev = '';
+        await poll();
+        if (back) back(); else closeSheet();
+      };
+      reset.addEventListener('click', async () => {
+        reset.disabled = true;
+        try {
+          const res = await api('/api/mobile/face_crop', { method: 'POST', body: { mood, reset: true }, timeout: 15000 });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok || !d.ok) { toast(errorText(d.error)); reset.disabled = false; return; }
+          toast(t('saved'));
+          await done();
+        } catch { toast(t('failed')); reset.disabled = false; }
+      });
+      body.appendChild(footButtons(t('save'), async (btn) => {
+        if (!crop) { restoreBtn(btn, t('save')); return; }
+        try {
+          const res = await api('/api/mobile/face_crop', {
+            method: 'POST', body: { mood, cx: crop.cx, cy: crop.cy, s: crop.s }, timeout: 15000,
+          });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok || !d.ok) { toast(errorText(d.error)); restoreBtn(btn, t('save')); return; }
+          toast(t('saved'));
+          await done();
+        } catch { toast(t('failed')); restoreBtn(btn, t('save')); }
+      }));
+
+      (async () => {
+        try {
+          const res = await api('/api/mobile/face_crop?mood=' + encodeURIComponent(mood), { timeout: 15000 });
+          const d = await res.json().catch(() => ({}));
+          if (!res.ok || !d.ok) { toast(t('failed')); return; }
+          W = d.w;
+          H = d.h;
+          crop = { cx: d.cx, cy: d.cy, s: d.s };
+          const url = await portraitUrl(mood);
+          if (!url) { toast(t('failed')); return; }
+          img.onload = () => { stage.classList.remove('loading'); layout(); };
+          img.src = url;
+        } catch { toast(t('failed')); }
+      })();
+      window.addEventListener('resize', layout);
+    }, { back });
+  }
+
   function moodPictureMenu(key, isSet, label, back) {
     const reopen = () => openProfile(back);
     const file = document.createElement('input');
@@ -2487,6 +2702,7 @@
     });
     openSheet(label, (body) => {
       body.appendChild(menuItem('image', t('pick_image'), () => file.click()));
+      if (isSet) body.appendChild(menuItem('face', t('adjust_face'), () => openFaceEditor(key, label, reopen)));
       if (isSet) {
         body.appendChild(menuItem('trash', t('remove_image'), () => saveMoodPicture(key, null, reopen), { danger: true }));
       }
@@ -2890,28 +3106,37 @@
         row('scene_everyday', t('set_scene_chat'), t('set_scene_chat_sub'), s.scene_everyday, 1);
         row('scene_stories', t('set_scene_stories'), t('set_scene_stories_sub'), s.scene_stories, 2);
         // Sounds live on this phone only (nothing to ask the PC).
-        const snd = document.createElement('div');
-        snd.className = 'switch-row';
-        snd.style.animationDelay = '90ms';
-        snd.innerHTML = '<span class="grow"><span class="lab"></span><span class="sub"></span></span>';
-        snd.querySelector('.lab').textContent = t('sounds');
-        snd.querySelector('.sub').textContent = t('sounds_sub');
-        const sw = document.createElement('button');
-        const soundOn = store.get(K.sounds) !== 'off';
-        sw.type = 'button';
-        sw.className = 'switch' + (soundOn ? ' on' : '');
-        sw.setAttribute('role', 'switch');
-        sw.setAttribute('aria-checked', soundOn ? 'true' : 'false');
-        sw.setAttribute('aria-label', t('sounds'));
-        sw.addEventListener('click', () => {
-          const next = !sw.classList.contains('on');
-          buzz();
-          if (next) store.del(K.sounds); else store.set(K.sounds, 'off');
-          sw.classList.toggle('on', next);
-          sw.setAttribute('aria-checked', next ? 'true' : 'false');
-        });
-        snd.appendChild(sw);
-        body.appendChild(snd);
+        body.appendChild(menuLabel(t('sounds')));
+        const sndHint = document.createElement('div');
+        sndHint.className = 'pics-hint';
+        sndHint.textContent = t('sounds_sub');
+        body.appendChild(sndHint);
+        const localSwitch = (lab, sub, storeKey, i) => {
+          const el = document.createElement('div');
+          el.className = 'switch-row';
+          el.style.animationDelay = (i * 30) + 'ms';
+          el.innerHTML = '<span class="grow"><span class="lab"></span><span class="sub"></span></span>';
+          el.querySelector('.lab').textContent = lab;
+          el.querySelector('.sub').textContent = sub;
+          const sw = document.createElement('button');
+          const on = store.get(storeKey) !== 'off';
+          sw.type = 'button';
+          sw.className = 'switch' + (on ? ' on' : '');
+          sw.setAttribute('role', 'switch');
+          sw.setAttribute('aria-checked', on ? 'true' : 'false');
+          sw.setAttribute('aria-label', lab);
+          sw.addEventListener('click', () => {
+            const next = !sw.classList.contains('on');
+            buzz();
+            if (next) store.del(storeKey); else store.set(storeKey, 'off');
+            sw.classList.toggle('on', next);
+            sw.setAttribute('aria-checked', next ? 'true' : 'false');
+          });
+          el.appendChild(sw);
+          body.appendChild(el);
+        };
+        localSwitch(t('snd_msg'), t('snd_msg_sub'), K.sndMsg, 3);
+        localSwitch(t('snd_ui'), t('snd_ui_sub'), K.sndUi, 4);
       }, { back });
     });
   }
