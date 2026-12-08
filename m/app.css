@@ -156,28 +156,12 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 .icon-btn:active { background: color-mix(in srgb, var(--text) 10%, transparent); transform: scale(.9); }
 .icon-btn.on { color: var(--accent); opacity: 1; }
 
-.story, .banner {
+.banner {
   flex: 0 0 auto;
   font-size: 13px;
   z-index: 3;
   animation: drop .3s var(--ease-out) both;
 }
-.story {
-  display: flex; align-items: center; gap: 8px;
-  padding: 6px 8px 6px 14px;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
-}
-.story-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.story-leave {
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  background: transparent; color: var(--accent);
-  border-radius: 999px; padding: 3px 12px; font-size: 12.5px; cursor: pointer;
-}
-.story-leave:active { transform: scale(.95); }
 .banner {
   padding: 7px 14px;
   text-align: center;
@@ -490,6 +474,19 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 }
 .send:disabled { opacity: .35; transform: scale(.92); }
 .send:not(:disabled):active { transform: scale(.86); }
+/* Nothing written: "carry on" (the companion goes on by herself). */
+.send .ic-carry { display: none; }
+.send.carry .ic-send { display: none; }
+.send.carry .ic-carry { display: block; animation: pop .3s var(--spring) both; }
+.send.carry:not(:disabled) { background: color-mix(in srgb, var(--accent) 78%, var(--surface)); }
+
+/* The keyboard is up: a slimmer header leaves the chat more room. */
+.app.kb .bar { padding-top: calc(3px + var(--safe-t)); padding-bottom: 3px; }
+.app.kb .who { padding: 2px 6px; gap: 8px; }
+.app.kb .avatar { width: 30px; height: 30px; flex-basis: 30px; font-size: 13px; }
+.app.kb .name { font-size: 15.5px; }
+.app.kb .status-row { display: none; }
+.app.kb .icon-btn { width: 34px; height: 34px; flex-basis: 34px; }
 
 /* ── Full screens (pair / off / unreachable) ──────────────────────────── */
 .screen {
@@ -504,6 +501,18 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 .screen-icon { font-size: 44px; margin-bottom: 10px; animation: pop .5s var(--spring) both; }
 .screen h1 { font-size: 21px; margin: 0 0 10px; font-weight: 650; }
 .screen p { margin: 0 0 20px; opacity: .74; font-size: 15px; line-height: 1.55; }
+/* The installed app on an iPhone: connect by pasting the link. */
+.paste { display: flex; flex-direction: column; gap: 10px; margin: 0 0 6px; }
+.paste input {
+  width: 100%; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text); font: inherit; font-size: 16px; outline: none;
+}
+.paste input:focus { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+/* Installing the app: the steps, line by line, and a wide button. */
+.install-text { margin: 4px 2px 6px; font-size: 14.5px; line-height: 1.6; opacity: .86; white-space: pre-line; }
+.primary.wide { display: block; width: 100%; margin: 18px 0 4px; }
 .primary {
   border: 0; border-radius: 14px;
   padding: 12px 24px;

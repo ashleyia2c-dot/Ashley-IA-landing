@@ -10,6 +10,9 @@
   <meta name="referrer" content="no-referrer">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ashley">
+  <!-- Installed on an iPhone: the page's own header runs under the status bar. -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Ashley</title>
   <link rel="manifest" href="/m/manifest.webmanifest">
   <link rel="icon" type="image/png" href="/m/icon-192.png">
@@ -36,10 +39,6 @@
       </button>
     </header>
 
-    <div class="story" id="story" hidden>
-      <span class="story-title" id="story-title"></span>
-      <button class="story-leave" id="story-leave" type="button"></button>
-    </div>
     <div class="banner" id="banner" hidden></div>
 
     <main class="chat" id="chat" aria-live="polite">
@@ -65,7 +64,9 @@
       <input type="file" id="pic-input" accept="image/*" hidden>
       <textarea id="input" rows="1" enterkeyhint="send" autocomplete="on" autocorrect="on" autocapitalize="sentences" spellcheck="true" maxlength="4096"></textarea>
       <button class="send" id="send" type="button" disabled>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.5 12 3.4 3.6l-.1 6.5L16 12 3.3 13.9z"/></svg>
+        <svg class="ic-send" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.5 12 3.4 3.6l-.1 6.5L16 12 3.3 13.9z"/></svg>
+        <!-- Nothing written: the companion carries on by herself. -->
+        <svg class="ic-carry" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
       </button>
     </footer>
 
@@ -74,6 +75,12 @@
         <div class="screen-icon" id="screen-icon"></div>
         <h1 id="screen-title"></h1>
         <p id="screen-body"></p>
+        <!-- The installed app on an iPhone keeps its own data, apart from
+             Safari: it connects with the link copied in the browser. -->
+        <div class="paste" id="paste" hidden>
+          <input id="paste-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button class="primary" id="paste-btn" type="button"></button>
+        </div>
         <button class="primary" id="screen-btn" type="button" hidden></button>
       </div>
     </section>

@@ -31,7 +31,7 @@
       mem_pins: 'Pinned', mem_pin_ph: 'Something to always remember…', mem_pin_add: 'Pin', mem_tastes: 'Likes', mem_facts: 'About you',
       forget: 'Disconnect this phone', forget_confirm: 'Disconnect this phone? You’ll need to scan the code again.',
       menu: 'Menu', send: 'Send',
-      install: 'Add to home screen', send_picture: 'Send a picture', listen: 'Listen', listen_stop: 'Stop', copy: 'Copy', copied: 'Copied', pin: 'Pin', unpin: 'Unpin', pinned: 'Pinned to memory', unpinned: 'Unpinned',
+      install: 'Install the app', install_ready: 'Ashley opens like an app: her own icon, full screen, without the browser’s bar.', install_btn: 'Install', install_ios: '1. Tap “Copy link”: the app connects with it (it’s your key, don’t share it).\n2. In Safari, tap Share and then “Add to Home Screen”.\n3. Open Ashley from her icon and paste the link.', install_other: 'Open the browser’s menu (⋮) and choose “Install app” or “Add to Home screen”. If the app asks you to connect, paste this link (it’s your key, don’t share it).', copy_link: 'Copy link', link_copied: 'Link copied', pair_app_body: 'Paste the link here: open Ashley in the browser with the code from your PC, then tap ⋮ → Install the app → Copy link.', paste_ph: 'Paste the link here', paste_btn: 'Connect', paste_bad: 'That isn’t an Ashley link. Copy it again from the browser.', leave_story_full: 'Leave the story', carry_on: '{name}, go on', err_old_pc: 'Your PC needs the latest Ashley for this.', send_picture: 'Send a picture', listen: 'Listen', listen_stop: 'Stop', copy: 'Copy', copied: 'Copied', pin: 'Pin', unpin: 'Unpin', pinned: 'Pinned to memory', unpinned: 'Unpinned',
       pins_full: 'The pins are full (20). Unpin one first.',
       edit: 'Edit', edit_title: 'Edit message', save: 'Save', cancel: 'Cancel', saved: 'Saved',
       redo: 'Redo', redoing: 'Writing another version…', rewind: 'Go back here',
@@ -74,7 +74,7 @@
       mem_pins: 'Fijados', mem_pin_ph: 'Algo que deba recordar siempre…', mem_pin_add: 'Fijar', mem_tastes: 'Gustos', mem_facts: 'Sobre ti',
       forget: 'Desconectar este móvil', forget_confirm: '¿Desconectar este móvil? Tendrás que volver a escanear el código.',
       menu: 'Menú', send: 'Enviar',
-      install: 'Añadir a la pantalla de inicio', send_picture: 'Enviar una imagen', listen: 'Escuchar', listen_stop: 'Parar', copy: 'Copiar', copied: 'Copiado', pin: 'Fijar', unpin: 'Quitar fijado', pinned: 'Fijado en la memoria', unpinned: 'Ya no está fijado',
+      install: 'Instalar la app', install_ready: 'Ashley se abre como una app: con su icono, a pantalla completa y sin la barra del navegador.', install_btn: 'Instalar', install_ios: '1. Toca «Copiar enlace»: la app se conecta con él (es tu llave, no lo compartas).\n2. En Safari, toca Compartir y luego «Añadir a pantalla de inicio».\n3. Abre Ashley desde su icono y pega el enlace.', install_other: 'Abre el menú del navegador (⋮) y elige «Instalar aplicación» o «Añadir a pantalla de inicio». Si la app te pide conectar, pega este enlace (es tu llave, no lo compartas).', copy_link: 'Copiar enlace', link_copied: 'Enlace copiado', pair_app_body: 'Pega aquí el enlace: abre Ashley en el navegador con el código del PC y toca ⋮ → Instalar la app → Copiar enlace.', paste_ph: 'Pega aquí el enlace', paste_btn: 'Conectar', paste_bad: 'Ese enlace no es de Ashley. Cópialo otra vez desde el navegador.', leave_story_full: 'Salir de la historia', carry_on: '{name}, sigue', err_old_pc: 'Para esto hace falta la última versión de Ashley en el PC.', send_picture: 'Enviar una imagen', listen: 'Escuchar', listen_stop: 'Parar', copy: 'Copiar', copied: 'Copiado', pin: 'Fijar', unpin: 'Quitar fijado', pinned: 'Fijado en la memoria', unpinned: 'Ya no está fijado',
       pins_full: 'Los fijados están llenos (20). Quita uno antes.',
       edit: 'Editar', edit_title: 'Editar mensaje', save: 'Guardar', cancel: 'Cancelar', saved: 'Guardado',
       redo: 'Rehacer', redoing: 'Escribiendo otra versión…', rewind: 'Volver aquí',
@@ -117,7 +117,7 @@
       mem_pins: 'Épinglés', mem_pin_ph: 'À ne jamais oublier…', mem_pin_add: 'Épingler', mem_tastes: 'Goûts', mem_facts: 'Sur toi',
       forget: 'Déconnecter ce téléphone', forget_confirm: 'Déconnecter ce téléphone ? Il faudra rescanner le code.',
       menu: 'Menu', send: 'Envoyer',
-      install: 'Ajouter à l’écran d’accueil', send_picture: 'Envoyer une image', listen: 'Écouter', listen_stop: 'Arrêter', copy: 'Copier', copied: 'Copié', pin: 'Épingler', unpin: 'Désépingler', pinned: 'Épinglé dans la mémoire', unpinned: 'Désépinglé',
+      install: 'Installer l’appli', install_ready: 'Ashley s’ouvre comme une appli : avec son icône, en plein écran et sans la barre du navigateur.', install_btn: 'Installer', install_ios: '1. Touche « Copier le lien » : l’appli s’y connecte (c’est ta clé, ne le partage pas).\n2. Dans Safari, touche Partager puis « Sur l’écran d’accueil ».\n3. Ouvre Ashley depuis son icône et colle le lien.', install_other: 'Ouvre le menu du navigateur (⋮) et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Si l’appli te demande de te connecter, colle ce lien (c’est ta clé, ne le partage pas).', copy_link: 'Copier le lien', link_copied: 'Lien copié', pair_app_body: 'Colle le lien ici : ouvre Ashley dans le navigateur avec le code de ton PC, puis touche ⋮ → Installer l’appli → Copier le lien.', paste_ph: 'Colle le lien ici', paste_btn: 'Se connecter', paste_bad: 'Ce n’est pas un lien d’Ashley. Copie-le à nouveau depuis le navigateur.', leave_story_full: 'Quitter l’histoire', carry_on: '{name}, continue', err_old_pc: 'Il faut la dernière version d’Ashley sur le PC pour ça.', send_picture: 'Envoyer une image', listen: 'Écouter', listen_stop: 'Arrêter', copy: 'Copier', copied: 'Copié', pin: 'Épingler', unpin: 'Désépingler', pinned: 'Épinglé dans la mémoire', unpinned: 'Désépinglé',
       pins_full: 'Les épingles sont pleines (20). Retires-en une d’abord.',
       edit: 'Modifier', edit_title: 'Modifier le message', save: 'Enregistrer', cancel: 'Annuler', saved: 'Enregistré',
       redo: 'Refaire', redoing: 'Écriture d’une autre version…', rewind: 'Revenir ici',
@@ -160,7 +160,7 @@
       mem_pins: 'ピン留め', mem_pin_ph: 'ずっと覚えていてほしいこと…', mem_pin_add: 'ピン留め', mem_tastes: '好きなもの', mem_facts: 'あなたについて',
       forget: 'このスマホの接続を切る', forget_confirm: 'このスマホの接続を切りますか？もう一度コードを読み取る必要があります。',
       menu: 'メニュー', send: '送信',
-      install: 'ホーム画面に追加', send_picture: '画像を送る', listen: '読み上げ', listen_stop: '停止', copy: 'コピー', copied: 'コピーしました', pin: 'ピン留め', unpin: 'ピンを外す', pinned: '記憶にピン留めしました', unpinned: 'ピンを外しました',
+      install: 'アプリをインストール', install_ready: 'Ashleyがアプリのように開きます。専用のアイコンで、全画面、ブラウザのバーなし。', install_btn: 'インストール', install_ios: '1.「リンクをコピー」をタップ。アプリはこのリンクで接続します（あなたの鍵なので共有しないでください）。\n2. Safariで共有をタップし、「ホーム画面に追加」を選びます。\n3. アイコンからAshleyを開き、リンクを貼り付けます。', install_other: 'ブラウザのメニュー（⋮）を開き、「アプリをインストール」または「ホーム画面に追加」を選んでください。アプリで接続を求められたら、このリンクを貼り付けます（あなたの鍵なので共有しないでください）。', copy_link: 'リンクをコピー', link_copied: 'リンクをコピーしました', pair_app_body: 'ここにリンクを貼り付けてください。ブラウザでPCのコードからAshleyを開き、⋮ → アプリをインストール → リンクをコピー をタップします。', paste_ph: 'ここにリンクを貼り付け', paste_btn: '接続', paste_bad: 'Ashleyのリンクではありません。ブラウザからもう一度コピーしてください。', leave_story_full: 'ストーリーを終了', carry_on: '{name}、続けて', err_old_pc: 'これにはPCのAshleyを最新版にする必要があります。', send_picture: '画像を送る', listen: '読み上げ', listen_stop: '停止', copy: 'コピー', copied: 'コピーしました', pin: 'ピン留め', unpin: 'ピンを外す', pinned: '記憶にピン留めしました', unpinned: 'ピンを外しました',
       pins_full: 'ピン留めがいっぱいです（20件）。先にどれかを外してください。',
       edit: '編集', edit_title: 'メッセージを編集', save: '保存', cancel: 'キャンセル', saved: '保存しました',
       redo: 'やり直す', redoing: '別のバージョンを書いています…', rewind: 'ここまで戻る',
@@ -203,7 +203,7 @@
       mem_pins: 'Angeheftet', mem_pin_ph: 'Was nie vergessen werden soll…', mem_pin_add: 'Anheften', mem_tastes: 'Vorlieben', mem_facts: 'Über dich',
       forget: 'Dieses Handy trennen', forget_confirm: 'Dieses Handy trennen? Du musst den Code dann neu scannen.',
       menu: 'Menü', send: 'Senden',
-      install: 'Zum Startbildschirm hinzufügen', send_picture: 'Bild senden', listen: 'Anhören', listen_stop: 'Stopp', copy: 'Kopieren', copied: 'Kopiert', pin: 'Anheften', unpin: 'Lösen', pinned: 'Im Gedächtnis angeheftet', unpinned: 'Nicht mehr angeheftet',
+      install: 'App installieren', install_ready: 'Ashley öffnet sich wie eine App: mit eigenem Symbol, im Vollbild und ohne die Leiste des Browsers.', install_btn: 'Installieren', install_ios: '1. Tippe auf „Link kopieren“: Damit verbindet sich die App (das ist dein Schlüssel, teile ihn nicht).\n2. Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.\n3. Öffne Ashley über ihr Symbol und füge den Link ein.', install_other: 'Öffne das Menü des Browsers (⋮) und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“. Fragt die App nach einer Verbindung, füge diesen Link ein (das ist dein Schlüssel, teile ihn nicht).', copy_link: 'Link kopieren', link_copied: 'Link kopiert', pair_app_body: 'Füge hier den Link ein: Öffne Ashley im Browser mit dem Code von deinem PC und tippe auf ⋮ → App installieren → Link kopieren.', paste_ph: 'Link hier einfügen', paste_btn: 'Verbinden', paste_bad: 'Das ist kein Ashley-Link. Kopiere ihn noch einmal im Browser.', leave_story_full: 'Geschichte verlassen', carry_on: '{name}, mach weiter', err_old_pc: 'Dafür braucht dein PC die neueste Version von Ashley.', send_picture: 'Bild senden', listen: 'Anhören', listen_stop: 'Stopp', copy: 'Kopieren', copied: 'Kopiert', pin: 'Anheften', unpin: 'Lösen', pinned: 'Im Gedächtnis angeheftet', unpinned: 'Nicht mehr angeheftet',
       pins_full: 'Die Anheftungen sind voll (20). Löse zuerst eine.',
       edit: 'Bearbeiten', edit_title: 'Nachricht bearbeiten', save: 'Speichern', cancel: 'Abbrechen', saved: 'Gespeichert',
       redo: 'Neu schreiben', redoing: 'Eine andere Version wird geschrieben…', rewind: 'Hierher zurück',
@@ -246,7 +246,7 @@
       mem_pins: 'Закреплённое', mem_pin_ph: 'Что стоит помнить всегда…', mem_pin_add: 'Закрепить', mem_tastes: 'Вкусы', mem_facts: 'О тебе',
       forget: 'Отключить этот телефон', forget_confirm: 'Отключить этот телефон? Код придётся сканировать заново.',
       menu: 'Меню', send: 'Отправить',
-      install: 'Добавить на главный экран', send_picture: 'Отправить изображение', listen: 'Озвучить', listen_stop: 'Стоп', copy: 'Копировать', copied: 'Скопировано', pin: 'Закрепить', unpin: 'Открепить', pinned: 'Закреплено в памяти', unpinned: 'Откреплено',
+      install: 'Установить приложение', install_ready: 'Ashley откроется как приложение: со своим значком, на весь экран и без строки браузера.', install_btn: 'Установить', install_ios: '1. Нажми «Скопировать ссылку»: по ней приложение подключится (это твой ключ, никому его не давай).\n2. В Safari нажми «Поделиться», затем «На экран „Домой“».\n3. Открой Ashley по значку и вставь ссылку.', install_other: 'Открой меню браузера (⋮) и выбери «Установить приложение» или «Добавить на главный экран». Если приложение попросит подключиться, вставь эту ссылку (это твой ключ, никому его не давай).', copy_link: 'Скопировать ссылку', link_copied: 'Ссылка скопирована', pair_app_body: 'Вставь сюда ссылку: открой Ashley в браузере по коду с ПК и нажми ⋮ → Установить приложение → Скопировать ссылку.', paste_ph: 'Вставь ссылку сюда', paste_btn: 'Подключить', paste_bad: 'Это не ссылка Ashley. Скопируй её ещё раз в браузере.', leave_story_full: 'Выйти из истории', carry_on: '{name}, продолжай', err_old_pc: 'Для этого на ПК нужна последняя версия Ashley.', send_picture: 'Отправить изображение', listen: 'Озвучить', listen_stop: 'Стоп', copy: 'Копировать', copied: 'Скопировано', pin: 'Закрепить', unpin: 'Открепить', pinned: 'Закреплено в памяти', unpinned: 'Откреплено',
       pins_full: 'Закрепов уже 20. Сначала открепи один.',
       edit: 'Изменить', edit_title: 'Изменить сообщение', save: 'Сохранить', cancel: 'Отмена', saved: 'Сохранено',
       redo: 'Переписать', redoing: 'Пишу другой вариант…', rewind: 'Вернуться сюда',
@@ -289,7 +289,7 @@
       mem_pins: '고정', mem_pin_ph: '늘 기억했으면 하는 것…', mem_pin_add: '고정', mem_tastes: '좋아하는 것', mem_facts: '너에 대해',
       forget: '이 휴대폰 연결 끊기', forget_confirm: '이 휴대폰 연결을 끊을까? 코드를 다시 스캔해야 해.',
       menu: '메뉴', send: '보내기',
-      install: '홈 화면에 추가', send_picture: '이미지 보내기', listen: '듣기', listen_stop: '멈추기', copy: '복사', copied: '복사했어', pin: '고정', unpin: '고정 해제', pinned: '기억에 고정했어', unpinned: '고정을 해제했어',
+      install: '앱 설치', install_ready: 'Ashley가 앱처럼 열려. 자기 아이콘으로, 전체 화면에, 브라우저 주소창 없이.', install_btn: '설치', install_ios: '1. “링크 복사”를 눌러. 앱은 이 링크로 연결돼 (네 열쇠니까 아무한테도 주지 마).\n2. Safari에서 공유를 누르고 “홈 화면에 추가”를 골라.\n3. 아이콘으로 Ashley를 열고 링크를 붙여 넣어.', install_other: '브라우저 메뉴(⋮)를 열고 “앱 설치” 또는 “홈 화면에 추가”를 골라. 앱이 연결하라고 하면 이 링크를 붙여 넣어 (네 열쇠니까 아무한테도 주지 마).', copy_link: '링크 복사', link_copied: '링크를 복사했어', pair_app_body: '여기에 링크를 붙여 넣어. 브라우저에서 PC의 코드로 Ashley를 열고 ⋮ → 앱 설치 → 링크 복사를 눌러.', paste_ph: '여기에 링크 붙여 넣기', paste_btn: '연결', paste_bad: 'Ashley 링크가 아니야. 브라우저에서 다시 복사해 줘.', leave_story_full: '스토리 나가기', carry_on: '{name}, 계속해', err_old_pc: '이걸 쓰려면 PC의 Ashley를 최신 버전으로 업데이트해야 해.', send_picture: '이미지 보내기', listen: '듣기', listen_stop: '멈추기', copy: '복사', copied: '복사했어', pin: '고정', unpin: '고정 해제', pinned: '기억에 고정했어', unpinned: '고정을 해제했어',
       pins_full: '고정이 가득 찼어 (20개). 먼저 하나를 해제해 줘.',
       edit: '수정', edit_title: '메시지 수정', save: '저장', cancel: '취소', saved: '저장했어',
       redo: '다시 쓰기', redoing: '다른 버전을 쓰는 중…', rewind: '여기로 돌아가기',
@@ -480,11 +480,20 @@
   const newPill = $('new-pill');
 
   // ── The keyboard never covers the box you type in ───────────────────
+  // The tallest the page has been at this width: well under it while you
+  // type means the keyboard is up, and the header shrinks to leave the chat
+  // more room (.app.kb).
+  let tallest = 0;
+  let tallestW = 0;
   function fitViewport() {
     const vv = window.visualViewport;
     if (!vv) return;
     app.style.setProperty('--app-h', vv.height + 'px');
     app.style.setProperty('--app-top', vv.offsetTop + 'px');
+    const w = Math.round(vv.width);
+    if (w !== tallestW) { tallestW = w; tallest = 0; }
+    tallest = Math.max(tallest, vv.height);
+    app.classList.toggle('kb', document.activeElement === input && vv.height < tallest * 0.8);
     if (pinned) toBottom(false);
   }
   if (window.visualViewport) {
@@ -492,6 +501,8 @@
     window.visualViewport.addEventListener('scroll', fitViewport);
   }
   window.addEventListener('resize', fitViewport);
+  input.addEventListener('focus', () => setTimeout(fitViewport, 350));
+  input.addEventListener('blur', () => setTimeout(fitViewport, 60));
 
   // ── Scrolling ───────────────────────────────────────────────────────
   function nearBottom() {
@@ -901,6 +912,7 @@
     if ((sending || replying) && !redoing && !landed) frag.appendChild(streamNode());
     else streamRow = null;
     inner.replaceChildren(frag);
+    updateSend();
     list.forEach((m) => { if (!m.pending) seen.add(m.id); });
     seen.add('·');
     if (gotNew) sound.response();
@@ -1131,8 +1143,7 @@
     $('avatar-initial').textContent = (companion.name || 'A').trim().charAt(0).toUpperCase();
     document.title = companion.name;
     input.placeholder = t('placeholder', { name: companion.name });
-    $('story').hidden = !companion.story || !connected;
-    $('story-title').textContent = companion.story ? '📖 ' + companion.story : '';
+    autosize();
     // Always in sight: the everyday Assistant chat or a role-play story.
     const mode = $('mode');
     mode.textContent = companion.story ? '📖 ' + t('mode_story') : t('normal_chat') + (c.pc_actions ? ' ⚡' : '');
@@ -1392,8 +1403,10 @@
     sendBtn.setAttribute('aria-label', t('send'));
     $('menu-btn').setAttribute('aria-label', t('menu'));
     $('pic-btn').setAttribute('aria-label', t('send_picture'));
-    $('story-leave').textContent = t('leave_story');
+    $('paste-input').placeholder = t('paste_ph');
+    $('paste-btn').textContent = t('paste_btn');
     input.placeholder = t('placeholder', { name: companion.name });
+    autosize();
   }
 
   // ── Full screens and little messages ────────────────────────────────
@@ -1407,7 +1420,8 @@
     btn.textContent = btnLabel || '';
     btn.onclick = onBtn || null;
     $('screen').hidden = false;
-    for (const id of ['chat', 'composer', 'menu-btn', 'banner', 'story', 'attach']) $(id).hidden = true;
+    $('paste').hidden = true;
+    for (const id of ['chat', 'composer', 'menu-btn', 'banner', 'attach']) $(id).hidden = true;
     newPill.hidden = true;
     statusEl.textContent = '';
   }
@@ -1417,7 +1431,6 @@
     $('composer').hidden = false;
     $('menu-btn').hidden = false;
     $('attach').hidden = !attachment;
-    $('story').hidden = !companion.story;
   }
   let toastTimer = null;
   function toast(text, action) {
@@ -1656,6 +1669,10 @@
   });
   window.addEventListener('online', () => { if (connected) poll(); });
 
+  function showPair() {
+    showScreen('📱', t('pair_title'), standalone ? t('pair_app_body') : t('pair_body'));
+    $('paste').hidden = !standalone;
+  }
   function badToken() {
     store.del(K.token);
     token = '';
@@ -1672,7 +1689,19 @@
     input.style.height = 'auto';
     input.style.height = Math.min(input.scrollHeight, 150) + 'px';
     input.style.overflowY = input.scrollHeight > 150 ? 'auto' : 'hidden';
-    sendBtn.disabled = (!input.value.trim() && !attachment) || sending;
+    updateSend();
+  }
+  // Nothing written: the button turns into "carry on" (the companion goes on
+  // by herself), like the PC's ✨. In the everyday chat only once you've
+  // said something; in a story always.
+  function canCarryOn() {
+    return connected && (!!companion.story || messages.some((m) => m.role === 'user'));
+  }
+  function updateSend() {
+    const empty = !input.value.trim() && !attachment;
+    sendBtn.disabled = sending || (empty && !canCarryOn());
+    sendBtn.classList.toggle('carry', empty);
+    sendBtn.setAttribute('aria-label', empty ? t('carry_on', { name: companion.name }) : t('send'));
   }
   input.addEventListener('input', () => {
     autosize();
@@ -1691,24 +1720,29 @@
     // Enter is a new line and the button sends.
     if (finePointer && e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      send();
+      // Enter on an empty box does nothing: carrying on is the button's.
+      if (input.value.trim() || attachment) send();
     }
   });
 
   async function send() {
     const text = input.value.trim();
     const image = attachment;
-    if ((!text && !image) || sending) return;
+    if (sending) return;
+    const carryOn = !text && !image;
+    if (carryOn && !canCarryOn()) return;
     if (text.length > 4096) { toast(t('err_long')); return; }
     if (image && options && options.vision === false) { toast(t('needs_vision')); return; }
     sending = true;
     buzz();
     sound.send();
-    justSent = true;
-    pending = { text, image, at: new Date().toISOString() };
-    input.value = '';
-    store.del(K.draft);
-    setAttachment('');
+    justSent = !carryOn;
+    pending = carryOn ? null : { text, image, at: new Date().toISOString() };
+    if (!carryOn) {
+      input.value = '';
+      store.del(K.draft);
+      setAttachment('');
+    }
     autosize();
     liveMood = '';
     streamRow = null;
@@ -1720,7 +1754,7 @@
     scheduleLive(450);
     let error = '';
     try {
-      const body = { message: text };
+      const body = carryOn ? { continue: true } : { message: text };
       if (image) body.image = image;
       const res = await api('/api/mobile/send', { method: 'POST', body, timeout: 200000 });
       let data = {};
@@ -1734,6 +1768,8 @@
           : code === 'access_required' ? 'err_access'
           : code === 'message_too_long' ? 'err_long'
           : code === 'needs_vision' ? 'needs_vision'
+          // A PC with an older Ashley doesn't know "carry on" yet.
+          : carryOn && code === 'empty_message' ? 'err_old_pc'
           : 'err_reply';
       }
     } catch (e) {
@@ -1745,7 +1781,7 @@
       streamRow = null;
       if (reveal.id === 'live') stopReveal();
       // The words go back where they were, unless something new was typed.
-      if (!input.value.trim()) {
+      if (!carryOn && !input.value.trim()) {
         input.value = text;
         store.set(K.draft, text);
       }
@@ -2211,8 +2247,52 @@
     build();
   }
 
-  // "Add to home screen" (Android): the page then opens like an app, full
-  // screen, from its own icon.
+  // Installing the page as an app: its own icon, full screen, no browser
+  // bar. Android/Chrome asks with its own window (beforeinstallprompt); an
+  // iPhone adds it from Safari's Share menu. The installed app on an iPhone
+  // keeps its own data apart from Safari, so it connects with the link.
+  const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+    || window.navigator.standalone === true;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function pairingLink() {
+    const p = new URLSearchParams();
+    if (relay) p.set('r', relay);
+    p.set('k', token);
+    if (server) p.set('s', server);
+    return location.origin + location.pathname + '#' + p.toString();
+  }
+  function openInstall(back) {
+    openSheet(t('install'), (body) => {
+      const say = (text) => {
+        const el = document.createElement('p');
+        el.className = 'install-text';
+        el.textContent = text;
+        body.appendChild(el);
+      };
+      const button = (label, cls, fn) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = cls + ' wide';
+        b.textContent = label;
+        b.addEventListener('click', fn);
+        body.appendChild(b);
+      };
+      const copyLink = async () => {
+        try { await navigator.clipboard.writeText(pairingLink()); toast(t('link_copied')); } catch { toast(t('failed')); }
+      };
+      if (installPrompt) {
+        say(t('install_ready'));
+        button(t('install_btn'), 'primary', installApp);
+      } else if (isIOS) {
+        say(t('install_ios'));
+        button(t('copy_link'), 'primary', copyLink);
+      } else {
+        say(t('install_other'));
+        button(t('copy_link'), 'ghost', copyLink);
+      }
+    }, { back });
+  }
   let installPrompt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
   window.addEventListener('appinstalled', () => { installPrompt = null; });
@@ -2226,6 +2306,11 @@
 
   function openMainMenu() {
     openSheet(companion.name, (body) => {
+      // In a story: leave it from here (the pill under the name already
+      // says it's a story, so there's no bar taking room above the chat).
+      if (companion.story) {
+        body.appendChild(menuItem('book', t('leave_story_full'), leaveStory, { sub: '📖 ' + companion.story }));
+      }
       const items = [
         ['users', t('companions'), openCompanions],
         ['book', t('stories'), openStories],
@@ -2234,7 +2319,7 @@
       items.push(['card', t('profile'), openProfile], ['user', t('you'), openYou],
         ['brain', t('memories'), openMemories], ['palette', t('appearance'), openLook],
         ['sliders', t('settings'), openSettings]);
-      if (installPrompt) items.push(['download', t('install'), installApp]);
+      if (!standalone) items.push(['download', t('install'), openInstall]);
       items.forEach(([icon, lab, fn], i) => body.appendChild(menuItem(icon, lab, () => fn(openMainMenu), { delay: i * 25 })));
       body.appendChild(menuSep());
       body.appendChild(menuItem('off', t('forget'), () => {
@@ -2246,20 +2331,18 @@
           relay = '';
           connected = false;
           clearTimeout(pollTimer);
-          showScreen('📱', t('pair_title'), t('pair_body'));
+          showPair();
         }, true));
       }, { danger: true, delay: items.length * 25 }));
     });
   }
   $('menu-btn').addEventListener('click', () => { buzz(); openMainMenu(); });
   $('who').addEventListener('click', () => { if (connected) { buzz(); openCompanions(null); } });
-  $('story-leave').addEventListener('click', async (e) => {
-    const btn = e.currentTarget;
-    btn.disabled = true;
+  async function leaveStory() {
+    closeSheet();
     const r = await command('story_leave', {});
-    btn.disabled = false;
     if (!r.ok) toast(errorText(r.error));
-  });
+  }
 
   // Every companion's little picture for the list: the copy kept on the
   // phone first, then the PC's (once per visit, in case it changed).
@@ -3468,7 +3551,7 @@
     relay = store.get(K.relay);
     server = (store.get(K.server) || (onTunnel ? location.origin : '')).replace(/\/+$/, '');
     if (!token) {
-      showScreen('📱', t('pair_title'), t('pair_body'));
+      showPair();
       return;
     }
     const status = async () => {
@@ -3513,10 +3596,7 @@
   }
 
   readLink();
-  // A new QR opened in the tab that already shows this page only changes the
-  // part after '#': no reload, so read it here and connect again.
-  window.addEventListener('hashchange', () => {
-    if (!/[#&]k=/.test(location.hash)) return;
+  function connectFromLink() {
     readLink();
     clearTimeout(pollTimer);
     connected = false;
@@ -3525,7 +3605,29 @@
     seen = new Set();
     loadCache();
     start();
+  }
+  // A new QR opened in the tab that already shows this page only changes the
+  // part after '#': no reload, so read it here and connect again.
+  window.addEventListener('hashchange', () => {
+    if (!/[#&]k=/.test(location.hash)) return;
+    connectFromLink();
   });
+  // The installed app: the link copied in the browser, pasted here.
+  async function pasteLink() {
+    const field = $('paste-input');
+    let text = field.value.trim();
+    if (!text && navigator.clipboard && navigator.clipboard.readText) {
+      try { text = (await navigator.clipboard.readText()).trim(); } catch { /* not allowed */ }
+    }
+    if (!text) { field.focus(); toast(t('paste_ph')); return; }
+    const at = text.indexOf('#');
+    const frag = at >= 0 ? text.slice(at + 1) : '';
+    if (!/(^|&)k=[A-Za-z0-9_-]{16,128}(&|$)/.test(frag)) { toast(t('paste_bad')); return; }
+    field.value = '';
+    try { history.replaceState(null, '', location.pathname + location.search + '#' + frag); } catch { /* ignore */ }
+    connectFromLink();
+  }
+  $('paste-btn').addEventListener('click', pasteLink);
   document.documentElement.lang = lang;
   labelChrome();
   const draft = store.get(K.draft);
