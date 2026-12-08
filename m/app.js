@@ -328,6 +328,7 @@
     sounds: 'ashley.m.sounds',      // old single switch (read once, then gone)
     sndMsg: 'ashley.m.snd.msg',
     sndUi: 'ashley.m.snd.ui',
+    bgRev: 'ashley.m.bgrev',        // which background the kept picture is
   };
   const store = {
     get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
@@ -1191,6 +1192,12 @@
         .then((c) => c.put('/__ashley_img/' + encodeURIComponent(name), new Response(blob)))
         .catch(() => {});
     },
+    del(name) {
+      if (!this.ok) return;
+      caches.open(IMG_CACHE)
+        .then((c) => c.delete('/__ashley_img/' + encodeURIComponent(name)))
+        .catch(() => {});
+    },
     clear() { if (this.ok) caches.delete(IMG_CACHE).catch(() => {}); },
   };
   function setAvatarUrl(url) {
@@ -1276,13 +1283,21 @@
           const res = await api('/api/mobile/background?v=' + encodeURIComponent(lk.rev), { timeout: 25000 });
           if (!res.ok) { lookKey = ''; return; }
           const blob = await res.blob();
-          imgStore.put('bg', blob);
           url = URL.createObjectURL(blob);
           bgCache.set(lk.rev, url);
           if (bgCache.size > 6) {
             const first = bgCache.keys().next().value;
             URL.revokeObjectURL(bgCache.get(first));
             bgCache.delete(first);
+          }
+          // Kept for next time under its own place, and only if it is still
+          // the one to show: a late answer for another place (the park after
+          // switching to a bedroom story) used to stay as "the" background.
+          if (key === lookKey) {
+            const prev = store.get(K.bgRev);
+            if (prev && prev !== lk.rev) imgStore.del('bg:' + prev);
+            imgStore.put('bg:' + lk.rev, blob);
+            store.set(K.bgRev, lk.rev);
           }
         } catch { lookKey = ''; return; }
       }
@@ -1529,7 +1544,8 @@
     if (av && !avatarUrl) setAvatarUrl(URL.createObjectURL(av));
     if (cachedLook && !lookKey) {
       if (!['none', 'color', 'gradient'].includes(cachedLook.mode)) {
-        const bg = await imgStore.get('bg');
+        imgStore.del('bg');   // the old picture kept without its place
+        const bg = cachedLook.rev ? await imgStore.get('bg:' + cachedLook.rev) : null;
         if (bg && !lookKey) applyLook(cachedLook, URL.createObjectURL(bg));
       } else {
         applyLook(cachedLook);
