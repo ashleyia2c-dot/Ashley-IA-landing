@@ -2447,7 +2447,7 @@
           const r = await command('story_open', { id: s.id });
           closeSheet();
           if (!r.ok) toast(errorText(r.error));
-        }, { active: s.open, delay: i * 25 })));
+        }, { sub: s.when || '', active: s.open, delay: i * 25 })));
         // Your own scenes (made here or on the PC): a new one, or play/edit/delete.
         const L = st.labels || {};
         const reopen = () => openStories(back);
