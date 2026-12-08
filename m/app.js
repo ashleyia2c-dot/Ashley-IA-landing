@@ -1726,9 +1726,12 @@
     store.set(K.draft, input.value);
   });
   // A finger on the button must not take the focus off the box (the
-  // keyboard would close and reopen on every message).
-  sendBtn.addEventListener('pointerdown', (e) => e.preventDefault());
-  sendBtn.addEventListener('mousedown', (e) => e.preventDefault());
+  // keyboard would close and reopen on every message). Not for "carry on":
+  // there is nothing to type, so the keyboard stays closed (send() lets go
+  // of the box).
+  const keepBox = (e) => { if (!sendBtn.classList.contains('carry')) e.preventDefault(); };
+  sendBtn.addEventListener('pointerdown', keepBox);
+  sendBtn.addEventListener('mousedown', keepBox);
   sendBtn.addEventListener('click', send);
   const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   input.addEventListener('keydown', (e) => {
@@ -1752,6 +1755,9 @@
     if (text.length > 4096) { toast(t('err_long')); return; }
     if (image && options && options.vision === false) { toast(t('needs_vision')); return; }
     sending = true;
+    // Carrying on needs no keyboard: an empty box that kept the focus (the
+    // keyboard hidden with the back button) would bring it up again.
+    if (carryOn) input.blur();
     buzz();
     sound.send();
     justSent = !carryOn;
