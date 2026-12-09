@@ -258,7 +258,9 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 .bubble.picked { filter: brightness(1.18); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
 .bubble p { margin: 0; }
 .bubble p + p { margin-top: .6em; }
-.bubble em.act { opacity: .66; font-style: italic; }
+/* *Actions* and thoughts: italic, in the text's own colour (dimmed, they
+   were skipped when reading; c.ai does the same). */
+.bubble em.act { font-style: italic; }
 .bubble a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .bubble img.pic {
   display: block; max-width: 100%; max-height: 320px;
