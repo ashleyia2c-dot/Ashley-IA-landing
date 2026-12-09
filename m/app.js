@@ -1236,8 +1236,9 @@
     app.classList.add('has-bg');
   }
 
-  // The fonts of Ajustes → Apariencia del chat (the same Google Fonts the PC
-  // loads), fetched only when one is in use.
+  // The fonts of Ajustes → Apariencia del chat, the same files the PC uses,
+  // bundled in fonts/ (fonts.css): the phone only downloads one when it's in
+  // use, and never from Google.
   const FONT_STACKS = {
     inter: "'Inter', system-ui, -apple-system, sans-serif",
     nunito: "'Nunito', system-ui, sans-serif",
@@ -1248,24 +1249,6 @@
     typewriter: "'Courier Prime', 'Courier New', monospace",
     system: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   };
-  const FONT_FILES = {
-    inter: 'Inter:wght@400;600;700',
-    nunito: 'Nunito:ital,wght@0,400;0,600;1,400',
-    rounded: 'M+PLUS+Rounded+1c:wght@400;700',
-    lora: 'Lora:ital,wght@0,400;0,600;1,400',
-    cormorant: 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500',
-    caveat: 'Caveat:wght@400;600',
-    typewriter: 'Courier+Prime:ital,wght@0,400;0,700;1,400',
-  };
-  const fontsLoaded = new Set();
-  function loadFont(id) {
-    if (!FONT_FILES[id] || fontsLoaded.has(id)) return;
-    fontsLoaded.add(id);
-    const l = document.createElement('link');
-    l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=' + FONT_FILES[id] + '&display=swap';
-    document.head.appendChild(l);
-  }
   const HEX = /^#[0-9a-f]{6}$/i;
   const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const rgba = (h, a) => `rgba(${rgbOf(h).join(',')},${a})`;
@@ -1309,7 +1292,6 @@
     root.setProperty('--fs', Math.round(numIn(th.font_size, 13, 26, 17) * 0.91 * 2) / 2 + 'px');
     root.setProperty('--lh', String(numIn(th.line_height, 1.2, 2, 1.6)));
     const font = FONT_STACKS[th.font] ? th.font : 'inter';
-    loadFont(font);
     root.setProperty('--font', FONT_STACKS[font]);
     const light = luminance(surface) > 0.4;
     document.documentElement.style.colorScheme = light ? 'light' : 'dark';
@@ -3093,7 +3075,6 @@
         fonts.className = 'font-grid';
         const markFont = () => fonts.querySelectorAll('.font-chip').forEach((c) => c.classList.toggle('on', c.dataset.id === look.font));
         (ap.fonts || []).forEach((f) => {
-          loadFont(f.id);
           const c = document.createElement('button');
           c.type = 'button';
           c.className = 'font-chip';

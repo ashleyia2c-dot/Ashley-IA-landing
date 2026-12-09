@@ -173,7 +173,7 @@
 
   <section class="legal-page">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 7, 2026</p>
+    <p class="updated">Last updated: December 10, 2026</p>
 
     <p>
       Ashley is a desktop AI companion built with privacy as a design principle. This page explains what data is collected, where it lives, who we share it with, and what your rights are under the EU General Data Protection Regulation (GDPR). It applies to the Ashley desktop application and the marketing website you're reading now.
@@ -245,7 +245,7 @@
 
     <h3>Ashley on your phone — optional (off by default)</h3>
     <p>
-      If you turn on phone access in Ashley's 📱 Mobile window, a Cloudflare Quick Tunnel gives your PC a temporary https address your phone can reach. Your chat travels between your phone and your PC through that encrypted tunnel, and every request needs the pairing code from the QR shown on your PC; the code is never sent to this website. The phone page is served from this website (<code>/m/</code>). So the phone can find your PC again after a restart, this website stores a random id and your PC's current tunnel address for up to 30 days (Cloudflare Workers KV) — never your chat, your pairing code, or your IP address. Turning phone access off closes the tunnel; "Disconnect phones" changes the code and the id. The tunnel is governed by <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.
+      If you turn on phone access in Ashley's 📱 Mobile window, a Cloudflare Quick Tunnel gives your PC a temporary https address your phone can reach. Your chat travels between your phone and your PC through that tunnel, and every request needs the pairing code from the QR shown on your PC; the code is never sent to this website. The connection is encrypted between your phone and Cloudflare and between Cloudflare and your PC, but not end to end: on the way, your messages pass through Cloudflare's servers, which could read them (as with any website that runs on Cloudflare). Anyone who has your QR, or the link copied from the phone, can open your chat: don't share them; "Disconnect phones" makes them useless. The phone page is served from this website (<code>/m/</code>). So the phone can find your PC again after a restart, this website stores a random id and your PC's current tunnel address for up to 30 days (Cloudflare Workers KV) — never your chat, your pairing code, or your IP address. Turning phone access off closes the tunnel; "Disconnect phones" changes the code and the id. The tunnel is governed by <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a>.
     </p>
 
     <h3>Free-trial time check</h3>
