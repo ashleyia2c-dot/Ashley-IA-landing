@@ -16,6 +16,7 @@
   const I18N = {
     en: {
       online: 'online', typing: 'typing…', reconnecting: 'reconnecting…', unreachable: 'PC not reachable',
+      ai_line: '{name} is an AI — replies are generated and fictional.',
       placeholder: 'Message {name}…', empty: 'Say something to {name}.', new_messages: 'New messages',
       today: 'Today', yesterday: 'Yesterday', picture: 'Picture (open it on the PC)',
       pair_title: 'Connect to your PC', pair_body: 'On your PC, open Ashley, press the 📱 Mobile button and point your phone’s camera at the code.',
@@ -59,6 +60,7 @@
     },
     es: {
       online: 'en línea', typing: 'escribiendo…', reconnecting: 'reconectando…', unreachable: 'PC no disponible',
+      ai_line: '{name} es una IA: las respuestas son generadas y ficticias.',
       placeholder: 'Escribe a {name}…', empty: 'Dile algo a {name}.', new_messages: 'Mensajes nuevos',
       today: 'Hoy', yesterday: 'Ayer', picture: 'Imagen (ábrela en el PC)',
       pair_title: 'Conecta con tu PC', pair_body: 'En tu PC, abre Ashley, pulsa el botón 📱 Móvil y apunta la cámara del móvil al código.',
@@ -102,6 +104,7 @@
     },
     fr: {
       online: 'en ligne', typing: 'écrit…', reconnecting: 'reconnexion…', unreachable: 'PC injoignable',
+      ai_line: '{name} est une IA — les réponses sont générées et fictives.',
       placeholder: 'Écris à {name}…', empty: 'Dis quelque chose à {name}.', new_messages: 'Nouveaux messages',
       today: 'Aujourd’hui', yesterday: 'Hier', picture: 'Image (ouvre-la sur le PC)',
       pair_title: 'Connecte-toi à ton PC', pair_body: 'Sur ton PC, ouvre Ashley, appuie sur le bouton 📱 Mobile et pointe l’appareil photo du téléphone vers le code.',
@@ -145,6 +148,7 @@
     },
     ja: {
       online: 'オンライン', typing: '入力中…', reconnecting: '再接続中…', unreachable: 'PCに接続できません',
+      ai_line: '{name}はAIです — 返答は自動生成のフィクションです。',
       placeholder: '{name}にメッセージ…', empty: '{name}に話しかけてみよう。', new_messages: '新しいメッセージ',
       today: '今日', yesterday: '昨日', picture: '画像（PCで開いてください）',
       pair_title: 'PCに接続', pair_body: 'PCでAshleyを開き、📱 モバイルボタンを押して、スマホのカメラをコードに向けてください。',
@@ -188,6 +192,7 @@
     },
     de: {
       online: 'online', typing: 'schreibt…', reconnecting: 'verbinde neu…', unreachable: 'PC nicht erreichbar',
+      ai_line: '{name} ist eine KI — die Antworten sind generiert und fiktiv.',
       placeholder: 'Nachricht an {name}…', empty: 'Sag {name} etwas.', new_messages: 'Neue Nachrichten',
       today: 'Heute', yesterday: 'Gestern', picture: 'Bild (am PC öffnen)',
       pair_title: 'Mit deinem PC verbinden', pair_body: 'Öffne Ashley am PC, drück den Button 📱 Mobil und richte die Handykamera auf den Code.',
@@ -231,6 +236,7 @@
     },
     ru: {
       online: 'в сети', typing: 'печатает…', reconnecting: 'переподключение…', unreachable: 'ПК недоступен',
+      ai_line: '{name} — это ИИ; ответы сгенерированы и вымышлены.',
       placeholder: 'Сообщение для {name}…', empty: 'Скажи что-нибудь {name}.', new_messages: 'Новые сообщения',
       today: 'Сегодня', yesterday: 'Вчера', picture: 'Изображение (открой на ПК)',
       pair_title: 'Подключись к ПК', pair_body: 'На ПК открой Ashley, нажми кнопку 📱 Мобиль и наведи камеру телефона на код.',
@@ -274,6 +280,7 @@
     },
     ko: {
       online: '온라인', typing: '입력 중…', reconnecting: '다시 연결 중…', unreachable: 'PC에 연결할 수 없음',
+      ai_line: '{name}는 AI예요 — 답변은 생성된 허구예요.',
       placeholder: '{name}에게 메시지…', empty: '{name}에게 말을 걸어 봐.', new_messages: '새 메시지',
       today: '오늘', yesterday: '어제', picture: '이미지 (PC에서 열어 줘)',
       pair_title: 'PC에 연결하기', pair_body: 'PC에서 Ashley를 열고 📱 모바일 버튼을 누른 다음, 휴대폰 카메라를 코드에 비춰.',
@@ -1060,6 +1067,7 @@
     $('avatar-initial').textContent = (companion.name || 'A').trim().charAt(0).toUpperCase();
     document.title = companion.name;
     input.placeholder = t('placeholder', { name: companion.name });
+    $('ai-line').textContent = t('ai_line', { name: companion.name });
     autosize();
     // Always in sight: the everyday Assistant chat or a role-play story.
     const mode = $('mode');
@@ -1319,6 +1327,7 @@
     $('paste-input').placeholder = t('paste_ph');
     $('paste-btn').textContent = t('paste_btn');
     input.placeholder = t('placeholder', { name: companion.name });
+    $('ai-line').textContent = t('ai_line', { name: companion.name });
     autosize();
   }
 
@@ -1334,7 +1343,7 @@
     btn.onclick = onBtn || null;
     $('screen').hidden = false;
     $('paste').hidden = true;
-    for (const id of ['chat', 'composer', 'menu-btn', 'banner', 'attach']) $(id).hidden = true;
+    for (const id of ['chat', 'composer', 'ai-line', 'menu-btn', 'banner', 'attach']) $(id).hidden = true;
     newPill.hidden = true;
     statusEl.textContent = '';
   }
@@ -1342,6 +1351,7 @@
     $('screen').hidden = true;
     chat.hidden = false;
     $('composer').hidden = false;
+    $('ai-line').hidden = false;
     $('menu-btn').hidden = false;
     $('attach').hidden = !attachment;
   }
