@@ -11,3 +11,16 @@
 /m/fonts/*.woff2
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+
+# The website (never use a "/*" rule here: it would be added to /m/* above).
+/assets/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+# Pictures, videos and the room: a day in the browser, and the old copy may be
+# shown while a new one is checked. To change one at once, change its name.
+/assets/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/video/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/room/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

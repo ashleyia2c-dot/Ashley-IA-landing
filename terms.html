@@ -5,141 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Service — Ashley</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="assets/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/img/icon-192.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    /* v0.16.14 — actualizado al boutique noir nuevo (variables, serif). */
-    .legal-page {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 80px 24px 120px;
-      color: var(--text-mid);
-      line-height: 1.75;
-      font-size: 15px;
-      position: relative;
-      z-index: 1;
-    }
-    .legal-page h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(36px, 5vw, 52px);
-      font-weight: 600;
-      letter-spacing: 0.005em;
-      color: var(--accent);
-      text-align: center;
-      margin-bottom: 8px;
-      text-shadow: 0 2px 24px rgba(232, 202, 158, 0.18);
-    }
-    .legal-page .updated {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-soft);
-      margin-bottom: 52px;
-      font-style: italic;
-      letter-spacing: 0.04em;
-    }
-    .legal-page h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 26px;
-      color: var(--text-bright);
-      margin-top: 40px;
-      margin-bottom: 14px;
-      font-weight: 600;
-      letter-spacing: 0.005em;
-    }
-    .legal-page h3 {
-      font-size: 15px;
-      color: var(--text-bright);
-      margin-top: 26px;
-      margin-bottom: 10px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-    .legal-page p, .legal-page li {
-      margin-bottom: 12px;
-    }
-    .legal-page ul {
-      margin-left: 22px;
-      margin-bottom: 16px;
-    }
-    .legal-page strong {
-      color: var(--text-bright);
-      font-weight: 600;
-    }
-    .legal-page code {
-      background: rgba(232, 202, 158, 0.08);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-family: 'Consolas', 'SF Mono', monospace;
-      font-size: 12.5px;
-      color: var(--accent);
-      border: 1px solid rgba(232, 202, 158, 0.14);
-    }
-    .legal-page a {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px dotted rgba(232, 202, 158, 0.4);
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-    .legal-page a:hover {
-      color: var(--text-bright);
-      border-bottom-color: var(--accent);
-    }
-    .back-link {
-      display: inline-block;
-      margin-top: 40px;
-      font-size: 13px;
-      color: var(--text-soft);
-      border-bottom: none;
-    }
-    .back-link:hover {
-      color: var(--accent);
-    }
-    .notice {
-      background: rgba(232, 202, 158, 0.06);
-      border-left: 3px solid var(--accent);
-      padding: 16px 20px;
-      border-radius: 6px;
-      margin: 20px 0;
-      font-size: 14px;
-      color: var(--text-mid);
-    }
-    /* v0.16.14 — banner i18n notice (mirror del de privacy.html). */
-    .lang-notice {
-      max-width: 760px;
-      margin: 24px auto 0;
-      padding: 14px 22px;
-      background: linear-gradient(135deg,
-        rgba(232, 202, 158, 0.10) 0%,
-        rgba(212, 163, 115, 0.06) 100%);
-      border: 1px solid rgba(232, 202, 158, 0.28);
-      border-radius: 10px;
-      color: var(--text-mid);
-      font-size: 13px;
-      line-height: 1.5;
-      font-style: italic;
-      letter-spacing: 0.01em;
-      text-align: center;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      position: relative;
-      z-index: 1;
-    }
-    .lang-notice a {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px dotted rgba(232, 202, 158, 0.4);
-      margin-left: 6px;
-    }
-    .lang-notice a:hover {
-      color: var(--text-bright);
-      border-bottom-color: var(--accent);
-    }
-  </style>
 </head>
-<body>
+<body class="legal">
+  <a class="legal-brand" href="index.html">Ashley</a>
 
   <!-- Language notice — injected via localStorage from the landing page. -->
   <div id="lang-notice-container"></div>
@@ -170,19 +42,19 @@
       var c = document.getElementById("lang-notice-container");
       c.innerHTML = '<div class="lang-notice">' + msg +
         ' <a href="index.html">' + back + '</a></div>';
-      document.documentElement.setAttribute("lang", lang);
+      c.setAttribute("lang", lang);
     })();
   </script>
 
-  <section class="legal-page">
+  <main class="legal-page">
     <h1>Terms of Service</h1>
-    <p class="updated">Last updated: December 10, 2026</p>
+    <p class="updated">Last updated: December 31, 2026</p>
 
     <p>
       These Terms govern your purchase and use of the Ashley desktop application ("the Software"). By installing or using Ashley you agree to these Terms. If you do not agree, do not install or use the Software.
     </p>
     <p>
-      <strong>Eligibility:</strong> Ashley is intended for adults. You must be at least 18 years old to use the Software, and you confirm this during onboarding.
+      <strong>Eligibility:</strong> Ashley is intended for adults. You must be at least 18 years old to use the Software.
     </p>
 
     <h2>1. Who we are</h2>
@@ -198,10 +70,13 @@
       A perpetual, non-exclusive, non-transferable license to install and use the Ashley desktop application on up to three (3) devices you personally control. The license includes free updates for the lifetime of the product. The license itself is a one-time purchase with no subscription and no renewal. Separately, a monthly Patreon membership is an optional alternative way to access the same application; a membership is not a license purchase and access ends when the membership ends.
     </p>
     <p>
-      <strong>Free trial.</strong> Before buying, you can use the complete application free for seven (7) days through Patreon: on Ashley’s access screen press the trial button, join the Ashley Companion Access tier on Patreon, and link that same account back in the app. The first week is free. Patreon asks for a payment method to start and, unless you cancel before the seven days end, Patreon charges the membership from then on; the membership is billed and managed by Patreon under Patreon’s own terms and can be cancelled at any time from your Patreon account. The trial exists precisely so you can evaluate Ashley on your own machine before paying for a license. One trial per person; attempting to manipulate the trial or access state (system clock changes, deleting access records) may end it early.
+      <strong>Monthly membership.</strong> If you would rather not buy a license yet, you can use the complete application month by month through the Ashley Companion Access tier on Patreon: join the tier, then connect that same Patreon account in Ashley. The membership is billed and managed by Patreon under Patreon’s own terms. It renews every month until you cancel, which you can do at any time from your Patreon account. Patreon shows the current price, in your currency, before you join. If your access ends, your conversations, memories and settings stay on your computer.
     </p>
     <p>
-      The Software is a client that can connect to third-party AI services (xAI's Grok, OpenRouter, and optionally ElevenLabs for premium voice) using API keys that you provide. The Software also supports 100% local AI (Ollama) and local voice synthesis (Kokoro, VoiceVox, Windows Web Speech) — using these options means no third-party services are involved. We do not resell or provide any third-party services. When you use a cloud provider, you are responsible for your own usage costs with that provider under their respective terms.
+      <strong>Free trials started earlier.</strong> Ashley no longer offers a free trial to new members. If you started one while it was offered, it keeps the conditions you accepted: it runs for its seven days and, unless you cancel before they end, Patreon then charges the membership as it told you when you joined. Attempting to manipulate a trial or the access state (system clock changes, deleting access records) may end it early.
+    </p>
+    <p>
+      The Software is a client that can connect to third-party AI services (xAI's Grok, OpenRouter, and optionally ElevenLabs or Inworld for the voice) using API keys that you provide, or to the Player2 app with your own Player2 account. The Software also supports AI models on your own PC (Ollama, LM Studio, KoboldCPP) and local voices (Kokoro, VoiceVox, the Windows voices) — with these options, your conversations are not sent to any AI or voice company. We do not resell or provide any third-party services. When you use a cloud provider, you are responsible for your own usage costs with that provider under their respective terms.
     </p>
 
     <h2>3. Your license</h2>
@@ -228,27 +103,27 @@
     </p>
     <ul>
       <li>Generate illegal content (child exploitation material, targeted harassment, incitement to violence)</li>
-      <li>Circumvent or abuse the terms of third-party AI services Ashley calls (xAI, OpenRouter, ElevenLabs)</li>
+      <li>Circumvent or abuse the terms of third-party AI services Ashley calls (xAI, OpenRouter, Player2, ElevenLabs, Inworld)</li>
       <li>Harm other systems (for example, abusing Ashley's Actions feature to attack another computer you do not control)</li>
     </ul>
     <p>
       Ashley includes a personality with mood and affection mechanics. All interactions are between you and a fictional character implemented by a language model. Nothing Ashley says constitutes professional advice — medical, legal, financial, or otherwise.
     </p>
 
-    <h2>5. Refund policy — try before you buy</h2>
+    <h2>5. Refund policy</h2>
     <p>
-      Ashley includes a <strong>free 7-day trial of the complete application</strong> through Patreon (Section 2), so you can fully evaluate her on your own hardware before paying for a license. Because of that, and because a license key is digital content that cannot be "returned" once it has been delivered and revealed, <strong>all sales are final</strong>.
+      If you are not sure yet, start with a month on Patreon (Section 2) before you buy a license. A license key is digital content that cannot be "returned" once it has been delivered and revealed, so <strong>delivered licenses are final, except where the law requires otherwise</strong>.
     </p>
     <p>
       This is not a wall: if Ashley does not work on your machine, or you believe your purchase went wrong (double charge, key never delivered, key rejected), email <a href="mailto:ashleyia2c@gmail.com">ashleyia2c@gmail.com</a> with your order number. We read every message personally and will make it right — including a refund where something on our side genuinely failed.
     </p>
     <div class="notice">
-      If you are a consumer in the European Union: the license key is digital content supplied immediately after purchase. By completing checkout you expressly consent to immediate delivery and acknowledge that you thereby lose the 14-day right of withdrawal for digital content (Directive 2011/83/EU, art. 16(m)). Statutory rights regarding defective digital content are not affected.
+      If you are a consumer in the European Union: the license key is digital content supplied immediately after purchase. By completing checkout you expressly consent to immediate delivery and acknowledge that you thereby lose the 14-day right of withdrawal for digital content (Directive 2011/83/EU, art. 16(m)). Statutory rights regarding defective digital content are not affected. Nothing in these Terms limits the rights that consumer law gives you: where the two differ, the law prevails.
     </div>
 
     <h2>6. No warranty</h2>
     <p>
-      Ashley is provided "as is" and "as available". We do not warrant that it will meet your expectations, that it will be error-free, that it will work on any specific hardware or Windows build, or that it will not cause any particular outcome in the applications it controls via the Actions feature. We specifically do not guarantee the output of the AI models used (xAI Grok, OpenRouter, Ollama, or any model you configure), which may produce factually incorrect, biased, or inappropriate responses.
+      Ashley is provided "as is" and "as available". We do not warrant that it will meet your expectations, that it will be error-free, that it will work on any specific hardware or Windows build, or that it will not cause any particular outcome in the applications it controls via the Actions feature. We specifically do not guarantee the output of the AI models used (xAI Grok, OpenRouter, Player2, Ollama, or any model you configure), which may produce factually incorrect, biased, or inappropriate responses.
     </p>
 
     <h2>7. Limitation of liability</h2>
@@ -256,7 +131,7 @@
       To the maximum extent permitted by law, Ashley IA is not liable for any indirect, consequential, incidental, special, punitive, or exemplary damages arising from your use of the Software, including but not limited to lost profits, lost data, or business interruption.
     </p>
     <p>
-      Our total aggregate liability for direct damages is limited to the amount you paid for the license (currently €14.99). This limitation does not apply to liability for gross negligence, intent, or any liability that cannot be limited under Belgian law.
+      Our total aggregate liability for direct damages is limited to the amount you paid for the license. This limitation does not apply to liability for gross negligence, intent, or any liability that cannot be limited under Belgian law.
     </p>
     <p>
       The Actions feature of Ashley executes commands on your computer at your instruction (opening apps, closing tabs, typing text, etc.). You accept that these actions may have consequences in your operating system or installed applications, and that you are responsible for the instructions you give.
@@ -264,12 +139,12 @@
 
     <h2>8. Third-party components</h2>
     <p>
-      Ashley bundles and relies on open source components listed in <code>THIRD-PARTY-NOTICES.txt</code> included in the installation (including faster-whisper, openWakeWord, Ollama runtimes, and others). Your use of those components is governed by their respective licenses. When you use cloud providers, you also indirectly use the services of xAI, OpenRouter, optionally ElevenLabs, Lemon Squeezy, and GitHub — each governed by their own terms.
+      Ashley bundles and relies on open source components listed in <code>THIRD-PARTY-NOTICES.txt</code> included in the installation (including faster-whisper, openWakeWord, Ollama runtimes, and others). Your use of those components is governed by their respective licenses. Depending on the features you turn on, you also use the services of xAI, OpenRouter, Player2, ElevenLabs, Inworld, Patreon (monthly membership), Cloudflare (Ashley on your phone), GitHub (updates) and, for older purchases, Lemon Squeezy — each governed by their own terms.
     </p>
 
     <h2>9. Updates and changes</h2>
     <p>
-      Ashley includes an auto-updater that checks for new versions and installs them with your confirmation. We may add, modify, or remove features over time to improve the product, to fix bugs, or to respond to changes in the third-party services Ashley relies on.
+      Ashley includes an auto-updater that checks for new versions, downloads them, and installs them when you press the update button or the next time you close Ashley. We may add, modify, or remove features over time to improve the product, to fix bugs, or to respond to changes in the third-party services Ashley relies on.
     </p>
     <p>
       If these Terms change materially, we will announce it in the application and on this page. The "Last updated" date at the top reflects the current version. Continued use after a change constitutes acceptance of the new Terms.
@@ -282,7 +157,7 @@
 
     <h2>11. Privacy</h2>
     <p>
-      See our <a href="privacy.html">Privacy Policy</a> for a detailed description of data handling. In short: your conversations and memories stay on your computer; we receive only the order details that itch.io shares with sellers (and, for older purchases, the order email from Lemon Squeezy).
+      See our <a href="privacy.html">Privacy Policy</a> for a detailed description of data handling. In short: your conversations and memories stay on your computer; we receive only the order details that itch.io shares with sellers (and, for older purchases, the order email from Lemon Squeezy), a few anonymous signals about setup and reliability, and, if you connect Patreon, the state of your membership.
     </p>
 
     <h2>12. Governing law and jurisdiction</h2>
@@ -296,7 +171,7 @@
     </p>
 
     <a href="index.html" class="back-link">← Back to Ashley</a>
-  </section>
+  </main>
 
 </body>
 </html>

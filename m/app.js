@@ -94,7 +94,7 @@
       you: 'Tú', you_persona: 'Sobre ti', you_persona_hint: 'Lo que el companion debe saber de ti (500 caracteres).',
       you_address: '¿Cómo quieres que te llame?', you_address_hint: 'Un nombre o cómo quieres que te trate.',
       settings: 'Ajustes', set_memory: 'Memoria a largo plazo', set_memory_sub: 'Recuerda cosas de ti de un chat a otro.',
-      set_scene_chat: 'Fondo según el lugar', set_scene_chat_sub: 'El fondo del chat sigue el sitio donde estáis.',
+      set_scene_chat: 'Fondo según el lugar', set_scene_chat_sub: 'El fondo del chat sigue el sitio donde están.',
       set_scene_stories: 'Fondo según el lugar en historias', set_scene_stories_sub: 'Encendido de serie en las historias de rol.',
       needs_vision: 'Tu modelo no ve imágenes. Elige uno con visión en el PC.', pic_failed: 'No pude leer esa imagen.',
       applying: 'Un momento…', not_here: 'Aquí no está disponible.', failed: 'No se pudo. Prueba otra vez.',
@@ -489,6 +489,9 @@
   let speakingId = '';
   function speakText(text) {
     return String(text || '')
+      // Web sources are for reading, not for saying.
+      .replace(/\s*\(\s*(?:\[[^\]\n]*\]\([^)\s]*\)[\s,;]*)+\)/g, '')
+      .replace(/\[([^\]\n]+)\]\(https?:[^)\s]*\)/g, '$1')
       .replace(/\*\*([^*]+)\*\*/g, '$1')
       .replace(/\*[^*]+\*/g, ' ')
       .replace(/\*/g, ' ')
@@ -525,7 +528,7 @@
     return d && !isNaN(d) ? d : null;
   }
   function timeOf(d) {
-    try { return d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }); } catch { return ''; }
+    try { return d.toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' }); } catch { return ''; }
   }
   function dayLabel(d) {
     const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -1257,6 +1260,9 @@
     typewriter: "'Courier Prime', 'Courier New', monospace",
     system: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   };
+  // Handwriting and Cormorant are drawn small: the menus use a copy at a size
+  // that matches the others (fonts.css, the same one the PC uses).
+  const UI_COPY = { caveat: "'Caveat UI', ", cormorant: "'Cormorant Garamond UI', " };
   const HEX = /^#[0-9a-f]{6}$/i;
   const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const rgba = (h, a) => `rgba(${rgbOf(h).join(',')},${a})`;
@@ -1278,22 +1284,27 @@
   // Worst text/bubble contrast, as the PC's panel judges it (below 4.5 it warns).
   function readability(lk) {
     const op = numIn(lk.opacity, 0.35, 1, 0.92);
-    return Math.min(...['ai_bubble', 'user_bubble'].map((k) => contrast(lk.text, blend(lk[k], '#120a0e', op))));
+    return Math.min(...['ai_bubble', 'user_bubble'].map((k) => contrast(lk.text, blend(lk[k], lk.surface, op))));
   }
   function paintTheme(th) {
     const root = document.documentElement.style;
     const c = (k, d) => (typeof th[k] === 'string' && HEX.test(th[k]) ? th[k] : d);
-    const ai = c('ai_bubble', '#321a26');
-    const user = c('user_bubble', '#523726');
-    const surface = c('surface', '#1a0a10');
+    const ai = c('ai_bubble', '#fffaf8');
+    const user = c('user_bubble', '#fdcec3');
+    const surface = c('surface', '#fbeae4');
+    const light = luminance(surface) > 0.4;
     const op = numIn(th.opacity, 0.35, 1, 0.92);
-    root.setProperty('--accent', c('accent', '#d4a373'));
+    root.setProperty('--accent', c('accent', '#c20d32'));
     root.setProperty('--surface', surface);
     root.setProperty('--ai', ai);
     root.setProperty('--user', user);
-    root.setProperty('--text', c('text', '#f5ebd5'));
-    root.setProperty('--ai-bg', `linear-gradient(135deg, ${rgba(ai, op)} 0%, ${rgba(shade(ai, 0.8), op)} 100%)`);
-    root.setProperty('--user-bg', `linear-gradient(135deg, ${rgba(user, op)} 0%, ${rgba(shade(user, 0.8), op)} 100%)`);
+    root.setProperty('--text', c('text', '#381315'));
+    // Paper on a light theme: one flat colour, as on the PC (the gradient's
+    // darker end turned light bubbles grey).
+    const fill = (h) => (light ? rgba(h, op)
+      : `linear-gradient(135deg, ${rgba(h, op)} 0%, ${rgba(shade(h, 0.8), op)} 100%)`);
+    root.setProperty('--ai-bg', fill(ai));
+    root.setProperty('--user-bg', fill(user));
     // The PC's sizes, scaled to a phone (its 17 px text is 15.5 here).
     root.setProperty('--r', Math.round(numIn(th.radius, 0, 32, 22) * 0.82) + 'px');
     root.setProperty('--col-w', Math.min(96, numIn(th.width, 55, 95, 78) + 4) + '%');
@@ -1301,7 +1312,7 @@
     root.setProperty('--lh', String(numIn(th.line_height, 1.2, 2, 1.6)));
     const font = FONT_STACKS[th.font] ? th.font : 'inter';
     root.setProperty('--font', FONT_STACKS[font]);
-    const light = luminance(surface) > 0.4;
+    root.setProperty('--font-ui', (UI_COPY[font] || '') + FONT_STACKS[font]);
     document.documentElement.style.colorScheme = light ? 'light' : 'dark';
     app.classList.toggle('light', light);
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -3141,7 +3152,7 @@
             del.addEventListener('click', () => {
               buzz();
               hasImage = false;
-              look.bg_mode = 'none';
+              look.bg_mode = 'room';
               markMode();
               fillBg();
               lookChange({ op: 'remove_bg' });
@@ -3149,11 +3160,12 @@
             row.append(pick, del);
             bgBox.appendChild(row);
           }
-          if (m !== 'none') slider(bgBox, L.bg_dim, 'bg_dim', 0, 0.85, 0.05, (v) => Math.round(v * 100) + '%', false);
+          if (m !== 'none' && m !== 'room') slider(bgBox, L.bg_dim, 'bg_dim', 0, 0.85, 0.05, (v) => Math.round(v * 100) + '%', false);
           if (m === 'image' || m === 'scene') slider(bgBox, L.bg_blur, 'bg_blur', 0, 20, 1, (v) => v + ' px', false);
         };
-        [['none', L.bg_none], ['color', L.bg_color], ['gradient', L.bg_gradient],
-          ['image', L.bg_image], ['scene', L.bg_scene]].forEach(([mode, lab]) => {
+        // A PC from before the room has no word for it: no button.
+        [['room', L.bg_room], ['none', L.bg_none], ['color', L.bg_color], ['gradient', L.bg_gradient],
+          ['image', L.bg_image], ['scene', L.bg_scene]].filter(([m]) => m !== 'room' || L.bg_room).forEach(([mode, lab]) => {
           const bt = document.createElement('button');
           bt.type = 'button';
           bt.dataset.mode = mode;

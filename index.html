@@ -2,433 +2,512 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="meta_title">Ashley — AI Desktop Companion</title>
-  <meta name="description" data-i18n="meta_description" content="AI desktop companion for Windows with memory, voice, vision, 2D/3D pet mode, and optional PC control. One-time purchase, lifetime use, 7-day free trial.">
-  <meta property="og:title" content="Ashley — AI Desktop Companion">
-  <meta property="og:description" content="Ashley lives on your Windows desktop: memory, voice, screen vision, 2D/3D pet mode, and optional PC control. Try her free for 7 days.">
-  <meta property="og:image" content="https://ashley-ia.pages.dev/assets/img/og-image.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta_title">Ashley — AI companion for your Windows desktop</title>
+  <meta name="description" data-i18n="meta_description" content="Ashley is a 3D AI companion for Windows. She talks, remembers you, stands on your desktop and can use your PC when you ask. Buy her once, or spend a month with her.">
+  <link rel="canonical" href="https://ashley-ia.pages.dev/">
+  <meta name="theme-color" content="#fbeae4">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ashley">
+  <meta property="og:url" content="https://ashley-ia.pages.dev/">
+  <meta property="og:title" content="Ashley — AI companion for your Windows desktop">
+  <meta property="og:description" content="She talks, remembers you, stands on your desktop and can use your PC when you ask. For Windows.">
+  <meta property="og:image" content="https://ashley-ia.pages.dev/assets/img/ashley-share-2027.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://ashley-ia.pages.dev/">
-  <meta property="og:type" content="website">
+  <meta property="og:image:alt" content="Ashley waving in her sunny room">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://ashley-ia.pages.dev/assets/img/og-image.jpg">
-  <link rel="icon" href="assets/favicon.ico">
+  <meta name="twitter:title" content="Ashley — AI companion for your Windows desktop">
+  <meta name="twitter:description" content="She talks, remembers you, stands on your desktop and can use your PC when you ask. For Windows.">
+  <meta name="twitter:image" content="https://ashley-ia.pages.dev/assets/img/ashley-share-2027.jpg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preload" as="image" href="assets/video/ashley-hero.webp" media="(min-width: 861px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/video/ashley-hero-m.webp" media="(max-width: 860px)" fetchpriority="high">
   <!-- Fonts served by this site (assets/fonts): nothing is asked from Google. -->
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ashley",
+    "url": "https://ashley-ia.pages.dev/",
+    "image": "https://ashley-ia.pages.dev/assets/img/ashley-share-2027.jpg",
+    "description": "Ashley is a 3D AI companion for Windows. She talks, remembers you, stands on your desktop and can use your PC when you ask.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "inLanguage": ["en", "es", "fr", "ja", "de", "ru", "ko"],
+    "author": { "@type": "Organization", "name": "Ashley IA", "email": "ashleyia2c@gmail.com" },
+    "offers": {
+      "@type": "Offer",
+      "price": "19.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://ashley-ia.itch.io/ashley-ai"
+    }
+  }
+  </script>
 </head>
 <body>
 
-  <!-- ── SVG icon library (referenced with <use>) ─────────────────────── -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M4 3l7 17 2.5-6.5L20 11z"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="3.2"/><path d="M22 20v-1.5a4 4 0 0 0-3-3.87"/><path d="M16.5 4.2a4 4 0 0 1 0 5.6"/></symbol>
-    <symbol id="i-pet" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><rect x="12.5" y="10.5" width="6.5" height="4.5" rx="1.2"/><line x1="8" y1="21" x2="16" y2="21"/></symbol>
+  <!-- Icons, used with <use> -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
     <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
-    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-    <symbol id="i-toggle" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="16" cy="12" r="3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/><polyline points="8.2 11.2 10.3 13.3 14 9.4"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2h-1"/><line x1="7.5" y1="8.5" x2="13.5" y2="8.5"/><line x1="7.5" y1="12" x2="13.5" y2="12"/><line x1="7.5" y1="15.5" x2="11" y2="15.5"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><line x1="12" y1="7" x2="12" y2="12"/><line x1="9.5" y1="9.5" x2="14.5" y2="9.5"/></symbol>
-    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 11H6a2 2 0 0 1 2-2V7a4 4 0 0 0-4 4v6h6z"/><path d="M20 11h-4a2 2 0 0 1 2-2V7a4 4 0 0 0-4 4v6h6z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></symbol>
   </svg>
 
-  <!-- ── Top bar ──────────────────────────────────────────────────────── -->
-  <header class="topbar">
+  <!-- Top bar -->
+  <header class="topbar" id="topbar">
     <a href="#top" class="topbar-brand">Ashley</a>
-    <nav class="topbar-nav" aria-label="Sections">
-      <a href="#tour" data-i18n="nav_tour">Tour</a>
+    <nav class="topbar-nav" id="nav" aria-label="Sections">
+      <a href="#meet" data-i18n="nav_meet">Meet her</a>
       <a href="#features" data-i18n="nav_features">Features</a>
-      <a href="#how" data-i18n="nav_how">How it works</a>
-      <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
       <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
     </nav>
     <div class="topbar-right">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button data-lang="en" class="lang-btn" aria-label="English">EN</button>
-        <button data-lang="es" class="lang-btn" aria-label="Español">ES</button>
-        <button data-lang="fr" class="lang-btn" aria-label="Français">FR</button>
-        <button data-lang="ja" class="lang-btn" aria-label="日本語">JA</button>
-        <button data-lang="de" class="lang-btn" aria-label="Deutsch">DE</button>
-        <button data-lang="ru" class="lang-btn" aria-label="Русский">RU</button>
-        <button data-lang="ko" class="lang-btn" aria-label="한국어">KO</button>
-      </div>
+      <select class="lang-select" id="lang" aria-label="Language" autocomplete="off">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="ja">日本語</option>
+        <option value="de">Deutsch</option>
+        <option value="ru">Русский</option>
+        <option value="ko">한국어</option>
+      </select>
       <a href="https://ashley-ia.itch.io/ashley-ai" class="btn-primary btn-nav" target="_blank" rel="noopener" data-i18n="nav_buy">Buy — $19.99</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" data-i18n-label="nav_menu" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </header>
 
-  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
-  <section class="hero" id="top">
-    <div class="stars"></div>
-    <div class="hero-grid">
-      <div class="hero-content">
-        <a class="eyebrow-pill eyebrow-link" href="https://itch.io/games/top-sellers/tag-artificial-intelligence" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#i-trophy"/></svg>
-          <span data-i18n="hero_rank">#1 best-seller in AI on itch.io</span>
-        </a>
-        <h1 class="hero-title" data-i18n="hero_title">Meet Ashley</h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">Your AI companion for Windows — and she can use your PC herself.</p>
-        <p class="hero-tagline" data-i18n="hero_tagline">She remembers you, talks with her own voice, reacts in 2D/3D, and works on your computer step by step when you ask. Create your own companions too, and bring them into group chats and games.</p>
+  <main id="top">
+
+  <!-- Hero: Ashley in her room -->
+  <section class="hero">
+    <div class="hero-media motion" data-motion>
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/video/ashley-hero-m.webp" width="720" height="900">
+        <img src="assets/video/ashley-hero.webp" width="1600" height="900" fetchpriority="high" data-i18n-alt="hero_alt" alt="Ashley in her sunny room, smiling at you">
+      </picture>
+      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/ashley-hero" data-src-small="assets/video/ashley-hero-m"></video>
+      <button type="button" class="motion-btn" data-i18n-label="motion_pause" aria-label="Pause the animation"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+    </div>
+    <div class="hero-content">
+      <a class="pill pill-link" href="https://itch.io/games/top-sellers/tag-ai-companion" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-trophy"/></svg>
+        <span data-i18n="hero_rank">#1 best-seller in AI companions on itch.io</span>
+      </a>
+      <h1 class="hero-title" data-i18n="hero_title">Meet Ashley</h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">Your 3D AI companion for Windows.</p>
+      <p class="hero-tagline" data-i18n="hero_tagline">She remembers you, talks in her own voice and keeps you company on your desktop. Write stories together, or ask her to use your PC for you.</p>
+      <div class="hero-actions">
         <div class="cta-row">
-          <a href="https://ashley-ia.itch.io/ashley-ai" class="btn-primary" target="_blank" rel="noopener">
-            <span data-i18n="hero_cta">Get Ashley — $19.99</span>
-          </a>
-          <a href="https://github.com/ashleyia2c-dot/Ashley-Releases/releases/latest" class="btn-ghost" target="_blank" rel="noopener">
-            <svg class="btn-icon" aria-hidden="true"><use href="#i-download"/></svg>
-            <span data-i18n="hero_cta2">Try her free — 7 days</span>
-          </a>
+          <div class="cta">
+            <a href="https://ashley-ia.itch.io/ashley-ai" class="btn-primary" target="_blank" rel="noopener" data-i18n="hero_cta">Get Ashley — $19.99</a>
+            <p data-i18n="hero_buy_note">One-time purchase. Every Ashley update included.</p>
+          </div>
+          <div class="cta">
+            <a href="https://www.patreon.com/AshleyIA/posts/download-ashley-165304103?pr=true" class="btn-ghost" target="_blank" rel="noopener" data-i18n="hero_cta2">Spend a month with her — €6</a>
+            <p data-i18n="month_note">Renews monthly, cancel any time. Patreon shows the price in your currency.</p>
+          </div>
         </div>
-        <p class="hero-footnote" data-i18n="hero_footnote">One-time purchase · Lifetime use · 7-day free trial</p>
-        <a class="hero-steam" href="https://store.steampowered.com/app/5407890/Ashley_AI/" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#i-bookmark"/></svg>
-          <span data-i18n="hero_steam">Coming soon to Steam — add her to your wishlist</span>
-        </a>
+        <p class="hero-ai" data-i18n="ai_note">You connect the AI: a free model on your own PC, or a cloud one, which may charge for use.</p>
       </div>
-      <figure class="hero-visual">
-        <img src="assets/img/hero-roleplay.webp" width="1400" height="962" fetchpriority="high"
-             alt="Ashley on the PC in a roleplay story set in a café, and the same story on the phone">
-      </figure>
     </div>
   </section>
 
-  <!-- ── Trust strip ──────────────────────────────────────────────────── -->
-  <section class="trust-strip" aria-label="Highlights">
-    <div class="trust-item"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="strip1">Free for 7 days through Patreon</span></div>
-    <div class="trust-item"><svg aria-hidden="true"><use href="#i-tag"/></svg><span data-i18n="strip2">One-time $19.99 · yours for life</span></div>
-    <div class="trust-item"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="strip3">Your conversations stay on your PC</span></div>
-    <div class="trust-item"><svg aria-hidden="true"><use href="#i-cpu"/></svg><span data-i18n="strip4">Windows 10 &amp; 11 · 7 languages</span></div>
-  </section>
+  <!-- Four short facts -->
+  <ul class="strip">
+    <li data-i18n="strip1">Lifetime license · 3 PCs</li>
+    <li data-i18n="strip2">She only acts on your PC if you turn it on</li>
+    <li data-i18n="strip3">Chats and memories are saved on your PC</li>
+    <li data-i18n="strip4">Windows 10 &amp; 11 · 7 languages</li>
+  </ul>
 
-  <!-- ── Video demo ───────────────────────────────────────────────────── -->
-  <section class="section video-section" id="demo">
+  <!-- Trailer: YouTube is only asked when someone presses play -->
+  <section class="section" id="demo">
     <h2 class="section-title" data-i18n="video_title">See her in action</h2>
-    <p class="section-sub" data-i18n="video_sub">The official trailer — Ashley on a real desktop.</p>
-    <div class="video-wrap">
-      <iframe src="https://www.youtube-nocookie.com/embed/rSqO_BvJbAM"
-              title="Ashley — official trailer"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen></iframe>
+    <div class="trailer" id="trailer" data-video="AYNVQPATPQU">
+      <img src="assets/img/trailer-cover.webp" width="1280" height="720" loading="lazy" alt="">
+      <a class="trailer-play" href="https://www.youtube.com/watch?v=AYNVQPATPQU" target="_blank" rel="noopener" data-i18n-label="video_play" aria-label="Play the trailer"><svg aria-hidden="true"><use href="#i-play"/></svg></a>
+    </div>
+    <p class="small-note" data-i18n="video_note">It plays from YouTube.</p>
+  </section>
+
+  <!-- The whole app, with a chat you can read -->
+  <section class="section" id="app">
+    <h2 class="section-title" data-i18n="app_title">This is what talking to her is like</h2>
+    <p class="section-sub" data-i18n="app_sub">She brings up what you told her last month, teases you about it, and still sets the reminder you asked for.</p>
+    <picture><source media="(max-width: 720px)" srcset="assets/img/app-chat-m.webp" width="954" height="966"><img class="shot app-shot" src="assets/img/app-chat.webp" width="1700" height="1090" loading="lazy" data-i18n-alt="app_alt" alt="The Ashley app: Ashley in 3D on the left, and a chat where she remembers last month's guitar talk and saves a birthday reminder"></picture>
+  </section>
+
+  <!-- Memory, desktop and PC -->
+  <section class="section" id="does">
+    <div class="row memory">
+      <div class="row-text">
+        <p class="label" data-i18n="mem_eyebrow">Memory</p>
+        <h2 class="row-title" data-i18n="mem_title">She remembers what matters to you</h2>
+        <p data-i18n="mem_desc">Your name, your tastes, your plans, the dates you care about. She writes them down as you talk and brings them up later.</p>
+        <p data-i18n="mem_desc2">You can read it all, fix what's wrong and delete what you don't want. Pin something important and she keeps it at hand in every chat.</p>
+      </div>
+      <div class="row-media"><img class="shot" src="assets/img/memories.webp" width="1400" height="924" loading="lazy" alt=""></div>
+    </div>
+
+    <div class="pair">
+      <article>
+        <div class="frame r85 motion" data-motion>
+          <img src="assets/video/ashley-desktop-pet.webp" width="1280" height="800" loading="lazy" alt="">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/ashley-desktop-pet"></video>
+          <button type="button" class="motion-btn" data-i18n-label="motion_pause" aria-label="Pause the animation"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        </div>
+        <p class="label" data-i18n="tour2_eyebrow">Desktop pet</p>
+        <h2 class="row-title" data-i18n="tour2_title">She stands on your desktop</h2>
+        <p data-i18n="tour2_desc">Minimize the window and Ashley stays with you, as a small portrait or standing full body on your taskbar. Talk to her by text or voice. Clicks around her go straight through to whatever is behind.</p>
+      </article>
+      <article>
+        <div class="frame r85 motion" data-motion>
+          <img src="assets/video/ashley-pc-control.webp" width="1280" height="800" loading="lazy" alt="">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/ashley-pc-control"></video>
+          <button type="button" class="motion-btn" data-i18n-label="motion_pause" aria-label="Pause the animation"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        </div>
+        <p class="label" data-i18n="pc_eyebrow">On your PC</p>
+        <h2 class="row-title" data-i18n="pc_title">Ask, and she does it herself</h2>
+        <p data-i18n="pc_desc">"Put some music on", "turn it down a bit", "close that tab": done right away. For longer jobs she uses the mouse and keyboard step by step.</p>
+        <p class="aside" data-i18n="pc_note">Both start switched off. Step-by-step control is in beta and needs an AI model that sees images. A pink border shows she's working, and any key or mouse move stops her.</p>
+      </article>
     </div>
   </section>
 
-  <!-- ── Tour: the new features, with real screenshots ─────────────────── -->
-  <section class="section tour-section" id="tour">
-    <h2 class="section-title" data-i18n="tour_title">A closer look</h2>
-    <p class="section-sub" data-i18n="tour_sub">Straight from the app — this is what you get.</p>
+  <!-- What she is like -->
+  <section class="section" id="meet">
+    <h2 class="section-title" data-i18n="meet_title">Moods, a voice and a bit of a temper</h2>
+    <p class="section-sub" data-i18n="meet_sub">She moves on her own, reacts to what you say, and lets you know when she's had enough.</p>
+    <div class="meet-grid">
 
-    <div class="tour-row">
-      <div class="tour-text">
-        <span class="eyebrow-pill" data-i18n="tour1_eyebrow">New — Roleplay stories</span>
-        <h3 class="tour-title" data-i18n="tour1_title">Write stories together</h3>
-        <p class="tour-desc" data-i18n="tour1_desc">Pick a ready scene or write your own, choose who you are, and your companion steps into the role, with a background that follows the place and the time of day. Every story keeps its own chapters, details and pinned memories, apart from your everyday chat.</p>
-      </div>
-      <div class="tour-media tour-phones">
-        <img src="assets/img/phone-story-cafe.webp" width="540" height="1168" loading="lazy" alt="A roleplay story in a café, on the phone">
-        <img src="assets/img/phone-scenes.webp" width="540" height="1168" loading="lazy" alt="The list of ready roleplay scenes">
-      </div>
-    </div>
+      <article class="meet-card" data-switch>
+        <div class="meet-media">
+          <img class="on" src="assets/img/mood-excited.webp" width="640" height="800" loading="lazy" alt="" data-key="excited">
+          <img data-src="assets/img/mood-tsundere.webp" width="640" height="800" alt="" data-key="tsundere">
+          <img data-src="assets/img/mood-embarrassed.webp" width="640" height="800" alt="" data-key="embarrassed">
+          <img data-src="assets/img/mood-sad.webp" width="640" height="800" alt="" data-key="sad">
+          <img data-src="assets/img/mood-laughing.webp" width="640" height="800" alt="" data-key="laughing">
+          <img data-src="assets/img/mood-playful.webp" width="640" height="800" alt="" data-key="playful">
+        </div>
+        <div class="meet-text">
+          <h3 data-i18n="meet2_title">You can read her mood</h3>
+          <p data-i18n="meet2_desc">She has 14 moods, and each one changes her face and the way she stands.</p>
+          <div class="chips" role="group" data-i18n-label="meet2_title" aria-label="You can read her mood">
+            <button type="button" class="chip" data-show="excited" aria-pressed="true" data-i18n="mood_excited">Excited</button>
+            <button type="button" class="chip" data-show="tsundere" aria-pressed="false" data-i18n="mood_tsundere">Tsundere</button>
+            <button type="button" class="chip" data-show="embarrassed" aria-pressed="false" data-i18n="mood_embarrassed">Embarrassed</button>
+            <button type="button" class="chip" data-show="sad" aria-pressed="false" data-i18n="mood_sad">Sad</button>
+            <button type="button" class="chip" data-show="laughing" aria-pressed="false" data-i18n="mood_laughing">Laughing</button>
+            <button type="button" class="chip" data-show="playful" aria-pressed="false" data-i18n="mood_playful">Playful</button>
+          </div>
+        </div>
+      </article>
 
-    <div class="tour-row reverse">
-      <div class="tour-text">
-        <span class="eyebrow-pill" data-i18n="tour2_eyebrow">Desktop pet</span>
-        <h3 class="tour-title" data-i18n="tour2_title">She stays with you</h3>
-        <p class="tour-desc" data-i18n="tour2_desc">Minimize the window and your companion keeps you company while you work or play: as a portrait, or standing full body in 3D when she has her own 3D model. Talk to her by text or voice, and let her glance at your screen if you want.</p>
-      </div>
-      <figure class="tour-media tour-frame">
-        <img src="assets/img/desktop-pet.webp" width="1050" height="1050" loading="lazy" alt="Ashley's portrait pet with her chat bubble, and a companion standing full body in 3D over a city wallpaper">
-      </figure>
-    </div>
+      <article class="meet-card">
+        <div class="meet-media motion" data-motion>
+          <img src="assets/video/ashley-moves.webp" width="720" height="900" loading="lazy" alt="">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/ashley-moves"></video>
+          <button type="button" class="motion-btn" data-i18n-label="motion_pause" aria-label="Pause the animation"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        </div>
+        <div class="meet-text">
+          <h3 data-i18n="meet1_title">She's never quite still</h3>
+          <p data-i18n="meet1_desc">She breathes, blinks and changes her pose. Her hair moves with her, and her eyes follow your mouse.</p>
+        </div>
+      </article>
 
-    <div class="tour-row">
-      <div class="tour-text">
-        <span class="eyebrow-pill" data-i18n="tour3_eyebrow">New — On your phone</span>
-        <h3 class="tour-title" data-i18n="tour3_title">Your companion in your pocket</h3>
-        <p class="tour-desc" data-i18n="tour3_desc">Turn it on in Ashley, scan the QR code with your phone's camera, and keep talking from anywhere while Ashley runs on your PC: the same chat, stories and look. Nothing to install on the phone.</p>
-      </div>
-      <figure class="tour-media tour-frame">
-        <img src="assets/img/phone-trio.webp" width="1140" height="820" loading="lazy" alt="Three phone screens: the chat with Ashley, a roleplay story, and the face editor">
-      </figure>
-    </div>
+      <article class="meet-card">
+        <div class="meet-media motion" data-motion>
+          <img src="assets/video/ashley-head-pat.webp" width="720" height="720" loading="lazy" alt="">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/ashley-head-pat"></video>
+          <button type="button" class="motion-btn" data-i18n-label="motion_pause" aria-label="Pause the animation"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        </div>
+        <div class="meet-text">
+          <h3 data-i18n="meet3_title">She notices you</h3>
+          <p data-i18n="meet3_desc">Stroke her hair or touch her cheek with the mouse and she reacts. Keep poking her and she gets annoyed.</p>
+        </div>
+      </article>
 
-    <div class="tour-row stacked">
-      <div class="tour-text">
-        <span class="eyebrow-pill" data-i18n="tour4_eyebrow">Make it yours</span>
-        <h3 class="tour-title" data-i18n="tour4_title">Style your chat your way</h3>
-        <p class="tour-desc" data-i18n="tour4_desc">Pick a theme, or your own colours, font and background. Your look reaches the whole app, the desktop pet and your phone.</p>
-      </div>
-      <figure class="tour-media tour-frame">
-        <img src="assets/img/themes.webp" width="1600" height="666" loading="lazy" alt="The same chat in three themes: Noir, Sakura and Red neon">
-      </figure>
-    </div>
-  </section>
+      <article class="meet-card" data-switch>
+        <div class="meet-media">
+          <img class="on" src="assets/img/outfit-hoodie.webp" width="800" height="1000" loading="lazy" alt="" data-key="hoodie">
+          <img data-src="assets/img/outfit-dress.webp" width="800" height="1000" alt="" data-key="dress">
+          <img data-src="assets/img/outfit-classic.webp" width="800" height="1000" alt="" data-key="classic">
+        </div>
+        <div class="meet-text">
+          <h3 data-i18n="meet4_title">Three outfits</h3>
+          <p data-i18n="meet4_desc">A lilac hoodie, a wine-red dress, or a blouse and skirt. Change them whenever you like.</p>
+          <div class="chips" role="group" data-i18n-label="meet4_title" aria-label="Three outfits">
+            <button type="button" class="chip" data-show="hoodie" aria-pressed="true" data-i18n="outfit_hoodie">Hoodie</button>
+            <button type="button" class="chip" data-show="dress" aria-pressed="false" data-i18n="outfit_dress">Dress</button>
+            <button type="button" class="chip" data-show="classic" aria-pressed="false" data-i18n="outfit_classic">Her usual clothes</button>
+          </div>
+        </div>
+      </article>
 
-  <!-- ── Features ─────────────────────────────────────────────────────── -->
-  <section class="section features-section" id="features">
-    <h2 class="section-title" data-i18n="features_title">What she does</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-pet"/></svg></div>
-        <h3 class="feature-title" data-i18n="feat1_title">Desktop pet mode</h3>
-        <p class="feature-desc" data-i18n="feat1_desc">Minimize Ashley and she stays with you as a floating 2D or 3D companion. Chat from the pet window, use voice, and bring the full app back any time.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-mic"/></svg></div>
-        <h3 class="feature-title" data-i18n="feat2_title">Voice and wake word</h3>
-        <p class="feature-desc" data-i18n="feat2_desc">Say "Ashley" or tap the mic. Wake word detection and speech recognition run locally, and she can answer with Windows, Kokoro, VoiceVox, or premium TTS voices.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></div>
-        <h3 class="feature-title" data-i18n="feat3_title">Memory and relationship</h3>
-        <p class="feature-desc" data-i18n="feat3_desc">She remembers facts, preferences, goals, reminders, and your shared history. Her mood and affection react to how you treat her.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-eye"/></svg></div>
-        <h3 class="feature-title" data-i18n="feat4_title">She sees your screen</h3>
-        <p class="feature-desc" data-i18n="feat4_desc">Enable vision and Ashley can understand screenshots, images, or your current screen. Vision is separate from PC control, so you decide exactly what she can access.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-zap"/></svg></div>
-        <h3 class="feature-title" data-i18n="feat5_title">She acts on your PC</h3>
-        <p class="feature-desc" data-i18n="feat5_desc">One-line jobs, done instantly: open an app, put music on, change the volume, close a tab, type text, take a screenshot, set a reminder. Actions are opt-in and off by default.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-pointer"/></svg></div>
-        <h3 class="feature-title" data-i18n="feat7_title">She uses your PC herself</h3>
-        <p class="feature-desc" data-i18n="feat7_desc">Ask for something and Ashley looks at the screen, clicks, types and works step by step until it is done — she can even draw in Paint. A pink border shows when she is in control, and any key or mouse move stops her at once.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-users"/></svg></div>
-        <h3 class="feature-title" data-i18n="feat8_title">Companions you create</h3>
-        <p class="feature-desc" data-i18n="feat8_desc">Build your own companion — name, personality, story, 2D art or 3D VRM avatar, voice and AI model — or import a SillyTavern character card. Put several in a group chat and play the built-in games together.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-sliders"/></svg></div>
-        <h3 class="feature-title" data-i18n="feat6_title">Choose your AI</h3>
-        <p class="feature-desc" data-i18n="feat6_desc">Use xAI Grok, OpenRouter models (GPT, Claude, Gemini, DeepSeek…), or run her free and local with Ollama, LM Studio or KoboldCPP. The Test Model button tells you what your model really supports.</p>
-      </div>
     </div>
   </section>
 
-  <!-- ── How it works ─────────────────────────────────────────────────── -->
-  <section class="section how-section" id="how">
+  <!-- Her room (the same room script the app uses) and the themes, in one place -->
+  <section class="section" id="room">
+    <h2 class="section-title" data-i18n="tour4_title">Her room, your colors</h2>
+    <p class="section-sub" data-i18n="tour4_desc">Sunlight and petals by day, the moon and small lights by night, with soft music if you want it. Eight themes change the whole app, or you can choose your own colors, font and background.</p>
+    <div class="looks" id="looks">
+      <div class="room" id="live-room" data-scene="day">
+        <div class="room-back">
+          <img class="room-still day" src="assets/room/dia_s.webp" width="1672" height="941" loading="lazy" alt="">
+          <img class="room-still night" data-src="assets/room/noche_s.webp" width="1672" height="941" alt="">
+          <div class="room-live" aria-hidden="true"></div>
+        </div>
+        <img class="room-ashley day" src="assets/img/ashley-day.webp" width="760" height="900" loading="lazy" alt="Ashley">
+        <img class="room-ashley night" data-src="assets/img/ashley-night.webp" width="760" height="900" alt="">
+        <img class="room-app" data-src="assets/img/app-morning.webp" width="1600" height="1000" alt="" data-key="morning">
+        <img class="room-app" data-src="assets/img/app-sakura.webp" width="1600" height="1000" alt="" data-key="sakura">
+        <img class="room-app" data-src="assets/img/app-midnight.webp" width="1600" height="1000" alt="" data-key="midnight">
+        <img class="room-app" data-src="assets/img/app-noir.webp" width="1600" height="1000" alt="" data-key="noir">
+        <img class="room-app" data-src="assets/img/app-light.webp" width="1600" height="1000" alt="" data-key="light">
+        <img class="room-app" data-src="assets/img/app-neon.webp" width="1600" height="1000" alt="" data-key="neon">
+        <img class="room-app" data-src="assets/img/app-red-neon.webp" width="1600" height="1000" alt="" data-key="red_neon">
+        <img class="room-app" data-src="assets/img/app-halloween.webp" width="1600" height="1000" alt="" data-key="halloween">
+        <button type="button" class="motion-btn" id="room-pause" hidden data-i18n-label="motion_pause" aria-label="Pause the animation"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+      </div>
+      <div class="look-list" role="group" data-i18n-label="tour4_title" aria-label="Her room, your colors">
+        <p data-i18n="look_room">Her room</p>
+        <button type="button" class="theme" data-scene="day" aria-pressed="true"><svg aria-hidden="true"><use href="#i-sun"/></svg><span data-i18n="room_day">Day</span></button>
+        <button type="button" class="theme" data-scene="night" aria-pressed="false"><svg aria-hidden="true"><use href="#i-moon"/></svg><span data-i18n="room_night">Night</span></button>
+        <p data-i18n="look_app">The whole app</p>
+        <button type="button" class="theme" data-show="morning" aria-pressed="false"><i style="--a:#fbeae4;--b:#c20d32"></i><span data-i18n="theme_morning">Morning</span></button>
+        <button type="button" class="theme" data-show="sakura" aria-pressed="false"><i style="--a:#1e0b19;--b:#ff9ad5"></i><span data-i18n="theme_sakura">Sakura</span></button>
+        <button type="button" class="theme" data-show="midnight" aria-pressed="false"><i style="--a:#0b1022;--b:#7aa2ff"></i><span data-i18n="theme_midnight">Midnight</span></button>
+        <button type="button" class="theme" data-show="noir" aria-pressed="false"><i style="--a:#1a0a10;--b:#d4a373"></i><span data-i18n="theme_noir">Noir</span></button>
+        <button type="button" class="theme" data-show="light" aria-pressed="false"><i style="--a:#f6efe9;--b:#8f5f38"></i><span data-i18n="theme_light">Light</span></button>
+        <button type="button" class="theme" data-show="neon" aria-pressed="false"><i style="--a:#07061a;--b:#00e5ff"></i><span data-i18n="theme_neon">Neon</span></button>
+        <button type="button" class="theme" data-show="red_neon" aria-pressed="false"><i style="--a:#050505;--b:#ff1f3d"></i><span data-i18n="theme_red_neon">Red neon</span></button>
+        <button type="button" class="theme" data-show="halloween" aria-pressed="false"><i style="--a:#120a18;--b:#ff8a1f"></i><span data-i18n="theme_halloween">Halloween 🎃</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section class="section" id="stories">
+    <div class="row flip">
+      <div class="row-text">
+        <p class="label" data-i18n="tour1_eyebrow">Roleplay stories</p>
+        <h2 class="row-title" data-i18n="tour1_title">Write stories together</h2>
+        <p data-i18n="tour1_desc">Start from a ready-made scene or write your own, and choose who you are. The background follows the place and the time of day.</p>
+        <p data-i18n="tour1_desc2">Long stories are summed up in chapters, so she can go back to a name or a promise from the beginning. You direct: leave a note, ask for another version, or go back to an earlier moment.</p>
+      </div>
+      <div class="row-media"><img class="shot" src="assets/img/story-pc.webp" width="1400" height="900" loading="lazy" alt=""></div>
+    </div>
+  </section>
+
+  <!-- More to do -->
+  <section class="section" id="features">
+    <h2 class="section-title" data-i18n="features_title">There's more to do together</h2>
+    <div class="more-grid">
+      <article class="more-card big own">
+        <img src="assets/img/companion.webp" width="1300" height="819" loading="lazy" alt="">
+        <div>
+          <h3 data-i18n="feat8_title">Companions you create</h3>
+          <p data-i18n="feat8_desc">Make up to three of your own, each with a name, a personality, a voice and a memory.</p>
+          <p data-i18n="feat8_desc2">Bring their character cards from SillyTavern, and give them a 3D body (VRM) or a picture for each mood.</p>
+        </div>
+      </article>
+      <article class="more-card big tall phones">
+        <img src="assets/img/phones.webp" width="1140" height="820" loading="lazy" alt="">
+        <div>
+          <h3 data-i18n="tour3_title">Your companion in your pocket</h3>
+          <p data-i18n="tour3_desc">Scan a QR code and keep talking from anywhere: the same chat, the same stories. Your PC has to be on, with Ashley open.</p>
+        </div>
+      </article>
+      <article class="more-card big tall">
+        <img src="assets/img/group-chat.webp" width="1200" height="800" loading="lazy" alt="">
+        <div>
+          <h3 data-i18n="feat1_title">Games and group chats</h3>
+          <p data-i18n="feat1_desc">Put up to four companions in one chat, Ashley included. Or play: she bets on your answers, or guesses what you're thinking.</p>
+        </div>
+      </article>
+      <div class="more-small">
+        <article class="more-card"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><h3 data-i18n="feat2_title">Voice and wake word</h3><p data-i18n="feat2_desc">Say "Ashley" or tap the mic. Your voice becomes text on your own PC, and she answers with hers. Kokoro, a natural voice, installs with one click.</p></article>
+        <article class="more-card"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><h3 data-i18n="feat4_title">She sees your screen</h3><p data-i18n="feat4_desc">With the eye button on, she can look at your screen and talk about it. It starts off, and it needs an AI model that sees images.</p></article>
+        <article class="more-card"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><h3 data-i18n="feat5_title">Is it true?</h3><p data-i18n="feat5_desc">Hold a key, mark a post with the mouse, and she checks it on the web and shows her sources.</p></article>
+        <article class="more-card"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><h3 data-i18n="feat6_title">News she finds for you</h3><p data-i18n="feat6_desc">If you let her, she looks for songs, trailers and games you might like, and leaves them in News.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Your AI, your PC -->
+  <section class="section" id="why">
+    <h2 class="section-title" data-i18n="why_title">Your AI, your PC</h2>
+    <dl class="facts">
+      <div><dt data-i18n="why1_title">Pick the AI that thinks for her</dt><dd data-i18n="why1_desc">Connect OpenRouter (GPT, Claude, Gemini and more), xAI Grok or Player2. Or run a free model on your own PC with Ollama, LM Studio or KoboldCPP.</dd></div>
+      <div><dt data-i18n="why2_title">What it costs</dt><dd data-i18n="why2_desc">Ashley is $19.99 once. A cloud AI is paid to that company as you use it, usually a few cents a day. A model on your own PC costs nothing extra.</dd></div>
+      <div><dt data-i18n="why3_title">What stays with you</dt><dd data-i18n="why3_desc">Chats, memories and diary are saved on your PC, never on our servers. With a cloud AI, your messages go to the company you picked.</dd></div>
+      <div><dt data-i18n="why4_title">You stay in control</dt><dd data-i18n="why4_desc">Seeing your screen, quick actions and step-by-step control each have their own switch. All three start off.</dd></div>
+    </dl>
+  </section>
+
+  <!-- Three steps -->
+  <section class="section" id="how">
     <h2 class="section-title" data-i18n="how_title">How it works</h2>
-    <p class="section-sub" data-i18n="how_sub">From download to yours-forever, in three steps.</p>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">01</div>
-        <h3 class="step-title" data-i18n="step1_title">Download and meet her</h3>
-        <p class="step-desc" data-i18n="step1_desc">Download the app and start your free week through Patreon: the complete app — memory, voice, pet mode, PC control — free for 7 days, cancel any time.</p>
+    <ol class="steps">
+      <li><h3 data-i18n="step1_title">Download and meet her</h3><p data-i18n="step1_desc">Buy her on itch.io, or start with a month on Patreon. It's the same app, and nothing is locked.</p></li>
+      <li><h3 data-i18n="step2_title">Plug in your AI</h3><p data-i18n="step2_desc">Paste your xAI or OpenRouter key, connect the Player2 app, or use a model on your own PC. She walks you through it the first time.</p></li>
+      <li><h3 data-i18n="step3_title">Keep her</h3><p data-i18n="step3_desc">The license is $19.99, once, and your key is waiting on your itch.io download page. On Patreon it's €6 a month until you cancel.</p></li>
+    </ol>
+  </section>
+
+  <!-- Price -->
+  <section class="section" id="pricing">
+    <h2 class="section-title" data-i18n="pricing_title">Get Ashley</h2>
+    <div class="price-card">
+      <div class="price-main">
+        <img src="assets/img/avatar.webp" width="168" height="168" loading="lazy" alt="" class="price-avatar">
+        <h3 class="price-name" data-i18n="pricing_product">Ashley — AI Desktop Companion</h3>
+        <p class="price-amount" data-i18n="price_amount">$19.99</p>
+        <p class="price-note" data-i18n="pricing_note">One-time purchase · Every Ashley update included · 3 PCs</p>
+        <a href="https://ashley-ia.itch.io/ashley-ai" class="btn-primary btn-full" target="_blank" rel="noopener" data-i18n="pricing_cta">Buy Ashley — $19.99</a>
+        <p class="price-secure"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="pricing_secure">Sold on itch.io · your key is on your download page</span></p>
+        <p class="price-ai" data-i18n="ai_note">You connect the AI: a free model on your own PC, or a cloud one, which may charge for use.</p>
+        <p class="price-lead" data-i18n="month_lead">Not ready for forever?</p>
+        <a href="https://www.patreon.com/AshleyIA/posts/download-ashley-165304103?pr=true" class="price-month" target="_blank" rel="noopener" data-i18n="month_cta">Spend a month with her for €6.</a>
+        <p class="price-small" data-i18n="month_note">Renews monthly, cancel any time. Patreon shows the price in your currency.</p>
       </div>
-      <div class="step-card">
-        <div class="step-num">02</div>
-        <h3 class="step-title" data-i18n="step2_title">Plug in your AI</h3>
-        <p class="step-desc" data-i18n="step2_desc">Paste your own xAI or OpenRouter key (typically a few cents a day), or run her completely free and offline with local Ollama.</p>
+      <ul class="price-features">
+        <li data-i18n="price_feat1">Ashley in 3D or 2D, with three outfits</li>
+        <li data-i18n="price_feat2">Desktop pet, small or full body</li>
+        <li data-i18n="price_feat3">Voice both ways, and she wakes up when you say her name</li>
+        <li data-i18n="price_feat4">Long-term memory, reminders and diary</li>
+        <li data-i18n="price_feat5">Quick actions and step-by-step PC control (beta)</li>
+        <li data-i18n="price_feat6">Roleplay stories, games and group chats</li>
+        <li data-i18n="price_feat7">Three companions of your own</li>
+        <li data-i18n="price_feat8">Ashley on your phone, eight themes, seven languages</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="section" id="faq">
+    <h2 class="section-title" data-i18n="faq_title">Frequently asked</h2>
+    <div class="faq">
+      <div>
+        <details><summary data-i18n="faq1_q">What exactly is Ashley?</summary><p data-i18n="faq1_a">A Windows app with an AI companion inside. You chat with Ashley by text or voice, she remembers you, she has moods, and she can stay on your desktop while you do other things. If you let her, she can also use your PC.</p></details>
+        <details><summary data-i18n="faq8_q">What do I need to run her?</summary><p data-i18n="faq8_a">A 64-bit PC with Windows 10 or 11 and about 1.5 GB of disk space. Ashley in 3D uses your graphics card. On a slower PC she draws herself lighter, and you can always switch to 2D. You also need an AI: your own xAI or OpenRouter key, the Player2 app, or a model on your own PC.</p></details>
+        <details><summary data-i18n="faq9_q">How does a month on Patreon work?</summary><p data-i18n="faq9_a">You get the whole app for €6 a month. Download Ashley and join the Ashley Companion Access tier on Patreon. Then press "Connect my Patreon account" on her welcome screen and sign in with that same account. It renews every month until you cancel, which you can do any time on Patreon. If you cancel, your chats and memories stay on your PC. Patreon shows the price in your currency.</p></details>
+        <details><summary data-i18n="faq2_q">Which AI model does she use?</summary><p data-i18n="faq2_a">You choose. She works with xAI Grok, OpenRouter, the Player2 app, and models on your own PC through Ollama, LM Studio or KoboldCPP. How well she writes, how fast she answers, and whether she can see images or search the web depend on the model you pick.</p></details>
+        <details><summary data-i18n="faq11_q">Can she really use my computer?</summary><p data-i18n="faq11_a">Yes, if you turn on PC control. It's in beta. She looks at the screen, clicks and types step by step, and checks her own work: opening apps, filling things in, even drawing in Paint. You see a pink border while she works, and any key or mouse move stops her. She's built to leave terminals and password fields alone, and to ask before paying, sending or deleting anything. It works best with a strong AI model that can see images, and it can still make mistakes.</p></details>
+        <details><summary data-i18n="faq7_q">Is my data private?</summary><p data-i18n="faq7_a">Your chats, memories and diary are saved on your PC, never on our servers. With a cloud AI, your messages go to the company you picked, under its own privacy policy. With a model on your own PC they stay there, unless she looks something up on the web. The app sends us a few anonymous signals, like whether the setup worked, and never your chats, keys or files. The privacy policy explains all of it, including how the phone connects.</p></details>
       </div>
-      <div class="step-card">
-        <div class="step-num">03</div>
-        <h3 class="step-title" data-i18n="step3_title">Unlock her forever</h3>
-        <p class="step-desc" data-i18n="step3_desc">If she clicks with you, keep her for $2.99 a month, or buy the permanent license once for $19.99. Your key arrives by email in minutes — Ashley, and everything she remembers, is yours for good.</p>
+      <div>
+        <details><summary data-i18n="faq3_q">Does she really wake up by voice?</summary><p data-i18n="faq3_a">Yes, once you turn it on in Settings. It runs on your own PC, so nothing you say is sent anywhere while she waits for her name. It works in the main window and in the desktop pet.</p></details>
+        <details><summary data-i18n="faq12_q">I already have Ashley. Do I get the new one?</summary><p data-i18n="faq12_a">Yes. Updates are included. Ashley updates herself, and your chats, memories and companions stay as they were. You can go back to the 2D look or to a dark theme whenever you like.</p></details>
+        <details><summary data-i18n="faq5_q">Can I use her on multiple PCs?</summary><p data-i18n="faq5_a">Yes. Your license covers up to 3 PCs that you personally use — for example a desktop, a laptop and a spare for reinstalls. Just enter the same key on each one.</p></details>
+        <details><summary data-i18n="faq4_q">Which operating systems are supported?</summary><p data-i18n="faq4_a">Windows 10 and 11, 64-bit. There's no Mac or Linux version.</p></details>
+        <details><summary data-i18n="faq10_q">Windows warns about an "unknown publisher" — is that normal?</summary><p data-i18n="faq10_a">Yes. The installer isn't code-signed, so Windows SmartScreen may show a warning the first time. Click "More info", then "Run anyway". Download Ashley only from itch.io, our Patreon or our GitHub releases page.</p></details>
+        <details><summary data-i18n="faq6_q">Refund policy?</summary><p data-i18n="faq6_a">If you're not sure yet, start with a month on Patreon. A license key can't be returned once it has been delivered, so license sales are final, except where the law says otherwise. If something doesn't work on your PC, write to us. A real person answers, and we'll sort it out with you.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- ── Why Ashley ───────────────────────────────────────────────────── -->
-  <section class="section why-section" id="why">
-    <h2 class="section-title" data-i18n="why_title">Why Ashley</h2>
-    <div class="why-grid">
-      <div class="why-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-tag"/></svg></div>
-        <h3 class="why-sub-title" data-i18n="why1_title">One-time purchase</h3>
-        <p class="why-desc" data-i18n="why1_desc">$19.99 once and she is yours for life — no renewals, no monthly bill. Prefer to start small? $2.99 a month on Patreon.</p>
-      </div>
-      <div class="why-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-cpu"/></svg></div>
-        <h3 class="why-sub-title" data-i18n="why2_title">Cloud or 100% local</h3>
-        <p class="why-desc" data-i18n="why2_desc">Bring your own xAI or OpenRouter key, or run local models free with Ollama, LM Studio or KoboldCPP. Cloud costs depend on the model you choose.</p>
-      </div>
-      <div class="why-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
-        <h3 class="why-sub-title" data-i18n="why3_title">Privacy by default</h3>
-        <p class="why-desc" data-i18n="why3_desc">Your conversations, memories and diary live in files on your own PC — we have no servers and physically can't read them. Your AI key is stored encrypted with Windows DPAPI.</p>
-      </div>
-      <div class="why-card">
-        <div class="feature-icon"><svg aria-hidden="true"><use href="#i-toggle"/></svg></div>
-        <h3 class="why-sub-title" data-i18n="why4_title">You stay in control</h3>
-        <p class="why-desc" data-i18n="why4_desc">Screen vision and PC actions are separate opt-in toggles, off by default. Built-in safety guards check every system action before it runs.</p>
+  <!-- Your own 3D character: same words as the window in the app (own3d_* in i18n.py) -->
+  <section class="section" id="own-model">
+    <div class="own-model">
+      <figure>
+        <img src="assets/img/own-model.webp" width="1600" height="855" loading="lazy" alt="">
+        <figcaption><span data-i18n="own3d_step1">Mesh</span><span data-i18n="own3d_step2">Rig</span><span data-i18n="own3d_step3">Finished</span></figcaption>
+      </figure>
+      <div>
+        <h2 data-i18n="own3d_title">Want your own 3D model like Ashley's?</h2>
+        <p data-i18n="own3d_intro">We made Ashley ourselves, and we can make your character too. Tell us your idea and we'll agree on the details by email.</p>
+        <ul>
+          <li data-i18n="own3d_model">A 3D model of your character</li>
+          <li data-i18n="own3d_rig">Fully rigged, with animations</li>
+          <li data-i18n="own3d_ready">Ready to use in the app</li>
+        </ul>
+        <p class="own-price" data-i18n="own3d_price">300 US dollars</p>
+        <p class="own-go"><a class="btn-ghost own-write" href="mailto:ashleyia2c@gmail.com?subject=My%20own%203D%20model%20for%20Ashley" data-i18n="own3d_write">Write to us</a> <a href="mailto:ashleyia2c@gmail.com?subject=My%20own%203D%20model%20for%20Ashley">ashleyia2c@gmail.com</a></p>
       </div>
     </div>
   </section>
 
-  <!-- ── Reviews: itch.io ranks + real community posts ───────────────── -->
-  <section class="section reviews-section" id="reviews">
+  <!-- Reviews: itch.io ranks + real community posts -->
+  <section class="section" id="reviews">
     <h2 class="section-title" data-i18n="reviews_title">Players like her</h2>
     <p class="section-sub" data-i18n="reviews_sub">Best-seller lists and real posts from Ashley's community on itch.io.</p>
-    <div class="rank-row">
-      <a class="rank-card" href="https://itch.io/games/top-sellers/tag-artificial-intelligence" target="_blank" rel="noopener">
-        <span class="rank-num">#1</span>
-        <span class="rank-label" data-i18n="rank1">best-seller in Artificial Intelligence</span>
-      </a>
-      <a class="rank-card" href="https://itch.io/games/top-sellers/tag-desktop-pet" target="_blank" rel="noopener">
-        <span class="rank-num">#3</span>
-        <span class="rank-label" data-i18n="rank2">best-seller in Desktop Pet</span>
-      </a>
-      <a class="rank-card" href="https://itch.io/games/top-sellers/genre-rpg" target="_blank" rel="noopener">
-        <span class="rank-num">#12</span>
-        <span class="rank-label" data-i18n="rank3">best-seller in all Role Playing games</span>
-      </a>
-    </div>
-    <p class="rank-note" data-i18n="rank_note">itch.io best-seller lists, December 2026 — click one to check it yourself.</p>
-    <div class="reviews-grid">
-      <figure class="review-card">
-        <svg class="review-mark" aria-hidden="true"><use href="#i-quote"/></svg>
-        <blockquote lang="en">Now it feels like a completely different app in a good way!</blockquote>
-        <figcaption><a href="https://itch.io/t/7499803/ashley-has-gotten-super-cool-" target="_blank" rel="noopener">RainingStorm31</a> <span data-i18n="review_on_itch">on itch.io</span></figcaption>
+    <div class="quotes">
+      <figure>
+        <blockquote lang="en">I really like how she remembers what I like and plays the playlists I always use while gaming.</blockquote>
+        <figcaption><a href="https://itch.io/t/6513472/i-like-ashley-" target="_blank" rel="noopener">RainingStorm31</a> <span data-i18n="review_on_itch">on itch.io</span></figcaption>
       </figure>
-      <figure class="review-card">
-        <svg class="review-mark" aria-hidden="true"><use href="#i-quote"/></svg>
+      <figure>
         <blockquote lang="en">The group chats in Ashley are amazing.</blockquote>
         <figcaption><a href="https://itch.io/t/6958985/ashley-group-chats-gooood-" target="_blank" rel="noopener">LiliArt12</a> <span data-i18n="review_on_itch">on itch.io</span></figcaption>
       </figure>
-      <figure class="review-card">
-        <svg class="review-mark" aria-hidden="true"><use href="#i-quote"/></svg>
+      <figure>
         <blockquote lang="en">Ashley works great with a local model.</blockquote>
         <figcaption><a href="https://itch.io/t/6505240/ashley-" target="_blank" rel="noopener">Heaven1969</a> <span data-i18n="review_on_itch">on itch.io</span></figcaption>
       </figure>
     </div>
-    <p class="reviews-more"><a href="https://ashley-ia.itch.io/ashley-ai/community" target="_blank" rel="noopener" data-i18n="reviews_more">Read every post in Ashley's community on itch.io</a></p>
-  </section>
-
-  <!-- ── Steam wishlist ───────────────────────────────────────────────── -->
-  <section class="section steam-section" id="steam">
-    <div class="steam-card">
-      <div class="steam-text">
-        <span class="eyebrow-pill" data-i18n="steam_eyebrow">Coming soon</span>
-        <h2 class="steam-title" data-i18n="steam_title">Ashley is coming to Steam</h2>
-        <p class="steam-desc" data-i18n="steam_desc">Add her to your Steam wishlist and Steam will let you know the day she launches there. Want her today? She's already on itch.io.</p>
-      </div>
-      <a class="btn-primary steam-btn" href="https://store.steampowered.com/app/5407890/Ashley_AI/" target="_blank" rel="noopener">
-        <svg class="btn-icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
-        <span data-i18n="steam_cta">Wishlist on Steam</span>
-      </a>
+    <div class="ranks">
+      <a href="https://itch.io/games/top-sellers/tag-ai-companion" target="_blank" rel="noopener"><b>#1</b><span data-i18n="rank3">best-seller in AI Companion</span></a>
+      <a href="https://itch.io/games/top-sellers/tag-artificial-intelligence" target="_blank" rel="noopener"><b>#2</b><span data-i18n="rank1">best-seller in Artificial Intelligence</span></a>
+      <a href="https://itch.io/games/top-sellers/tag-desktop-pet" target="_blank" rel="noopener"><b>#2</b><span data-i18n="rank2">best-seller in Desktop Pet</span></a>
     </div>
+    <p class="small-note"><span data-i18n="rank_note">itch.io best-seller lists on December 31, 2026. They move every day: click one to check it yourself.</span><br><a href="https://ashley-ia.itch.io/ashley-ai/community" target="_blank" rel="noopener" data-i18n="reviews_more">Read every post in Ashley's community on itch.io</a></p>
   </section>
 
-  <!-- ── Pricing ──────────────────────────────────────────────────────── -->
-  <section class="section pricing-section" id="pricing">
-    <h2 class="section-title" data-i18n="pricing_title">Get Ashley</h2>
-    <div class="price-card">
-      <div class="price-header">
-        <img src="assets/ashley-soft.jpg" alt="" class="price-avatar">
-        <div>
-          <h3 class="price-name" data-i18n="pricing_product">Ashley — AI Desktop Companion</h3>
-          <p class="price-amount" data-i18n="price_amount">$19.99</p>
-          <p class="price-note" data-i18n="pricing_note">One-time · Lifetime · 3 PCs · 7-day free trial</p>
+  </main>
+
+  <!-- The page starts by day and ends by night, like her room -->
+  <div class="night">
+    <section class="section last" id="ready">
+      <h2 class="section-title" data-i18n="ready_title">Ready to meet Ashley?</h2>
+      <p class="section-sub" data-i18n="ready_sub">$19.99 once. Yours for life, on up to 3 PCs.</p>
+      <div class="cta-row center-row">
+        <div class="cta">
+          <a href="https://ashley-ia.itch.io/ashley-ai" class="btn-primary" target="_blank" rel="noopener" data-i18n="hero_cta">Get Ashley — $19.99</a>
+          <p data-i18n="hero_buy_note">One-time purchase. Every Ashley update included.</p>
         </div>
-      </div>
-      <ul class="price-features">
-        <li data-i18n="price_feat1">2D/3D desktop pet mode with chat, voice, and wake word</li>
-        <li data-i18n="price_feat2">Long-term memory, diary, reminders, goals, and important notes</li>
-        <li data-i18n="price_feat3">Voice in (local Whisper) &amp; out (Windows / Kokoro / VoiceVox / ElevenLabs)</li>
-        <li data-i18n="price_feat4">Screen and image vision when you allow it</li>
-        <li data-i18n="price_feat5">Optional PC actions: apps, tabs, volume, hotkeys, typing, media, search</li>
-        <li data-i18n="price_feat6">xAI Grok, OpenRouter, or local models with Ollama, LM Studio and KoboldCPP</li>
-        <li data-i18n="price_feat9">PC control: she uses apps, websites and menus herself, step by step</li>
-        <li data-i18n="price_feat10">Create your own companions, import character cards, group chats and games</li>
-        <li data-i18n="price_feat11">Roleplay stories, Ashley on your phone, and chat themes</li>
-        <li data-i18n="price_feat7">Affection, moods, 2D portraits, and 3D facial expressions</li>
-        <li data-i18n="price_feat8">7 UI languages: English, Spanish, French, Japanese, German, Russian, Korean</li>
-      </ul>
-      <a href="https://ashley-ia.itch.io/ashley-ai" class="btn-primary btn-full" target="_blank" rel="noopener">
-        <span data-i18n="pricing_cta">Buy Ashley — $19.99</span>
-      </a>
-      <a href="https://github.com/ashleyia2c-dot/Ashley-Releases/releases/latest" class="price-trial-link" target="_blank" rel="noopener" data-i18n="pricing_cta2">Not sure yet? Try her free for 7 days first</a>
-      <p class="price-secure"><svg class="secure-icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="pricing_secure">Sold on itch.io · your license key comes with your purchase</span></p>
-    </div>
-  </section>
+        <div class="cta">
+          <a href="https://www.patreon.com/AshleyIA/posts/download-ashley-165304103?pr=true" class="btn-ghost" target="_blank" rel="noopener" data-i18n="hero_cta2">Spend a month with her — €6</a>
+          <p data-i18n="month_note">Renews monthly, cancel any time. Patreon shows the price in your currency.</p>
+        </div>
+        </div>
+      <p class="small-note steam-note"><svg aria-hidden="true"><use href="#i-bookmark"/></svg><a href="https://store.steampowered.com/app/5407890/Ashley_AI/" target="_blank" rel="noopener" data-i18n="hero_steam">Coming soon to Steam — add her to your wishlist</a></p>
+    </section>
 
-  <!-- ── FAQ ──────────────────────────────────────────────────────────── -->
-  <section class="section faq-section" id="faq">
-    <h2 class="section-title" data-i18n="faq_title">Frequently asked</h2>
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary data-i18n="faq1_q">What exactly is Ashley?</summary>
-        <p data-i18n="faq1_a">A Windows desktop app with a character-driven AI companion inside. Ashley chats naturally, remembers you, reacts with moods and affection, appears as a 2D/3D desktop pet, can use your PC step by step, and you can create more companions beside her.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq8_q">What do I need to run her?</summary>
-        <p data-i18n="faq8_a">A Windows 10 or 11 PC (64-bit) and about 1.5 GB of disk space. For the AI itself: your own xAI or OpenRouter API key (pay-per-use, typically a few cents a day), or a local model with Ollama, LM Studio or KoboldCPP, which is completely free. Ashley walks you through this on first launch.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq9_q">How does the free trial work?</summary>
-        <p data-i18n="faq9_a">It's the full app — nothing locked, nothing removed — free for 7 days through Patreon. Download Ashley, and on her access screen press “Start a 7-day trial”: that opens Patreon, the first week is free, and you can cancel any time. After the week it's $2.99 a month, or you can activate a permanent $19.99 license instead. Patreon asks for a payment method to start; your conversations and memories stay on your own PC either way.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq2_q">Which AI model does she use?</summary>
-        <p data-i18n="faq2_a">Your choice. Ashley supports xAI Grok, OpenRouter, and local models through Ollama, LM Studio or KoboldCPP. You bring your own key for cloud providers, or run a local model for free. Vision, web search, speed and language quality depend on the model you select.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq3_q">Does she really wake up by voice?</summary>
-        <p data-i18n="faq3_a">Yes. Wake word detection runs locally on your PC using openWakeWord — no cloud microphone stream. Say "Ashley" or click the mic in the main app or pet mode. You can disable it any time.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq11_q">Can she really use my computer?</summary>
-        <p data-i18n="faq11_a">Yes, when you turn PC control on. Ashley looks at the screen, then clicks and types step by step, checking her own work — opening apps, filling things in, writing a document, even drawing in Paint. You see a pink border while she works, any key or mouse move stops her instantly, and she stays away from terminals, system tools and password fields. It is off by default and works best with a capable AI model that can see images.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq4_q">Which operating systems are supported?</summary>
-        <p data-i18n="faq4_a">Windows 10 and 11 are fully supported. macOS and Linux builds are planned for after launch — if that's critical for you, drop us an email before buying.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq5_q">Can I use her on multiple PCs?</summary>
-        <p data-i18n="faq5_a">Yes. Your license allows activation on up to 3 devices (desktop + laptop + 1 spare for reinstalls). Deactivate a slot from one PC to free it for another any time.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq10_q">Windows warns about an "unknown publisher" — is that normal?</summary>
-        <p data-i18n="faq10_a">Yes. Ashley is a new indie app and the installer isn't code-signed yet, so Windows SmartScreen may warn on first run. Click "More info", then "Run anyway". Every installer is published openly on our GitHub releases page, and code signing is on the roadmap.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq6_q">Refund policy?</summary>
-        <p data-i18n="faq6_a">Ashley comes with a free 7-day trial of the complete app, so you can be sure she clicks with you before paying anything. Because a license key can't be returned once it has been delivered, all sales are final. If something doesn't work on your machine, email us — we answer personally and we'll sort it out with you.</p>
-      </details>
-      <details class="faq-item">
-        <summary data-i18n="faq7_q">Is my data private?</summary>
-        <p data-i18n="faq7_a">Yes. Chat history, memories, diary and preferences live in local files on your PC — we don't have any servers and literally cannot see your data. If you use a cloud provider (xAI/OpenRouter), your messages go directly to them under their privacy policy. If you use Ollama, NOTHING leaves your PC — Ashley is fully offline.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- ── Footer ───────────────────────────────────────────────────────── -->
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-brand">
-        <strong>Ashley</strong>
-        <span data-i18n="footer_tagline">Your AI desktop companion</span>
-      </div>
-      <div class="footer-links">
+    <footer class="footer">
+      <div class="footer-brand"><strong>Ashley</strong><span data-i18n="footer_tagline">Your AI desktop companion</span></div>
+      <nav class="footer-links" aria-label="Footer">
         <a href="mailto:ashleyia2c@gmail.com" data-i18n="footer_contact">Contact</a>
-        <a href="https://github.com/ashleyia2c-dot/Ashley-Releases/releases/latest" target="_blank" rel="noopener" data-i18n="footer_download">Download free trial</a>
+        <a href="https://github.com/ashleyia2c-dot/Ashley-Releases/releases/latest" target="_blank" rel="noopener" data-i18n="footer_download">Download Ashley</a>
         <a href="privacy.html" data-i18n="footer_privacy">Privacy</a>
         <a href="terms.html" data-i18n="footer_terms">Terms</a>
         <a href="https://ashley-ia.itch.io/ashley-ai" target="_blank" rel="noopener" data-i18n="footer_buy">Buy</a>
         <a href="https://ashley-ia.itch.io/ashley-ai/community" target="_blank" rel="noopener" data-i18n="footer_community">Community</a>
         <a href="https://store.steampowered.com/app/5407890/Ashley_AI/" target="_blank" rel="noopener" data-i18n="footer_steam">Steam wishlist</a>
-      </div>
-      <p class="footer-copy" data-i18n="footer_copy">© 2026 Ashley IA · Made with care by an indie dev</p>
-    </div>
-  </footer>
+      </nav>
+      <p class="footer-copy" data-i18n="footer_copy">© 2027 Ashley IA · Made with care by an indie dev</p>
+    </footer>
+  </div>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

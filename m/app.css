@@ -1,16 +1,16 @@
 /* Ashley on the phone. The look comes from the PC's Ajustes → Apariencia
    del chat (app.js sets the variables: colours, bubble shape, the text
-   style); these are the original look. Motion follows the PC: messages slide
+   style); these are the default look, Morning. Motion follows the PC: messages slide
    in, a reply hops once when it lands and comes out word by word, sheets
    rise. */
 :root {
-  --accent: #d4a373;
-  --surface: #1a0a10;
-  --ai: #321a26;
-  --user: #523726;
-  --text: #f5ebd5;
-  --ai-bg: linear-gradient(135deg, rgba(50,26,38,.92) 0%, rgba(40,21,30,.92) 100%);
-  --user-bg: linear-gradient(135deg, rgba(82,55,38,.92) 0%, rgba(66,44,30,.92) 100%);
+  --accent: #c20d32;
+  --surface: #fbeae4;
+  --ai: #fffaf8;
+  --user: #fdcec3;
+  --text: #381315;
+  --ai-bg: rgba(255, 250, 248, .92);
+  --user-bg: rgba(253, 206, 195, .92);
   --r: 18px;
   --col-w: 82%;
   --fs: 15.5px;
@@ -31,7 +31,7 @@ html, body {
   height: 100%;
   background: var(--surface);
   color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font: 16px/1.5 var(--font-ui, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif);
   overflow: hidden;
   overscroll-behavior: none;
 }
@@ -132,6 +132,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 .app.light .mode-pill.story { color: #5a2fb8; background: rgba(120, 80, 230, .12); }
 .status.typing { color: var(--accent); opacity: 1; }
 .status.warn { color: #ffb380; opacity: 1; }
+.app.light .status.warn, .app.light .look-warn { color: #8a5200; }
 /* Online: a little green light that breathes. */
 .live-dot {
   display: inline-block; width: 7px; height: 7px; border-radius: 50%;
@@ -272,7 +273,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
   display: flex; align-items: center; justify-content: flex-end; gap: 6px;
   font-size: 11px; margin-top: 2px;
   font-family: system-ui, -apple-system, sans-serif; line-height: 1.4;
-  color: color-mix(in srgb, var(--text) 50%, transparent);
+  color: color-mix(in srgb, var(--text) 68%, transparent);
   transition: opacity .3s ease;
 }
 /* The words coming out: the time shows once the reply is whole. */
@@ -416,7 +417,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 .attach-x {
   position: absolute; top: -8px; right: -8px;
   width: 26px; height: 26px; border-radius: 50%;
-  border: 0; background: #2b1820; color: var(--text);
+  border: 0; background: color-mix(in srgb, var(--surface) 86%, var(--text) 14%); color: var(--text);
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
   cursor: pointer;
@@ -487,7 +488,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
   flex: 0 0 auto;
   padding: 0 12px calc(3px + var(--safe-b));
   background: color-mix(in srgb, var(--surface) 84%, transparent);
-  color: color-mix(in srgb, var(--text) 45%, transparent);
+  color: color-mix(in srgb, var(--text) 70%, transparent);
   font-size: 10px;
   line-height: 1.3;
   text-align: center;
@@ -645,10 +646,11 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 .menu-item.active { color: var(--accent); }
 .menu-item svg { opacity: .78; flex: 0 0 auto; }
 .menu-item .grow { flex: 1; min-width: 0; }
-.menu-item .sub { display: block; font-size: 12.5px; opacity: .6; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-item .sub { display: block; font-size: 12.5px; opacity: .74; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-item.active .sub { color: var(--text); }   /* red on black, dimmed, could not be read */
 .menu-item .tick { color: var(--accent); }
 .menu-sep { height: 1px; margin: 6px 8px; background: color-mix(in srgb, var(--text) 10%, transparent); }
-.menu-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .55; margin: 12px 10px 4px; }
+.menu-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; margin: 12px 10px 4px; }
 .initial {
   width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -688,7 +690,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
   animation: enter .28s var(--ease-out) both;
 }
 .switch-row .grow { flex: 1; min-width: 0; }
-.switch-row .sub { display: block; font-size: 12.5px; opacity: .6; margin-top: 2px; line-height: 1.4; }
+.switch-row .sub { display: block; font-size: 12.5px; opacity: .74; margin-top: 2px; line-height: 1.4; }
 .switch {
   position: relative; width: 48px; height: 28px; flex: 0 0 48px;
   border: 0; border-radius: 999px;
@@ -724,7 +726,7 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
   margin-bottom: 2px;
 }
 .muted { opacity: .6; text-align: center; padding: 24px 8px; font-size: 14px; }
-.menu-label .count { float: right; text-transform: none; letter-spacing: 0; opacity: .8; }
+.menu-label .count { float: right; text-transform: none; letter-spacing: 0; opacity: .95; }
 .pin-add {
   display: flex; gap: 8px; align-items: center;
   margin: 4px 0 8px;
@@ -1001,7 +1003,16 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
 .ghost.danger { color: #ff9a9a; border-color: rgba(255, 120, 120, .35); }
 .ghost.wide { display: block; width: 100%; margin: 18px 0 4px; }
 
-/* A light theme (Claro): the few fixed dark bits follow it. */
+/* A light theme (Mañana, Claro): the few fixed dark bits follow it, and the
+   bubbles are paper with a soft edge, as on the PC. */
+.app.light .row.assistant .bubble { border-color: rgba(255, 255, 255, .7); }
+.app.light .row.user .bubble { border-color: color-mix(in srgb, var(--accent) 10%, transparent); }
+.app.light .bubble { box-shadow: 0 3px 12px color-mix(in srgb, var(--text) 8%, transparent); }
+.app.light .bubble.picked { filter: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+.app.light .look-preview { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.app.light .avatar:not(.has-img) { color: var(--accent); background-color: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.app.light .ghost.danger { color: #b3141f; border-color: rgba(179, 20, 31, .35); }
+.app.light .menu-item.danger, .app.light .act-btn.danger { color: #b3141f; }
 .app.light .toast { background: color-mix(in srgb, var(--surface) 92%, #000 8%); color: var(--text); }
 .app.light .attach-x { background: var(--surface); }
 .app.light .sheet-backdrop { background: rgba(0, 0, 0, .3); }
@@ -1026,9 +1037,9 @@ button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, 
   display: flex; align-items: center; gap: 12px;
   padding: 10px 14px 10px 16px;
   border-radius: 14px;
-  background: #2b1820;
+  background: color-mix(in srgb, var(--surface) 86%, var(--text) 14%);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  color: #ffe9d6;
+  color: var(--text);
   font-size: 14px;
   z-index: 40;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
