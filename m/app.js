@@ -136,7 +136,7 @@
       f_relationship: 'Relation avec toi', f_extra: 'Notes de style', f_examples: 'Exemples de dialogue',
       personality: 'Le style d’Ashley', personality_hint: 'Comment tu veux qu’elle parle. Ses règles de base ne changent pas.',
       you: 'Toi', you_persona: 'À propos de toi', you_persona_hint: 'Ce que le compagnon doit savoir sur toi (500 caractères).',
-      you_address: 'Comment veux-tu qu’on t’appelle ?', you_address_hint: 'Un prénom ou la façon dont tu veux être traité.',
+      you_address: 'Comment veux-tu qu’on t’appelle ?', you_address_hint: 'Un prénom ou la façon dont tu veux qu’on te parle.',
       settings: 'Réglages', set_memory: 'Mémoire à long terme', set_memory_sub: 'Se souvient de toi d’un chat à l’autre.',
       set_scene_chat: 'Fond selon le lieu', set_scene_chat_sub: 'Le fond du chat suit l’endroit où vous êtes.',
       set_scene_stories: 'Fond selon le lieu dans les histoires', set_scene_stories_sub: 'Activé par défaut dans les histoires.',
@@ -2930,9 +2930,40 @@
       openSheet(t('you'), (body) => {
         const a = textField(t('you_address'), p.address, { single: true, max: 200, hint: t('you_address_hint') });
         const b = textField(t('you_persona'), p.persona, { rows: 5, max: 500, hint: t('you_persona_hint') });
+        // Man, woman, other or not said, with the PC's words. A PC from
+        // before this has none, and then the choice isn't here either.
+        const W = p.gender_words;
+        let gender = p.gender || '';
+        if (W) {
+          const field = document.createElement('div');
+          field.className = 'field';
+          const label = document.createElement('span');
+          label.textContent = W.label;
+          const row = document.createElement('div');
+          row.className = 'chip-row';
+          ['man', 'woman', 'other', ''].forEach((value) => {
+            const c = document.createElement('button');
+            c.type = 'button';
+            c.className = 'font-chip' + (gender === value ? ' on' : '');
+            c.setAttribute('aria-pressed', String(gender === value));
+            c.textContent = W[value];
+            c.addEventListener('click', () => {
+              gender = value;
+              row.querySelectorAll('button').forEach((x) => {
+                x.classList.toggle('on', x === c);
+                x.setAttribute('aria-pressed', String(x === c));
+              });
+            });
+            row.appendChild(c);
+          });
+          field.append(label, row);
+          body.appendChild(field);
+        }
         body.append(a.field, b.field);
         body.appendChild(footButtons(t('save'), async (btn) => {
-          const r = await command('persona', { persona: b.el.value, address: a.el.value });
+          const args = { persona: b.el.value, address: a.el.value };
+          if (W) args.gender = gender;
+          const r = await command('persona', args);
           if (r.ok) { closeSheet(); toast(t('saved')); } else { toast(errorText(r.error)); restoreBtn(btn, t('save')); }
         }));
       }, { back });
